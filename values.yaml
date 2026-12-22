@@ -1,0 +1,19 @@
+# Load balancers cost $60 an hour, so each one should cost $1 a minute.
+# CPU and memory are free here, so load balancers are the only cost in the report.
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    collectorDataSource: {enabled: true}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: 500m, memory: 512Mi}
+  prometheus:
+    internal: {enabled: false}
+  ui:
+    enabled: true
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+      limits: {cpu: 200m, memory: 128Mi}
+  customPricing:
+    enabled: true
+    costModel: {CPU: "0", RAM: "0", storage: "0", defaultLBPrice: "60"}

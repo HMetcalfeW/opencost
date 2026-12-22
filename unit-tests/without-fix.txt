@@ -1,0 +1,55 @@
+Commit 72799a7b1f1ac275e0f4b9e657715bb600d2d004, with the fix taken out and the new tests kept.
+The change that takes it out is at the end of this file.
+
+$ go test -count=1 -p 2 -trimpath -v -run TestApplyLoadBalancersToPods ./pkg/costmodel/
+
+=== RUN   TestApplyLoadBalancersToPods
+=== RUN   TestApplyLoadBalancersToPods/service_has_no_allocations
+    allocation_helpers_test.go:540: total load balancer cost: expected 3.000000, got 6.000000
+    allocation_helpers_test.go:557: unmounted cost: expected 3.000000, got 6.000000
+    allocation_helpers_test.go:564: service svc1: expected to be listed once, listed 2 times
+=== RUN   TestApplyLoadBalancersToPods/allocation_does_not_overlap_the_load_balancer
+=== RUN   TestApplyLoadBalancersToPods/allocation_overlaps_the_load_balancer
+=== RUN   TestApplyLoadBalancersToPods/two_unmatched_load_balancers
+    allocation_helpers_test.go:540: total load balancer cost: expected 8.000000, got 16.000000
+    allocation_helpers_test.go:557: unmounted cost: expected 8.000000, got 16.000000
+    allocation_helpers_test.go:564: service svc1: expected to be listed once, listed 2 times
+    allocation_helpers_test.go:564: service svc2: expected to be listed once, listed 2 times
+--- FAIL: TestApplyLoadBalancersToPods (0.00s)
+    --- FAIL: TestApplyLoadBalancersToPods/service_has_no_allocations (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/allocation_does_not_overlap_the_load_balancer (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/allocation_overlaps_the_load_balancer (0.00s)
+    --- FAIL: TestApplyLoadBalancersToPods/two_unmatched_load_balancers (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/costmodel	1.221s
+FAIL
+exit status: 1
+
+----------------------------------------------------------------------
+--- a/pkg/costmodel/allocation_helpers.go
++++ b/pkg/costmodel/allocation_helpers.go
+@@ -1684,7 +1684,13 @@
+ 		totalHours := 0.0
+ 		allocHours := make(map[*opencost.Allocation]float64)
+ 
+-		allocs := allocsByService[sKey]
++		allocs, ok := allocsByService[sKey]
++		// if there are no allocations using the service, add its cost to the Unmounted pod for its cluster
++		if !ok {
++			pod := getUnmountedPodForCluster(window, podMap, sKey.Cluster, lb.intervalAsOf(now))
++			pod.Allocations[opencost.UnmountedSuffix].LoadBalancerCost += lb.TotalCost
++			pod.Allocations[opencost.UnmountedSuffix].Properties.Services = append(pod.Allocations[opencost.UnmountedSuffix].Properties.Services, sKey.Service)
++		}
+ 		// Add portion of load balancing cost to each allocation
+ 		// proportional to the total number of hours allocations used the load balancer
+ 		for _, alloc := range allocs {
+@@ -1739,8 +1745,7 @@
+ 			}
+ 		}
+ 
+-		// If no allocation uses the service, or none overlaps the load balancer
+-		// in time, add its cost to the Unmounted pod for its cluster
++		// If there was no overlap apply to Unmounted pod
+ 		if len(allocHours) == 0 {
+ 			pod := getUnmountedPodForCluster(window, podMap, sKey.Cluster, lb.intervalAsOf(now))
+ 			pod.Allocations[opencost.UnmountedSuffix].LoadBalancerCost += lb.TotalCost

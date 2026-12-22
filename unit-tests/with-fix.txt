@@ -1,0 +1,17 @@
+Commit 72799a7b1f1ac275e0f4b9e657715bb600d2d004
+
+$ go test -count=1 -p 2 -trimpath -v -run TestApplyLoadBalancersToPods ./pkg/costmodel/
+
+=== RUN   TestApplyLoadBalancersToPods
+=== RUN   TestApplyLoadBalancersToPods/service_has_no_allocations
+=== RUN   TestApplyLoadBalancersToPods/allocation_does_not_overlap_the_load_balancer
+=== RUN   TestApplyLoadBalancersToPods/allocation_overlaps_the_load_balancer
+=== RUN   TestApplyLoadBalancersToPods/two_unmatched_load_balancers
+--- PASS: TestApplyLoadBalancersToPods (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/service_has_no_allocations (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/allocation_does_not_overlap_the_load_balancer (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/allocation_overlaps_the_load_balancer (0.00s)
+    --- PASS: TestApplyLoadBalancersToPods/two_unmatched_load_balancers (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/costmodel	2.144s
+exit status: 0

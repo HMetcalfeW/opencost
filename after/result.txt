@@ -1,0 +1,5 @@
+image: localhost/opencost:pr-a10
+
+ROW             SERVICES          LOAD BALANCER COST
+__unmounted__   old-web           2
+web             web               2
