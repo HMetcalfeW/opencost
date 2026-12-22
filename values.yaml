@@ -1,0 +1,17 @@
+# OpenCost listens on 9100 instead of the default 9003.
+# The load balancer costs $60 an hour, so it should cost $1 a minute.
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    apiPort: 9100
+    collectorDataSource: {enabled: true}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: 500m, memory: 512Mi}
+  prometheus:
+    internal: {enabled: false}
+  # The chart's UI always calls port 9003, so it is off here. README.md says how to run the UI.
+  ui: {enabled: false}
+  customPricing:
+    enabled: true
+    costModel: {CPU: "6", RAM: "1", defaultLBPrice: "60"}

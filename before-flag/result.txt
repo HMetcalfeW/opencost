@@ -1,0 +1,19 @@
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+API_PORT: 
+args: ["--port=9100"]
+
+Prices OpenCost publishes on port 9100:
+kubecost_load_balancer_cost{ingress_ip="203.0.113.10",namespace="shop",service_name="web",uid="4f39945c-cae7-497d-96ae-fdbf4a175f59"} 60
+node_total_hourly_cost{arch="arm64",instance="opencost-repro-control-plane",instance_type="",node="opencost-repro-control-plane",provider_id="kind://docker/opencost-repro/opencost-repro-control-plane",region="",uid="22e2d1b6-be54-4108-91eb-8ad0344cd9e3"} 27.828083038330078
+
+Costs OpenCost reports:
+NAMESPACE            CPU        MEMORY     LOAD BALANCER   TOTAL
+kube-system          0.15544    0.02061    0               0.17605
+local-path-storage   9e-05      0.00045    0               0.00055
+opencost-demo        0.00163    0.00374    0               0.00538
+shop                 0.04083    0.00043    0               0.04126
+
+Failed scrapes in the log: 5
+2026-12-22T16:31:52.322892795Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:32:00.004473132Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:32:30.004382507Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused

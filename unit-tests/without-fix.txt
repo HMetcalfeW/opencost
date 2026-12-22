@@ -1,0 +1,90 @@
+Commit 6534c3531827df239578a88d95e0a08b1f3f8476, with the fix taken out and the new tests kept.
+The change that takes it out is at the end of this file.
+
+$ (cd modules/collector-source && go test -count=1 -p 2 -trimpath -v -run 'TestOpenCostScraper_ScrapesConfiguredAPIPort|TestOpenCostMetricsURL' ./pkg/scrape/)
+$ go test -count=1 -p 2 -trimpath -v -run TestApplyPortFlag ./pkg/cmd/
+
+=== RUN   TestOpenCostScraper_ScrapesConfiguredAPIPort
+{"level":"error","time":"2026-12-22T11:19:05-05:00","message":"failed to scrape target: failed to fetch URL: Get \"http://localhost:9003/metrics\": dial tcp [::1]:9003: connect: connection refused"}
+    opencost_test.go:64: Scrape() = [], want [{kubecost_network_zone_egress_cost map[] 0.01 map[]} {pv_hourly_cost map[persistentvolume:pvc-1] 0.5 map[]} {node_total_hourly_cost map[node:node1] 0.25 map[]}]
+--- FAIL: TestOpenCostScraper_ScrapesConfiguredAPIPort (0.00s)
+=== RUN   TestOpenCostMetricsURL
+=== RUN   TestOpenCostMetricsURL/configured_port
+    opencost_test.go:94: openCostMetricsURL() = "http://localhost:9003/metrics", want "http://localhost:1234/metrics"
+=== RUN   TestOpenCostMetricsURL/unset_port
+=== RUN   TestOpenCostMetricsURL/empty_port
+=== RUN   TestOpenCostMetricsURL/invalid_port
+--- FAIL: TestOpenCostMetricsURL (0.00s)
+    --- FAIL: TestOpenCostMetricsURL/configured_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/unset_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/empty_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/invalid_port (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/modules/collector-source/pkg/scrape	0.504s
+FAIL
+exit status: 1
+=== RUN   TestApplyPortFlag
+=== RUN   TestApplyPortFlag/flag_set_with_API_PORT_unset
+    commands_test.go:62: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cmd/commands_test.go:62
+        	Error:      	Not equal: 
+        	            	expected: 9100
+        	            	actual  : 9003
+        	Test:       	TestApplyPortFlag/flag_set_with_API_PORT_unset
+=== RUN   TestApplyPortFlag/flag_wins_over_API_PORT
+    commands_test.go:62: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cmd/commands_test.go:62
+        	Error:      	Not equal: 
+        	            	expected: 9003
+        	            	actual  : 9100
+        	Test:       	TestApplyPortFlag/flag_wins_over_API_PORT
+=== RUN   TestApplyPortFlag/flag_not_set_leaves_config_and_API_PORT_alone
+--- FAIL: TestApplyPortFlag (0.00s)
+    --- FAIL: TestApplyPortFlag/flag_set_with_API_PORT_unset (0.00s)
+    --- FAIL: TestApplyPortFlag/flag_wins_over_API_PORT (0.00s)
+    --- PASS: TestApplyPortFlag/flag_not_set_leaves_config_and_API_PORT_alone (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/cmd	1.100s
+FAIL
+exit status: 1
+
+----------------------------------------------------------------------
+--- a/modules/collector-source/pkg/scrape/opencost.go
++++ b/modules/collector-source/pkg/scrape/opencost.go
+@@ -3,7 +3,6 @@
+ import (
+ 	"fmt"
+ 
+-	"github.com/opencost/opencost/core/pkg/env"
+ 	"github.com/opencost/opencost/modules/collector-source/pkg/event"
+ 	"github.com/opencost/opencost/modules/collector-source/pkg/metric"
+ 	"github.com/opencost/opencost/modules/collector-source/pkg/scrape/target"
+@@ -14,7 +13,7 @@
+ 
+ func openCostMetricsURL() string {
+ 	// localhost is used here because we are hitting an endpoint of this container
+-	return fmt.Sprintf("http://localhost:%d/metrics", env.GetAPIPortWithDefault(defaultOpenCostAPIPort))
++	return fmt.Sprintf("http://localhost:%d/metrics", defaultOpenCostAPIPort)
+ }
+ 
+ func newOpenCostTargetProvider() target.TargetProvider {
+--- a/pkg/cmd/commands.go
++++ b/pkg/cmd/commands.go
+@@ -5,7 +5,6 @@
+ 	"os"
+ 	"strings"
+ 
+-	coreenv "github.com/opencost/opencost/core/pkg/env"
+ 	"github.com/opencost/opencost/core/pkg/log"
+ 	"github.com/opencost/opencost/pkg/cmd/agent"
+ 	"github.com/opencost/opencost/pkg/cmd/costmodel"
+@@ -154,9 +153,6 @@
+ 	config.Port = port
+ 
+ 	// The collector data source reads API_PORT to find our own metrics endpoint.
+-	if err := coreenv.SetInt(coreenv.APIPortEnvVar, port); err != nil {
+-		return fmt.Errorf("setting %s from --port flag: %w", coreenv.APIPortEnvVar, err)
+-	}
+ 	return nil
+ }
+ 

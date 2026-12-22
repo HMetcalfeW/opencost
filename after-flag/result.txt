@@ -1,0 +1,17 @@
+image: localhost/opencost:pr-b4
+API_PORT: 
+args: ["--port=9100"]
+
+Prices OpenCost publishes on port 9100:
+kubecost_load_balancer_cost{ingress_ip="203.0.113.10",namespace="shop",service_name="web",uid="173ae36b-ebe9-4f84-b240-881fe98dc154"} 60
+node_total_hourly_cost{arch="arm64",instance="opencost-repro-control-plane",instance_type="",node="opencost-repro-control-plane",provider_id="kind://docker/opencost-repro/opencost-repro-control-plane",region="",uid="22e2d1b6-be54-4108-91eb-8ad0344cd9e3"} 27.828083038330078
+
+Costs OpenCost reports:
+NAMESPACE            CPU        MEMORY     LOAD BALANCER   TOTAL
+kube-system          0.14296    0.0191     0               0.16206
+local-path-storage   0.00016    0.00041    0               0.00057
+opencost-demo        0.0015     0.00352    0               0.00502
+shop                 0.0375     0.00039    1.5             1.53789
+
+Failed scrapes in the log: 1
+2026-12-22T16:34:00.44247259Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9100/metrics": dial tcp [::1]:9100: connect: connection refused

@@ -1,0 +1,23 @@
+2026-12-22T16:31:52.16561842Z ??? Log level set to info
+2026-12-22T16:31:52.166443545Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-22T16:31:52.166459961Z INF Kubernetes enabled: true
+2026-12-22T16:31:52.166463836Z INF Carbon Estimates enabled: false
+2026-12-22T16:31:52.166466461Z INF Cloud Costs enabled: false
+2026-12-22T16:31:52.166468628Z INF MCP Server enabled: true
+2026-12-22T16:31:52.166470795Z INF Custom Costs enabled: false
+2026-12-22T16:31:52.166473086Z INF Inference Cost enabled: false
+2026-12-22T16:31:52.210859711Z INF Unsupported provider, falling back to default
+2026-12-22T16:31:52.31120992Z INF Starting *v1.ConfigMap controller
+2026-12-22T16:31:52.312531086Z INF Found configmap custom-pricing-model, watching...
+2026-12-22T16:31:52.316863711Z INF restoring 0 wal files with 2 workers
+2026-12-22T16:31:52.318214795Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-22T16:31:52.321492503Z INF Initializing MCP server...
+2026-12-22T16:31:52.322651628Z INF MCP server listening on [::]:8081
+2026-12-22T16:31:52.322717878Z INF HTTP server starting on port 9100
+2026-12-22T16:31:52.322865878Z WRN Failed to read default region from labels on node opencost-repro-control-plane
+2026-12-22T16:31:52.322892795Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:32:00.004473132Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:32:30.004382507Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:33:00.006718132Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:33:30.01998334Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-22T16:33:42.942284971Z WRN CostModel: failed to find node for opencost-demo/opencost-repro-control-plane

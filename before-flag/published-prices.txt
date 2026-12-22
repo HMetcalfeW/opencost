@@ -1,0 +1,2 @@
+kubecost_load_balancer_cost{ingress_ip="203.0.113.10",namespace="shop",service_name="web",uid="4f39945c-cae7-497d-96ae-fdbf4a175f59"} 60
+node_total_hourly_cost{arch="arm64",instance="opencost-repro-control-plane",instance_type="",node="opencost-repro-control-plane",provider_id="kind://docker/opencost-repro/opencost-repro-control-plane",region="",uid="22e2d1b6-be54-4108-91eb-8ad0344cd9e3"} 27.828083038330078

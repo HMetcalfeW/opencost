@@ -1,0 +1,31 @@
+Commit 6534c3531827df239578a88d95e0a08b1f3f8476
+
+$ (cd modules/collector-source && go test -count=1 -p 2 -trimpath -v -run 'TestOpenCostScraper_ScrapesConfiguredAPIPort|TestOpenCostMetricsURL' ./pkg/scrape/)
+$ go test -count=1 -p 2 -trimpath -v -run TestApplyPortFlag ./pkg/cmd/
+
+=== RUN   TestOpenCostScraper_ScrapesConfiguredAPIPort
+--- PASS: TestOpenCostScraper_ScrapesConfiguredAPIPort (0.00s)
+=== RUN   TestOpenCostMetricsURL
+=== RUN   TestOpenCostMetricsURL/configured_port
+=== RUN   TestOpenCostMetricsURL/unset_port
+=== RUN   TestOpenCostMetricsURL/empty_port
+=== RUN   TestOpenCostMetricsURL/invalid_port
+--- PASS: TestOpenCostMetricsURL (0.00s)
+    --- PASS: TestOpenCostMetricsURL/configured_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/unset_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/empty_port (0.00s)
+    --- PASS: TestOpenCostMetricsURL/invalid_port (0.00s)
+PASS
+ok  	github.com/opencost/opencost/modules/collector-source/pkg/scrape	0.499s
+exit status: 0
+=== RUN   TestApplyPortFlag
+=== RUN   TestApplyPortFlag/flag_set_with_API_PORT_unset
+=== RUN   TestApplyPortFlag/flag_wins_over_API_PORT
+=== RUN   TestApplyPortFlag/flag_not_set_leaves_config_and_API_PORT_alone
+--- PASS: TestApplyPortFlag (0.00s)
+    --- PASS: TestApplyPortFlag/flag_set_with_API_PORT_unset (0.00s)
+    --- PASS: TestApplyPortFlag/flag_wins_over_API_PORT (0.00s)
+    --- PASS: TestApplyPortFlag/flag_not_set_leaves_config_and_API_PORT_alone (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/cmd	1.092s
+exit status: 0

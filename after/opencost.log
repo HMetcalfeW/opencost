@@ -1,0 +1,21 @@
+2026-12-22T16:29:38.013516969Z ??? Log level set to info
+2026-12-22T16:29:38.014450969Z INF Starting cost-model version dev (HEAD)
+2026-12-22T16:29:38.014477386Z INF Kubernetes enabled: true
+2026-12-22T16:29:38.014485927Z INF Carbon Estimates enabled: false
+2026-12-22T16:29:38.014492469Z INF Cloud Costs enabled: false
+2026-12-22T16:29:38.014495261Z INF MCP Server enabled: true
+2026-12-22T16:29:38.014507011Z INF Custom Costs enabled: false
+2026-12-22T16:29:38.014511927Z INF Inference Cost enabled: false
+2026-12-22T16:29:38.057428927Z INF Unsupported provider, falling back to default
+2026-12-22T16:29:38.157989469Z INF Starting *v1.ConfigMap controller
+2026-12-22T16:29:38.161119719Z INF Found configmap custom-pricing-model, watching...
+2026-12-22T16:29:38.164928927Z INF restoring 0 wal files with 2 workers
+2026-12-22T16:29:38.166885177Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-22T16:29:38.172038011Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9100/metrics": dial tcp [::1]:9100: connect: connection refused
+2026-12-22T16:29:38.172609594Z WRN Failed to read default region from labels on node opencost-repro-control-plane
+2026-12-22T16:29:38.181786552Z INF Initializing MCP server...
+2026-12-22T16:29:38.182959844Z INF MCP server listening on [::]:8081
+2026-12-22T16:29:38.183048886Z INF HTTP server starting on port 9100
+2026-12-22T16:31:27.605601797Z WRN CostModel.ComputeAllocation: Node CPU cost query result missing field: instance_type for node "opencost-repro-control-plane"
+2026-12-22T16:31:27.605850589Z WRN CostModel.ComputeAllocation: Node RAM cost query result missing field: instance_type for node "opencost-repro-control-plane"
+2026-12-22T16:31:27.605866381Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "opencost-repro-control-plane"
