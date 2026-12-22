@@ -1,0 +1,27 @@
+Commit e4448cf8e31bba6474211f541b1dcf3ab871143c
+
+$ go test -count=1 -p 2 -trimpath -v -run 'TestGetCustomCostQueryWindows|TestDefaultIngestorConfiguration_QueryWindows' ./pkg/env/ ./pkg/customcost/
+
+=== RUN   TestGetCustomCostQueryWindows
+=== RUN   TestGetCustomCostQueryWindows/Ensure_the_defaults_are_7_days_and_1_hour
+=== RUN   TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_DAYS_does_not_change_the_hourly_window
+=== RUN   TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_HOURS_does_not_change_the_daily_window
+=== RUN   TestGetCustomCostQueryWindows/Ensure_each_window_reads_its_own_value_when_both_are_set
+=== RUN   TestGetCustomCostQueryWindows/Ensure_an_invalid_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+=== RUN   TestGetCustomCostQueryWindows/Ensure_a_zero_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+=== RUN   TestGetCustomCostQueryWindows/Ensure_a_negative_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+--- PASS: TestGetCustomCostQueryWindows (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_the_defaults_are_7_days_and_1_hour (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_DAYS_does_not_change_the_hourly_window (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_HOURS_does_not_change_the_daily_window (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_each_window_reads_its_own_value_when_both_are_set (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_an_invalid_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_a_zero_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_a_negative_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/env	0.181s
+=== RUN   TestDefaultIngestorConfiguration_QueryWindows
+--- PASS: TestDefaultIngestorConfiguration_QueryWindows (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/customcost	0.322s
+exit status: 0

@@ -1,0 +1,51 @@
+Commit e4448cf8e31bba6474211f541b1dcf3ab871143c, with the fix taken out and the new tests kept.
+The change that takes it out is at the end of this file.
+
+$ go test -count=1 -p 2 -trimpath -v -run 'TestGetCustomCostQueryWindows|TestDefaultIngestorConfiguration_QueryWindows' ./pkg/env/ ./pkg/customcost/
+
+=== RUN   TestGetCustomCostQueryWindows
+=== RUN   TestGetCustomCostQueryWindows/Ensure_the_defaults_are_7_days_and_1_hour
+=== RUN   TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_DAYS_does_not_change_the_hourly_window
+    cloudcost_test.go:132: GetCustomCostQueryWindowHours() = 14, want 1
+=== RUN   TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_HOURS_does_not_change_the_daily_window
+    cloudcost_test.go:132: GetCustomCostQueryWindowHours() = 1, want 6
+=== RUN   TestGetCustomCostQueryWindows/Ensure_each_window_reads_its_own_value_when_both_are_set
+    cloudcost_test.go:132: GetCustomCostQueryWindowHours() = 14, want 6
+=== RUN   TestGetCustomCostQueryWindows/Ensure_an_invalid_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+    cloudcost_test.go:132: GetCustomCostQueryWindowHours() = 14, want 1
+=== RUN   TestGetCustomCostQueryWindows/Ensure_a_zero_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+=== RUN   TestGetCustomCostQueryWindows/Ensure_a_negative_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1
+--- FAIL: TestGetCustomCostQueryWindows (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_the_defaults_are_7_days_and_1_hour (0.00s)
+    --- FAIL: TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_DAYS_does_not_change_the_hourly_window (0.00s)
+    --- FAIL: TestGetCustomCostQueryWindows/Ensure_CUSTOM_COST_QUERY_WINDOW_HOURS_does_not_change_the_daily_window (0.00s)
+    --- FAIL: TestGetCustomCostQueryWindows/Ensure_each_window_reads_its_own_value_when_both_are_set (0.00s)
+    --- FAIL: TestGetCustomCostQueryWindows/Ensure_an_invalid_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_a_zero_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+    --- PASS: TestGetCustomCostQueryWindows/Ensure_a_negative_CUSTOM_COST_QUERY_WINDOW_HOURS_falls_back_to_1 (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/env	0.197s
+=== RUN   TestDefaultIngestorConfiguration_QueryWindows
+    ingestor_test.go:23: HourlyQueryWindow = 14h0m0s, want 1h0m0s
+--- FAIL: TestDefaultIngestorConfiguration_QueryWindows (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/customcost	0.331s
+FAIL
+exit status: 1
+
+----------------------------------------------------------------------
+--- a/pkg/env/cloudcost.go
++++ b/pkg/env/cloudcost.go
+@@ -65,11 +65,7 @@
+ // GetCustomCostQueryWindowHours returns the number of hours each hourly custom cost query spans.
+ // A value that is unset or not positive falls back to 1, so the ingestion loop always advances.
+ func GetCustomCostQueryWindowHours() int {
+-	n := env.GetInt(CustomCostQueryWindowHoursEnvVar, 1)
+-	if n <= 0 {
+-		return 1
+-	}
+-	return n
++	return env.GetInt(CustomCostQueryWindowDaysEnvVar, 1)
+ }
+ 
+ func GetCustomCostQueryWindowDays() int {

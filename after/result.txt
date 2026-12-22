@@ -1,0 +1,8 @@
+image: localhost/opencost:pr-s6
+CUSTOM_COST_ENABLED=true
+CUSTOM_COST_QUERY_WINDOW_DAYS=14
+
+REQUESTS  WINDOW LENGTH
+51        1 hours
+16        24 hours
+1         336 hours

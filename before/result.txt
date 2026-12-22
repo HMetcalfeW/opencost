@@ -1,0 +1,9 @@
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+CUSTOM_COST_ENABLED=true
+CUSTOM_COST_QUERY_WINDOW_DAYS=14
+
+REQUESTS  WINDOW LENGTH
+50        1 hours
+1         14 hours
+16        24 hours
+1         336 hours
