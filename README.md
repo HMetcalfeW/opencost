@@ -26,10 +26,17 @@ The `localhost/opencost` image named in the "after" results is a local build of 
 
 Each run takes about three minutes and writes to `out/`. The script lists what it needs at the top. It was tested on macOS with an arm64 kind cluster and chart 2.5.37.
 
-Chart 2.5.37 points the UI at port 9003 whatever `apiPort` says, so the chart's UI cannot show this. To see the UI after a run, start the same UI image on its own. With Docker Desktop:
+The load balancer cost depends slightly on timing, because prices are collected every 30 seconds. Expect $1.50 to $2.00 with the fix and $0 without it.
+
+Chart 2.5.37 points the UI at port 9003 whatever `apiPort` says, so the chart's UI cannot show this. To see the UI after a run, start the same UI image on its own. With Docker Desktop, run this and leave it running:
 
 ```sh
 kubectl --context kind-opencost-demo -n opencost-demo port-forward svc/demo-opencost 9100
+```
+
+Then, in a second terminal:
+
+```sh
 docker run --rm -p 9090:9090 -e API_SERVER=host.docker.internal -e API_PORT=9100 ghcr.io/opencost/opencost-ui:1.122.0
 ```
 
