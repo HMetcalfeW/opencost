@@ -52,7 +52,7 @@ h install demo opencost --repo https://opencost.github.io/opencost-helm-chart --
 k -n "$NS" set env deploy/demo-opencost CUSTOM_COST_ENABLED=true >/dev/null
 k -n "$NS" rollout status deploy/demo-opencost --timeout=180s
 sleep 10
-k -n "$NS" logs deploy/demo-opencost >"$out/opencost.log"
+k -n "$NS" logs deploy/demo-opencost | sed $'s/\x1b\[[0-9;]*m//g' >"$out/opencost.log"
 
 {
   k -n "$NS" get deploy demo-opencost -o jsonpath='image: {.spec.template.spec.containers[0].image}{"\n"}'
