@@ -1,0 +1,54 @@
+pull request commit: 22d6cb71e3e21d821adfd3e3b06d8383510b2945
+go version go1.27.4 darwin/arm64
+in modules/collector-source:
+
+$ go test -trimpath -count=1 -v -run '^TestUrlTarget_(Refus|Accepts)' ./pkg/scrape/target/
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer/Moved_Permanently
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer/Found
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer/See_Other
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer/Temporary_Redirect
+=== RUN   TestUrlTarget_RefusesRedirectToAnotherServer/Permanent_Redirect
+--- PASS: TestUrlTarget_RefusesRedirectToAnotherServer (0.01s)
+    --- PASS: TestUrlTarget_RefusesRedirectToAnotherServer/Moved_Permanently (0.00s)
+    --- PASS: TestUrlTarget_RefusesRedirectToAnotherServer/Found (0.00s)
+    --- PASS: TestUrlTarget_RefusesRedirectToAnotherServer/See_Other (0.00s)
+    --- PASS: TestUrlTarget_RefusesRedirectToAnotherServer/Temporary_Redirect (0.00s)
+    --- PASS: TestUrlTarget_RefusesRedirectToAnotherServer/Permanent_Redirect (0.00s)
+=== RUN   TestUrlTarget_RefusesRedirectToTheSameServer
+--- PASS: TestUrlTarget_RefusesRedirectToTheSameServer (0.00s)
+=== RUN   TestUrlTarget_RefusesErrorReplies
+=== RUN   TestUrlTarget_RefusesErrorReplies/Multiple_Choices
+=== RUN   TestUrlTarget_RefusesErrorReplies/Not_Found
+=== RUN   TestUrlTarget_RefusesErrorReplies/Internal_Server_Error
+=== RUN   TestUrlTarget_RefusesErrorReplies/Service_Unavailable
+--- PASS: TestUrlTarget_RefusesErrorReplies (0.00s)
+    --- PASS: TestUrlTarget_RefusesErrorReplies/Multiple_Choices (0.00s)
+    --- PASS: TestUrlTarget_RefusesErrorReplies/Not_Found (0.00s)
+    --- PASS: TestUrlTarget_RefusesErrorReplies/Internal_Server_Error (0.00s)
+    --- PASS: TestUrlTarget_RefusesErrorReplies/Service_Unavailable (0.00s)
+=== RUN   TestUrlTarget_RefusesSwitchingProtocols
+--- PASS: TestUrlTarget_RefusesSwitchingProtocols (0.00s)
+=== RUN   TestUrlTarget_RefusesOversizedHeaders
+--- PASS: TestUrlTarget_RefusesOversizedHeaders (0.00s)
+=== RUN   TestUrlTarget_AcceptsLargeHeaders
+--- PASS: TestUrlTarget_AcceptsLargeHeaders (0.00s)
+=== RUN   TestUrlTarget_AcceptsSuccessReplies
+=== RUN   TestUrlTarget_AcceptsSuccessReplies/200
+=== RUN   TestUrlTarget_AcceptsSuccessReplies/204
+=== RUN   TestUrlTarget_AcceptsSuccessReplies/299
+--- PASS: TestUrlTarget_AcceptsSuccessReplies (0.00s)
+    --- PASS: TestUrlTarget_AcceptsSuccessReplies/200 (0.00s)
+    --- PASS: TestUrlTarget_AcceptsSuccessReplies/204 (0.00s)
+    --- PASS: TestUrlTarget_AcceptsSuccessReplies/299 (0.00s)
+=== RUN   TestUrlTarget_RefusalLeavesOutTheReply
+--- PASS: TestUrlTarget_RefusalLeavesOutTheReply (0.00s)
+=== RUN   TestUrlTarget_RefusedReplyIsReleased
+=== RUN   TestUrlTarget_RefusedReplyIsReleased/Found
+=== RUN   TestUrlTarget_RefusedReplyIsReleased/Internal_Server_Error
+--- PASS: TestUrlTarget_RefusedReplyIsReleased (0.11s)
+    --- PASS: TestUrlTarget_RefusedReplyIsReleased/Found (0.05s)
+    --- PASS: TestUrlTarget_RefusedReplyIsReleased/Internal_Server_Error (0.05s)
+PASS
+ok  	github.com/opencost/opencost/modules/collector-source/pkg/scrape/target	1.422s
+exit code: 0
