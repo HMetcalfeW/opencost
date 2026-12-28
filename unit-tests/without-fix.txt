@@ -1,0 +1,218 @@
+pull request commit: 2f9d2c5349c7b69212d6405b3b01a9e24e5f5d9c
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: pkg/costmodel/router.go pkg/costmodel/costmodel.go
+applied stand-in.patch
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^(TestCostDataAnnotations|TestCostDataModelAnnotationsFollowSettings|TestOrphanedPodsRequiresAdminToken|TestSensitiveReadRoutesRequireAdminAuth)$' ./pkg/costmodel/
+=== RUN   TestCostDataAnnotations
+=== RUN   TestCostDataAnnotations/both_off
+    costdata_annotations_test.go:52: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:52
+        	Error:      	Not equal: 
+        	            	expected: map[string]string{}
+        	            	actual  : map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,5 @@
+        	            	-(map[string]string) {
+        	            	+(map[string]string) (len=3) {
+        	            	+ (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+ (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	            	+ (string) (len=6) "shared": (string) (len=8) "from-pod"
+        	            	 }
+        	Test:       	TestCostDataAnnotations/both_off
+=== RUN   TestCostDataAnnotations/pod_only
+    costdata_annotations_test.go:52: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:52
+        	Error:      	Not equal: 
+        	            	expected: map[string]string{"podKey":"pod-value", "shared":"from-pod"}
+        	            	actual  : map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,3 @@
+        	            	-(map[string]string) (len=2) {
+        	            	+(map[string]string) (len=3) {
+        	            	+ (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	  (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	Test:       	TestCostDataAnnotations/pod_only
+=== RUN   TestCostDataAnnotations/namespace_only
+    costdata_annotations_test.go:52: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:52
+        	Error:      	Not equal: 
+        	            	expected: map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}
+        	            	actual  : map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,4 +1,5 @@
+        	            	-(map[string]string) (len=2) {
+        	            	+(map[string]string) (len=3) {
+        	            	  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	- (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+ (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	            	+ (string) (len=6) "shared": (string) (len=8) "from-pod"
+        	            	 }
+        	Test:       	TestCostDataAnnotations/namespace_only
+=== RUN   TestCostDataAnnotations/both_on,_pod_wins_on_a_shared_key
+=== RUN   TestCostDataAnnotations/nil_pod_map
+=== RUN   TestCostDataAnnotations/nil_namespace_map
+=== RUN   TestCostDataAnnotations/both_maps_nil
+--- FAIL: TestCostDataAnnotations (0.00s)
+    --- FAIL: TestCostDataAnnotations/both_off (0.00s)
+    --- FAIL: TestCostDataAnnotations/pod_only (0.00s)
+    --- FAIL: TestCostDataAnnotations/namespace_only (0.00s)
+    --- PASS: TestCostDataAnnotations/both_on,_pod_wins_on_a_shared_key (0.00s)
+    --- PASS: TestCostDataAnnotations/nil_pod_map (0.00s)
+    --- PASS: TestCostDataAnnotations/nil_namespace_map (0.00s)
+    --- PASS: TestCostDataAnnotations/both_maps_nil (0.00s)
+=== RUN   TestCostDataModelAnnotationsFollowSettings
+=== RUN   TestCostDataModelAnnotationsFollowSettings/both_on
+=== RUN   TestCostDataModelAnnotationsFollowSettings/unset
+    costdata_annotations_test.go:146: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:146
+        	Error:      	Not equal: 
+        	            	expected: map[string]map[string]string{"deleted":map[string]string(nil), "running":map[string]string(nil), "unmounted-pvs":map[string]string(nil)}
+        	            	actual  : map[string]map[string]string{"deleted":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}, "running":map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}, "unmounted-pvs":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,5 +1,15 @@
+        	            	 (map[string]map[string]string) (len=3) {
+        	            	- (string) (len=7) "deleted": (map[string]string) <nil>,
+        	            	- (string) (len=7) "running": (map[string]string) <nil>,
+        	            	- (string) (len=13) "unmounted-pvs": (map[string]string) <nil>
+        	            	+ (string) (len=7) "deleted": (map[string]string) (len=2) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+  (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+ },
+        	            	+ (string) (len=7) "running": (map[string]string) (len=3) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+  (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	            	+  (string) (len=6) "shared": (string) (len=8) "from-pod"
+        	            	+ },
+        	            	+ (string) (len=13) "unmounted-pvs": (map[string]string) (len=2) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+  (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+ }
+        	            	 }
+        	Test:       	TestCostDataModelAnnotationsFollowSettings/unset
+=== RUN   TestCostDataModelAnnotationsFollowSettings/pod_only
+    costdata_annotations_test.go:146: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:146
+        	Error:      	Not equal: 
+        	            	expected: map[string]map[string]string{"deleted":map[string]string(nil), "running":map[string]string{"podKey":"pod-value", "shared":"from-pod"}, "unmounted-pvs":map[string]string(nil)}
+        	            	actual  : map[string]map[string]string{"deleted":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}, "running":map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}, "unmounted-pvs":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,4 +1,8 @@
+        	            	 (map[string]map[string]string) (len=3) {
+        	            	- (string) (len=7) "deleted": (map[string]string) <nil>,
+        	            	- (string) (len=7) "running": (map[string]string) (len=2) {
+        	            	+ (string) (len=7) "deleted": (map[string]string) (len=2) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+  (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+ },
+        	            	+ (string) (len=7) "running": (map[string]string) (len=3) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	   (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	            	@@ -6,3 +10,6 @@
+        	            	  },
+        	            	- (string) (len=13) "unmounted-pvs": (map[string]string) <nil>
+        	            	+ (string) (len=13) "unmounted-pvs": (map[string]string) (len=2) {
+        	            	+  (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	+  (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+ }
+        	            	 }
+        	Test:       	TestCostDataModelAnnotationsFollowSettings/pod_only
+=== RUN   TestCostDataModelAnnotationsFollowSettings/namespace_only
+    costdata_annotations_test.go:146: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/costdata_annotations_test.go:146
+        	Error:      	Not equal: 
+        	            	expected: map[string]map[string]string{"deleted":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}, "running":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}, "unmounted-pvs":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}}
+        	            	actual  : map[string]map[string]string{"deleted":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}, "running":map[string]string{"nsKey":"ns-value", "podKey":"pod-value", "shared":"from-pod"}, "unmounted-pvs":map[string]string{"nsKey":"ns-value", "shared":"from-namespace"}}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -5,5 +5,6 @@
+        	            	  },
+        	            	- (string) (len=7) "running": (map[string]string) (len=2) {
+        	            	+ (string) (len=7) "running": (map[string]string) (len=3) {
+        	            	   (string) (len=5) "nsKey": (string) (len=8) "ns-value",
+        	            	-  (string) (len=6) "shared": (string) (len=14) "from-namespace"
+        	            	+  (string) (len=6) "podKey": (string) (len=9) "pod-value",
+        	            	+  (string) (len=6) "shared": (string) (len=8) "from-pod"
+        	            	  },
+        	Test:       	TestCostDataModelAnnotationsFollowSettings/namespace_only
+--- FAIL: TestCostDataModelAnnotationsFollowSettings (0.00s)
+    --- PASS: TestCostDataModelAnnotationsFollowSettings/both_on (0.00s)
+    --- FAIL: TestCostDataModelAnnotationsFollowSettings/unset (0.00s)
+    --- FAIL: TestCostDataModelAnnotationsFollowSettings/pod_only (0.00s)
+    --- FAIL: TestCostDataModelAnnotationsFollowSettings/namespace_only (0.00s)
+=== RUN   TestSensitiveReadRoutesRequireAdminAuth
+    router_test.go:272: GET /orphanedPods must be admin-protected
+--- FAIL: TestSensitiveReadRoutesRequireAdminAuth (0.00s)
+=== RUN   TestOrphanedPodsRequiresAdminToken
+=== RUN   TestOrphanedPodsRequiresAdminToken/token_unset
+    router_test.go:312: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:312
+        	Error:      	Not equal: 
+        	            	expected: 503
+        	            	actual  : 200
+        	Test:       	TestOrphanedPodsRequiresAdminToken/token_unset
+    router_test.go:318: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:318
+        	Error:      	"[{\"UID\":\"\",\"Name\":\"bare-pod\",\"Namespace\":\"\",\"Labels\":null,\"Annotations\":{\"note\":\"bare-pod-annotation\"},\"OwnerReferences\":null,\"Status\":{\"PodIP\":\"\",\"Phase\":\"\",\"ContainerStatuses\":null},\"Spec\":{\"NodeName\":\"\",\"Containers\":null,\"Volumes\":null,\"RestartPolicy\":\"\"},\"DeletionTimestamp\":null}]" should not contain "bare-pod"
+        	Test:       	TestOrphanedPodsRequiresAdminToken/token_unset
+=== RUN   TestOrphanedPodsRequiresAdminToken/no_credential
+    router_test.go:312: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:312
+        	Error:      	Not equal: 
+        	            	expected: 401
+        	            	actual  : 200
+        	Test:       	TestOrphanedPodsRequiresAdminToken/no_credential
+    router_test.go:318: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:318
+        	Error:      	"[{\"UID\":\"\",\"Name\":\"bare-pod\",\"Namespace\":\"\",\"Labels\":null,\"Annotations\":{\"note\":\"bare-pod-annotation\"},\"OwnerReferences\":null,\"Status\":{\"PodIP\":\"\",\"Phase\":\"\",\"ContainerStatuses\":null},\"Spec\":{\"NodeName\":\"\",\"Containers\":null,\"Volumes\":null,\"RestartPolicy\":\"\"},\"DeletionTimestamp\":null}]" should not contain "bare-pod"
+        	Test:       	TestOrphanedPodsRequiresAdminToken/no_credential
+=== RUN   TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential
+    router_test.go:312: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:312
+        	Error:      	Not equal: 
+        	            	expected: 401
+        	            	actual  : 200
+        	Test:       	TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential
+    router_test.go:318: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:318
+        	Error:      	"[{\"UID\":\"\",\"Name\":\"bare-pod\",\"Namespace\":\"\",\"Labels\":null,\"Annotations\":{\"note\":\"bare-pod-annotation\"},\"OwnerReferences\":null,\"Status\":{\"PodIP\":\"\",\"Phase\":\"\",\"ContainerStatuses\":null},\"Spec\":{\"NodeName\":\"\",\"Containers\":null,\"Volumes\":null,\"RestartPolicy\":\"\"},\"DeletionTimestamp\":null}]" should not contain "bare-pod"
+        	Test:       	TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential
+=== RUN   TestOrphanedPodsRequiresAdminToken/wrong_token
+    router_test.go:312: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:312
+        	Error:      	Not equal: 
+        	            	expected: 403
+        	            	actual  : 200
+        	Test:       	TestOrphanedPodsRequiresAdminToken/wrong_token
+    router_test.go:318: 
+        	Error Trace:	github.com/opencost/opencost/pkg/costmodel/router_test.go:318
+        	Error:      	"[{\"UID\":\"\",\"Name\":\"bare-pod\",\"Namespace\":\"\",\"Labels\":null,\"Annotations\":{\"note\":\"bare-pod-annotation\"},\"OwnerReferences\":null,\"Status\":{\"PodIP\":\"\",\"Phase\":\"\",\"ContainerStatuses\":null},\"Spec\":{\"NodeName\":\"\",\"Containers\":null,\"Volumes\":null,\"RestartPolicy\":\"\"},\"DeletionTimestamp\":null}]" should not contain "bare-pod"
+        	Test:       	TestOrphanedPodsRequiresAdminToken/wrong_token
+=== RUN   TestOrphanedPodsRequiresAdminToken/correct_token
+--- FAIL: TestOrphanedPodsRequiresAdminToken (0.00s)
+    --- FAIL: TestOrphanedPodsRequiresAdminToken/token_unset (0.00s)
+    --- FAIL: TestOrphanedPodsRequiresAdminToken/no_credential (0.00s)
+    --- FAIL: TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential (0.00s)
+    --- FAIL: TestOrphanedPodsRequiresAdminToken/wrong_token (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/correct_token (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/costmodel	5.488s
+FAIL
+exit code: 1

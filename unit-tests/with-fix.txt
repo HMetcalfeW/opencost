@@ -1,0 +1,47 @@
+pull request commit: 2f9d2c5349c7b69212d6405b3b01a9e24e5f5d9c
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^(TestCostDataAnnotations|TestCostDataModelAnnotationsFollowSettings|TestOrphanedPodsRequiresAdminToken|TestSensitiveReadRoutesRequireAdminAuth)$' ./pkg/costmodel/
+=== RUN   TestCostDataAnnotations
+=== RUN   TestCostDataAnnotations/both_off
+=== RUN   TestCostDataAnnotations/pod_only
+=== RUN   TestCostDataAnnotations/namespace_only
+=== RUN   TestCostDataAnnotations/both_on,_pod_wins_on_a_shared_key
+=== RUN   TestCostDataAnnotations/nil_pod_map
+=== RUN   TestCostDataAnnotations/nil_namespace_map
+=== RUN   TestCostDataAnnotations/both_maps_nil
+--- PASS: TestCostDataAnnotations (0.00s)
+    --- PASS: TestCostDataAnnotations/both_off (0.00s)
+    --- PASS: TestCostDataAnnotations/pod_only (0.00s)
+    --- PASS: TestCostDataAnnotations/namespace_only (0.00s)
+    --- PASS: TestCostDataAnnotations/both_on,_pod_wins_on_a_shared_key (0.00s)
+    --- PASS: TestCostDataAnnotations/nil_pod_map (0.00s)
+    --- PASS: TestCostDataAnnotations/nil_namespace_map (0.00s)
+    --- PASS: TestCostDataAnnotations/both_maps_nil (0.00s)
+=== RUN   TestCostDataModelAnnotationsFollowSettings
+=== RUN   TestCostDataModelAnnotationsFollowSettings/both_on
+=== RUN   TestCostDataModelAnnotationsFollowSettings/unset
+=== RUN   TestCostDataModelAnnotationsFollowSettings/pod_only
+=== RUN   TestCostDataModelAnnotationsFollowSettings/namespace_only
+--- PASS: TestCostDataModelAnnotationsFollowSettings (0.01s)
+    --- PASS: TestCostDataModelAnnotationsFollowSettings/both_on (0.00s)
+    --- PASS: TestCostDataModelAnnotationsFollowSettings/unset (0.00s)
+    --- PASS: TestCostDataModelAnnotationsFollowSettings/pod_only (0.00s)
+    --- PASS: TestCostDataModelAnnotationsFollowSettings/namespace_only (0.00s)
+=== RUN   TestSensitiveReadRoutesRequireAdminAuth
+--- PASS: TestSensitiveReadRoutesRequireAdminAuth (0.00s)
+=== RUN   TestOrphanedPodsRequiresAdminToken
+=== RUN   TestOrphanedPodsRequiresAdminToken/token_unset
+=== RUN   TestOrphanedPodsRequiresAdminToken/no_credential
+=== RUN   TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential
+=== RUN   TestOrphanedPodsRequiresAdminToken/wrong_token
+=== RUN   TestOrphanedPodsRequiresAdminToken/correct_token
+--- PASS: TestOrphanedPodsRequiresAdminToken (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/token_unset (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/no_credential (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/not_a_bearer_credential (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/wrong_token (0.00s)
+    --- PASS: TestOrphanedPodsRequiresAdminToken/correct_token (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/costmodel	1.071s
+exit code: 0

@@ -1,0 +1,16 @@
+diff --git a/pkg/costmodel/costdata_annotations_standin.go b/pkg/costmodel/costdata_annotations_standin.go
+new file mode 100644
+--- /dev/null
++++ b/pkg/costmodel/costdata_annotations_standin.go
+@@ -0,0 +1,11 @@
++package costmodel
++
++import "maps"
++
++// Merges the two maps whatever the settings are, as the original code does.
++func costDataAnnotations(pod, namespace map[string]string, _, _ bool) map[string]string {
++	annotations := make(map[string]string)
++	maps.Copy(annotations, namespace)
++	maps.Copy(annotations, pod)
++	return annotations
++}
