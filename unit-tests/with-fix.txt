@@ -1,0 +1,78 @@
+pull request commit: 8e0d1df5acda3b589f29034019bebfbda4591aaa
+go version go1.27.4 darwin/arm64
+in modules/prometheus-source:
+
+$ go test -trimpath -count=1 -v -run Malformed ./pkg/prom/
+=== RUN   TestNewQueryResultsMalformedResponse
+=== RUN   TestNewQueryResultsMalformedResponse/no_response
+=== RUN   TestNewQueryResultsMalformedResponse/neither_data_nor_error
+=== RUN   TestNewQueryResultsMalformedResponse/data_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_result_field
+=== RUN   TestNewQueryResultsMalformedResponse/result_not_an_array
+=== RUN   TestNewQueryResultsMalformedResponse/series_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_metric_field
+=== RUN   TestNewQueryResultsMalformedResponse/metric_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_value_field
+=== RUN   TestNewQueryResultsMalformedResponse/values_not_an_array
+=== RUN   TestNewQueryResultsMalformedResponse/sample_not_a_pair
+=== RUN   TestNewQueryResultsMalformedResponse/unparsable_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_array
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_string
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_number
+=== RUN   TestNewQueryResultsMalformedResponse/numeric_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/null_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/string_timestamp
+=== RUN   TestNewQueryResultsMalformedResponse/null_timestamp
+=== RUN   TestNewQueryResultsMalformedResponse/numeric_sample_value_in_range
+=== RUN   TestNewQueryResultsMalformedResponse/null_sample_value_in_range
+=== RUN   TestNewQueryResultsMalformedResponse/string_timestamp_in_range
+=== RUN   TestNewQueryResultsMalformedResponse/null_timestamp_in_range
+=== RUN   TestNewQueryResultsMalformedResponse/non-string_error_field
+=== RUN   TestNewQueryResultsMalformedResponse/string_error_field
+=== RUN   TestNewQueryResultsMalformedResponse/empty_result
+=== RUN   TestNewQueryResultsMalformedResponse/empty_series_beside_a_good_one
+=== RUN   TestNewQueryResultsMalformedResponse/only_an_empty_series
+=== RUN   TestNewQueryResultsMalformedResponse/valid_vector
+=== RUN   TestNewQueryResultsMalformedResponse/valid_matrix
+=== RUN   TestNewQueryResultsMalformedResponse/NaN_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/+Inf_sample_value
+--- PASS: TestNewQueryResultsMalformedResponse (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_response (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/neither_data_nor_error (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/data_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_result_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/result_not_an_array (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/series_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_metric_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/metric_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_value_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/values_not_an_array (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/sample_not_a_pair (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/unparsable_sample_value (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/top_level_array (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/top_level_string (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/top_level_number (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/numeric_sample_value (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/null_sample_value (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/string_timestamp (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/null_timestamp (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/numeric_sample_value_in_range (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/null_sample_value_in_range (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/string_timestamp_in_range (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/null_timestamp_in_range (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/non-string_error_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/string_error_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/empty_result (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/empty_series_beside_a_good_one (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/only_an_empty_series (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/valid_vector (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/valid_matrix (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/NaN_sample_value (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/+Inf_sample_value (0.00s)
+=== RUN   TestMalformedEmptySeriesDecodedAsUptime
+--- PASS: TestMalformedEmptySeriesDecodedAsUptime (0.00s)
+=== RUN   TestMalformedReplyQueryDoesNotExitProcess
+--- PASS: TestMalformedReplyQueryDoesNotExitProcess (0.07s)
+PASS
+ok  	github.com/opencost/opencost/modules/prometheus-source/pkg/prom	0.389s
+exit code: 0

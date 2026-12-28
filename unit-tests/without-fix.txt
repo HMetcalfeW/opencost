@@ -1,0 +1,108 @@
+pull request commit: 8e0d1df5acda3b589f29034019bebfbda4591aaa
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: modules/prometheus-source/pkg/prom/result.go
+go version go1.27.4 darwin/arm64
+in modules/prometheus-source:
+
+$ go test -trimpath -count=1 -v -run Malformed ./pkg/prom/
+=== RUN   TestNewQueryResultsMalformedResponse
+=== RUN   TestNewQueryResultsMalformedResponse/no_response
+=== RUN   TestNewQueryResultsMalformedResponse/neither_data_nor_error
+=== RUN   TestNewQueryResultsMalformedResponse/data_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_result_field
+=== RUN   TestNewQueryResultsMalformedResponse/result_not_an_array
+=== RUN   TestNewQueryResultsMalformedResponse/series_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_metric_field
+=== RUN   TestNewQueryResultsMalformedResponse/metric_not_an_object
+=== RUN   TestNewQueryResultsMalformedResponse/no_value_field
+=== RUN   TestNewQueryResultsMalformedResponse/values_not_an_array
+=== RUN   TestNewQueryResultsMalformedResponse/sample_not_a_pair
+=== RUN   TestNewQueryResultsMalformedResponse/unparsable_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_array
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is []interface {}, not map[string]interface {}
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_string
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is string, not map[string]interface {}
+=== RUN   TestNewQueryResultsMalformedResponse/top_level_number
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is float64, not map[string]interface {}
+=== RUN   TestNewQueryResultsMalformedResponse/numeric_sample_value
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is float64, not string
+=== RUN   TestNewQueryResultsMalformedResponse/null_sample_value
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is nil, not string
+=== RUN   TestNewQueryResultsMalformedResponse/string_timestamp
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is string, not float64
+=== RUN   TestNewQueryResultsMalformedResponse/null_timestamp
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is nil, not float64
+=== RUN   TestNewQueryResultsMalformedResponse/numeric_sample_value_in_range
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is float64, not string
+=== RUN   TestNewQueryResultsMalformedResponse/null_sample_value_in_range
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is nil, not string
+=== RUN   TestNewQueryResultsMalformedResponse/string_timestamp_in_range
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is string, not float64
+=== RUN   TestNewQueryResultsMalformedResponse/null_timestamp_in_range
+    result_malformed_test.go:32: NewQueryResults panicked: interface conversion: interface {} is nil, not float64
+=== RUN   TestNewQueryResultsMalformedResponse/non-string_error_field
+    result_malformed_test.go:156: error = '' parsing query 'up', want one containing "'42' parsing query 'up'"
+=== RUN   TestNewQueryResultsMalformedResponse/string_error_field
+=== RUN   TestNewQueryResultsMalformedResponse/empty_result
+=== RUN   TestNewQueryResultsMalformedResponse/empty_series_beside_a_good_one
+    result_malformed_test.go:168: got 2 results, want 1
+=== RUN   TestNewQueryResultsMalformedResponse/only_an_empty_series
+    result_malformed_test.go:168: got 1 results, want 0
+=== RUN   TestNewQueryResultsMalformedResponse/valid_vector
+=== RUN   TestNewQueryResultsMalformedResponse/valid_matrix
+=== RUN   TestNewQueryResultsMalformedResponse/NaN_sample_value
+=== RUN   TestNewQueryResultsMalformedResponse/+Inf_sample_value
+--- FAIL: TestNewQueryResultsMalformedResponse (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_response (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/neither_data_nor_error (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/data_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_result_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/result_not_an_array (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/series_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_metric_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/metric_not_an_object (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/no_value_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/values_not_an_array (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/sample_not_a_pair (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/unparsable_sample_value (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/top_level_array (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/top_level_string (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/top_level_number (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/numeric_sample_value (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/null_sample_value (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/string_timestamp (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/null_timestamp (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/numeric_sample_value_in_range (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/null_sample_value_in_range (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/string_timestamp_in_range (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/null_timestamp_in_range (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/non-string_error_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/string_error_field (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/empty_result (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/empty_series_beside_a_good_one (0.00s)
+    --- FAIL: TestNewQueryResultsMalformedResponse/only_an_empty_series (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/valid_vector (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/valid_matrix (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/NaN_sample_value (0.00s)
+    --- PASS: TestNewQueryResultsMalformedResponse/+Inf_sample_value (0.00s)
+=== RUN   TestMalformedEmptySeriesDecodedAsUptime
+    result_malformed_test.go:196: decoding uptime panicked: runtime error: index out of range [0] with length 0
+--- FAIL: TestMalformedEmptySeriesDecodedAsUptime (0.00s)
+=== RUN   TestMalformedReplyQueryDoesNotExitProcess
+    result_malformed_test.go:230: query subprocess: exit status 2
+        === RUN   TestMalformedReplyQueryDoesNotExitProcess
+        panic: interface conversion: interface {} is float64, not string
+        
+        goroutine 10 [running]:
+        github.com/opencost/opencost/modules/prometheus-source/pkg/prom.parseDataPoint({0x102d898ba?, 0x1034bbb08?}, {0x1033f6678?, 0x1548812c090?})
+        	github.com/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:200 +0x198
+        github.com/opencost/opencost/modules/prometheus-source/pkg/prom.NewQueryResults({0x102d898ba, 0x2}, {0x103414bc8, 0x154881023c0}, 0x1548812e1b0)
+        	github.com/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:147 +0x4a8
+        github.com/opencost/opencost/modules/prometheus-source/pkg/prom.runQuery({0x102d898ba, 0x2}, 0x154880a8300, 0x15487e71030, {0x0?, 0x0?, 0x10359fae0?}, {0x0, 0x0})
+        	github.com/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:210 +0x22c
+        created by github.com/opencost/opencost/modules/prometheus-source/pkg/prom.(*Context).QueryAtTime in goroutine 8
+        	github.com/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:128 +0xc8
+--- FAIL: TestMalformedReplyQueryDoesNotExitProcess (0.01s)
+FAIL
+FAIL	github.com/opencost/opencost/modules/prometheus-source/pkg/prom	0.386s
+FAIL
+exit code: 1
