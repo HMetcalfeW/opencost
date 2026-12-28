@@ -1,0 +1,94 @@
+pull request commit: 8d671caba7ff8f8a37de220864ef95d76190a8b9
+go version go1.27.4 darwin/arm64
+in modules/prometheus-source:
+
+$ go test -trimpath -count=1 -v -run Warning ./pkg/prom/
+=== RUN   TestWarningsFrom
+--- PASS: TestWarningsFrom (0.00s)
+=== RUN   TestQueryWarnings
+=== RUN   TestQueryWarnings/instant
+=== RUN   TestQueryWarnings/instant/ordinary_warning
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning_after_another
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning_with_an_empty_result
+=== RUN   TestQueryWarnings/instant/no_warnings_key
+=== RUN   TestQueryWarnings/instant/empty_list
+=== RUN   TestQueryWarnings/instant/null
+=== RUN   TestQueryWarnings/instant/not_a_list
+=== RUN   TestQueryWarnings/instant/non-string_entries_are_skipped
+=== RUN   TestQueryWarnings/range
+=== RUN   TestQueryWarnings/range/ordinary_warning
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning_after_another
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning_with_an_empty_result
+=== RUN   TestQueryWarnings/range/no_warnings_key
+=== RUN   TestQueryWarnings/range/empty_list
+=== RUN   TestQueryWarnings/range/null
+=== RUN   TestQueryWarnings/range/not_a_list
+=== RUN   TestQueryWarnings/range/non-string_entries_are_skipped
+=== RUN   TestQueryWarnings/real_Prometheus_reply
+--- PASS: TestQueryWarnings (0.01s)
+    --- PASS: TestQueryWarnings/instant (0.01s)
+        --- PASS: TestQueryWarnings/instant/ordinary_warning (0.00s)
+        --- PASS: TestQueryWarnings/instant/no_StoreAPIs_warning (0.00s)
+        --- PASS: TestQueryWarnings/instant/no_StoreAPIs_warning_after_another (0.00s)
+        --- PASS: TestQueryWarnings/instant/no_StoreAPIs_warning_with_an_empty_result (0.00s)
+        --- PASS: TestQueryWarnings/instant/no_warnings_key (0.00s)
+        --- PASS: TestQueryWarnings/instant/empty_list (0.00s)
+        --- PASS: TestQueryWarnings/instant/null (0.00s)
+        --- PASS: TestQueryWarnings/instant/not_a_list (0.00s)
+        --- PASS: TestQueryWarnings/instant/non-string_entries_are_skipped (0.00s)
+    --- PASS: TestQueryWarnings/range (0.00s)
+        --- PASS: TestQueryWarnings/range/ordinary_warning (0.00s)
+        --- PASS: TestQueryWarnings/range/no_StoreAPIs_warning (0.00s)
+        --- PASS: TestQueryWarnings/range/no_StoreAPIs_warning_after_another (0.00s)
+        --- PASS: TestQueryWarnings/range/no_StoreAPIs_warning_with_an_empty_result (0.00s)
+        --- PASS: TestQueryWarnings/range/no_warnings_key (0.00s)
+        --- PASS: TestQueryWarnings/range/empty_list (0.00s)
+        --- PASS: TestQueryWarnings/range/null (0.00s)
+        --- PASS: TestQueryWarnings/range/not_a_list (0.00s)
+        --- PASS: TestQueryWarnings/range/non-string_entries_are_skipped (0.00s)
+    --- PASS: TestQueryWarnings/real_Prometheus_reply (0.00s)
+=== RUN   TestValidateWithNoStoreWarning
+--- PASS: TestValidateWithNoStoreWarning (0.00s)
+=== RUN   TestQueryWarningLogLimit
+=== RUN   TestQueryWarningLogLimit/instant
+=== RUN   TestQueryWarningLogLimit/instant/ordinary_warning
+=== RUN   TestQueryWarningLogLimit/instant/no_StoreAPIs_warning
+=== RUN   TestQueryWarningLogLimit/range
+=== RUN   TestQueryWarningLogLimit/range/ordinary_warning
+=== RUN   TestQueryWarningLogLimit/range/no_StoreAPIs_warning
+--- PASS: TestQueryWarningLogLimit (0.26s)
+    --- PASS: TestQueryWarningLogLimit/instant (0.09s)
+        --- PASS: TestQueryWarningLogLimit/instant/ordinary_warning (0.05s)
+        --- PASS: TestQueryWarningLogLimit/instant/no_StoreAPIs_warning (0.04s)
+    --- PASS: TestQueryWarningLogLimit/range (0.17s)
+        --- PASS: TestQueryWarningLogLimit/range/ordinary_warning (0.04s)
+        --- PASS: TestQueryWarningLogLimit/range/no_StoreAPIs_warning (0.13s)
+=== RUN   TestQueryWarningLogLimitsAreSeparate
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply
+--- PASS: TestQueryWarningLogLimitsAreSeparate (0.52s)
+    --- PASS: TestQueryWarningLogLimitsAreSeparate/instant (0.29s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others (0.13s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs (0.09s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply (0.07s)
+    --- PASS: TestQueryWarningLogLimitsAreSeparate/range (0.23s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others (0.11s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs (0.06s)
+        --- PASS: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply (0.05s)
+=== RUN   TestQueryWarningWithNewline
+=== RUN   TestQueryWarningWithNewline/instant
+=== RUN   TestQueryWarningWithNewline/range
+--- PASS: TestQueryWarningWithNewline (0.04s)
+    --- PASS: TestQueryWarningWithNewline/instant (0.02s)
+    --- PASS: TestQueryWarningWithNewline/range (0.02s)
+PASS
+ok  	github.com/opencost/opencost/modules/prometheus-source/pkg/prom	1.156s
+exit code: 0

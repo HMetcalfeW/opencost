@@ -1,0 +1,227 @@
+pull request commit: 8d671caba7ff8f8a37de220864ef95d76190a8b9
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: modules/prometheus-source/pkg/prom/query.go
+go version go1.27.4 darwin/arm64
+in modules/prometheus-source:
+
+$ go test -trimpath -count=1 -v -run Warning ./pkg/prom/
+=== RUN   TestWarningsFrom
+    query_test.go:26: Unexpected warnings: [], Expected ["Warning #1" "Warning #2"].
+--- FAIL: TestWarningsFrom (0.00s)
+=== RUN   TestQueryWarnings
+=== RUN   TestQueryWarnings/instant
+=== RUN   TestQueryWarnings/instant/ordinary_warning
+    query_warnings_test.go:161: collected warnings = [], want ["store is unavailable"]
+    query_warnings_test.go:161: returned warnings = [], want ["store is unavailable"]
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning
+    query_warnings_test.go:161: collected warnings = [], want ["No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning_after_another
+    query_warnings_test.go:161: collected warnings = [], want ["store is unavailable" "No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["store is unavailable" "No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/instant/no_StoreAPIs_warning_with_an_empty_result
+    query_warnings_test.go:161: collected warnings = [], want ["No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/instant/no_warnings_key
+=== RUN   TestQueryWarnings/instant/empty_list
+=== RUN   TestQueryWarnings/instant/null
+=== RUN   TestQueryWarnings/instant/not_a_list
+=== RUN   TestQueryWarnings/instant/non-string_entries_are_skipped
+    query_warnings_test.go:161: collected warnings = [], want ["first" "second"]
+    query_warnings_test.go:161: returned warnings = [], want ["first" "second"]
+=== RUN   TestQueryWarnings/range
+=== RUN   TestQueryWarnings/range/ordinary_warning
+    query_warnings_test.go:161: collected warnings = [], want ["store is unavailable"]
+    query_warnings_test.go:161: returned warnings = [], want ["store is unavailable"]
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning
+    query_warnings_test.go:161: collected warnings = [], want ["No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning_after_another
+    query_warnings_test.go:161: collected warnings = [], want ["store is unavailable" "No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["store is unavailable" "No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/range/no_StoreAPIs_warning_with_an_empty_result
+    query_warnings_test.go:161: collected warnings = [], want ["No StoreAPIs matched for this query"]
+    query_warnings_test.go:161: returned warnings = [], want ["No StoreAPIs matched for this query"]
+=== RUN   TestQueryWarnings/range/no_warnings_key
+=== RUN   TestQueryWarnings/range/empty_list
+=== RUN   TestQueryWarnings/range/null
+=== RUN   TestQueryWarnings/range/not_a_list
+=== RUN   TestQueryWarnings/range/non-string_entries_are_skipped
+    query_warnings_test.go:161: collected warnings = [], want ["first" "second"]
+    query_warnings_test.go:161: returned warnings = [], want ["first" "second"]
+=== RUN   TestQueryWarnings/real_Prometheus_reply
+    query_warnings_test.go:169: collected warnings = [], want ["PromQL warning: quantile value should be between 0 and 1, got 9 (1:10)"]
+    query_warnings_test.go:169: returned warnings = [], want ["PromQL warning: quantile value should be between 0 and 1, got 9 (1:10)"]
+--- FAIL: TestQueryWarnings (0.01s)
+    --- FAIL: TestQueryWarnings/instant (0.01s)
+        --- FAIL: TestQueryWarnings/instant/ordinary_warning (0.00s)
+        --- FAIL: TestQueryWarnings/instant/no_StoreAPIs_warning (0.00s)
+        --- FAIL: TestQueryWarnings/instant/no_StoreAPIs_warning_after_another (0.00s)
+        --- FAIL: TestQueryWarnings/instant/no_StoreAPIs_warning_with_an_empty_result (0.00s)
+        --- PASS: TestQueryWarnings/instant/no_warnings_key (0.00s)
+        --- PASS: TestQueryWarnings/instant/empty_list (0.00s)
+        --- PASS: TestQueryWarnings/instant/null (0.00s)
+        --- PASS: TestQueryWarnings/instant/not_a_list (0.00s)
+        --- FAIL: TestQueryWarnings/instant/non-string_entries_are_skipped (0.00s)
+    --- FAIL: TestQueryWarnings/range (0.00s)
+        --- FAIL: TestQueryWarnings/range/ordinary_warning (0.00s)
+        --- FAIL: TestQueryWarnings/range/no_StoreAPIs_warning (0.00s)
+        --- FAIL: TestQueryWarnings/range/no_StoreAPIs_warning_after_another (0.00s)
+        --- FAIL: TestQueryWarnings/range/no_StoreAPIs_warning_with_an_empty_result (0.00s)
+        --- PASS: TestQueryWarnings/range/no_warnings_key (0.00s)
+        --- PASS: TestQueryWarnings/range/empty_list (0.00s)
+        --- PASS: TestQueryWarnings/range/null (0.00s)
+        --- PASS: TestQueryWarnings/range/not_a_list (0.00s)
+        --- FAIL: TestQueryWarnings/range/non-string_entries_are_skipped (0.00s)
+    --- FAIL: TestQueryWarnings/real_Prometheus_reply (0.00s)
+=== RUN   TestValidateWithNoStoreWarning
+--- PASS: TestValidateWithNoStoreWarning (0.00s)
+=== RUN   TestQueryWarningLogLimit
+=== RUN   TestQueryWarningLogLimit/instant
+=== RUN   TestQueryWarningLogLimit/instant/ordinary_warning
+    query_warnings_test.go:263: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimit
+        === RUN   TestQueryWarningLogLimit/instant
+        === RUN   TestQueryWarningLogLimit/instant/ordinary_warning
+            query_warnings_test.go:269: 0 warning lines for 20 queries, want 5
+            query_warnings_test.go:272: 0 debug lines for 20 queries, want 20
+        --- FAIL: TestQueryWarningLogLimit (0.00s)
+            --- FAIL: TestQueryWarningLogLimit/instant (0.00s)
+                --- FAIL: TestQueryWarningLogLimit/instant/ordinary_warning (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimit/instant/no_StoreAPIs_warning
+    query_warnings_test.go:278: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimit
+        === RUN   TestQueryWarningLogLimit/instant
+        === RUN   TestQueryWarningLogLimit/instant/no_StoreAPIs_warning
+            query_warnings_test.go:283: 0 warning lines for 20 queries, want 5
+        --- FAIL: TestQueryWarningLogLimit (0.01s)
+            --- FAIL: TestQueryWarningLogLimit/instant (0.01s)
+                --- FAIL: TestQueryWarningLogLimit/instant/no_StoreAPIs_warning (0.01s)
+        FAIL
+=== RUN   TestQueryWarningLogLimit/range
+=== RUN   TestQueryWarningLogLimit/range/ordinary_warning
+    query_warnings_test.go:263: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimit
+        === RUN   TestQueryWarningLogLimit/range
+        === RUN   TestQueryWarningLogLimit/range/ordinary_warning
+            query_warnings_test.go:269: 0 warning lines for 20 queries, want 5
+            query_warnings_test.go:272: 0 debug lines for 20 queries, want 20
+        --- FAIL: TestQueryWarningLogLimit (0.00s)
+            --- FAIL: TestQueryWarningLogLimit/range (0.00s)
+                --- FAIL: TestQueryWarningLogLimit/range/ordinary_warning (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimit/range/no_StoreAPIs_warning
+    query_warnings_test.go:278: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimit
+        === RUN   TestQueryWarningLogLimit/range
+        === RUN   TestQueryWarningLogLimit/range/no_StoreAPIs_warning
+            query_warnings_test.go:283: 0 warning lines for 20 queries, want 5
+        --- FAIL: TestQueryWarningLogLimit (0.00s)
+            --- FAIL: TestQueryWarningLogLimit/range (0.00s)
+                --- FAIL: TestQueryWarningLogLimit/range/no_StoreAPIs_warning (0.00s)
+        FAIL
+--- FAIL: TestQueryWarningLogLimit (0.69s)
+    --- FAIL: TestQueryWarningLogLimit/instant (0.61s)
+        --- FAIL: TestQueryWarningLogLimit/instant/ordinary_warning (0.09s)
+        --- FAIL: TestQueryWarningLogLimit/instant/no_StoreAPIs_warning (0.52s)
+    --- FAIL: TestQueryWarningLogLimit/range (0.08s)
+        --- FAIL: TestQueryWarningLogLimit/range/ordinary_warning (0.05s)
+        --- FAIL: TestQueryWarningLogLimit/range/no_StoreAPIs_warning (0.04s)
+=== RUN   TestQueryWarningLogLimitsAreSeparate
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others
+    query_warnings_test.go:306: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others
+            query_warnings_test.go:312: 0 lines "fetching query 'up': no Thanos store matched, so the result may be incomplete", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.01s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant (0.01s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others (0.01s)
+        FAIL
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs
+    query_warnings_test.go:306: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs
+            query_warnings_test.go:312: 0 lines "fetching query 'up': \"100% of %s stores failed\"", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.00s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant (0.00s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply
+    query_warnings_test.go:319: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant
+        === RUN   TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply
+            query_warnings_test.go:328: 0 lines "fetching query 'up': no Thanos store matched, so the result may be incomplete", want 1
+            query_warnings_test.go:328: 0 lines "fetching query 'up': \"100% of %s stores failed\"", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.00s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant (0.00s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others
+    query_warnings_test.go:306: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others
+            query_warnings_test.go:312: 0 lines "fetching query 'up': no Thanos store matched, so the result may be incomplete", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.00s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/range (0.00s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs
+    query_warnings_test.go:306: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs
+            query_warnings_test.go:312: 0 lines "fetching query 'up': \"100% of %s stores failed\"", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.00s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/range (0.00s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs (0.00s)
+        FAIL
+=== RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply
+    query_warnings_test.go:319: test in new process: exit status 1
+        === RUN   TestQueryWarningLogLimitsAreSeparate
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range
+        === RUN   TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply
+            query_warnings_test.go:328: 0 lines "fetching query 'up': no Thanos store matched, so the result may be incomplete", want 1
+            query_warnings_test.go:328: 0 lines "fetching query 'up': \"100% of %s stores failed\"", want 1
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate (0.00s)
+            --- FAIL: TestQueryWarningLogLimitsAreSeparate/range (0.00s)
+                --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply (0.00s)
+        FAIL
+--- FAIL: TestQueryWarningLogLimitsAreSeparate (0.79s)
+    --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant (0.66s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/no_StoreAPIs_after_others (0.02s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs (0.02s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/instant/others_after_no_StoreAPIs_in_one_reply (0.62s)
+    --- FAIL: TestQueryWarningLogLimitsAreSeparate/range (0.13s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/no_StoreAPIs_after_others (0.02s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs (0.09s)
+        --- FAIL: TestQueryWarningLogLimitsAreSeparate/range/others_after_no_StoreAPIs_in_one_reply (0.02s)
+=== RUN   TestQueryWarningWithNewline
+=== RUN   TestQueryWarningWithNewline/instant
+    query_warnings_test.go:340: test in new process: exit status 1
+        === RUN   TestQueryWarningWithNewline
+        === RUN   TestQueryWarningWithNewline/instant
+            query_warnings_test.go:347: want 2 lines that each hold the whole warning, got [""]
+        --- FAIL: TestQueryWarningWithNewline (0.00s)
+            --- FAIL: TestQueryWarningWithNewline/instant (0.00s)
+        FAIL
+=== RUN   TestQueryWarningWithNewline/range
+    query_warnings_test.go:340: test in new process: exit status 1
+        === RUN   TestQueryWarningWithNewline
+        === RUN   TestQueryWarningWithNewline/range
+            query_warnings_test.go:347: want 2 lines that each hold the whole warning, got [""]
+        --- FAIL: TestQueryWarningWithNewline (0.00s)
+            --- FAIL: TestQueryWarningWithNewline/range (0.00s)
+        FAIL
+--- FAIL: TestQueryWarningWithNewline (0.19s)
+    --- FAIL: TestQueryWarningWithNewline/instant (0.02s)
+    --- FAIL: TestQueryWarningWithNewline/range (0.17s)
+FAIL
+FAIL	github.com/opencost/opencost/modules/prometheus-source/pkg/prom	2.318s
+FAIL
+exit code: 1

@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1798495647.475,"+Inf"]}]},"warnings":["PromQL warning: quantile value should be between 0 and 1, got 9 (1:10)"]}
