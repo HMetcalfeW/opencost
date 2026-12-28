@@ -1,0 +1,71 @@
+diff --git a/modules/collector-source/pkg/scrape/dcgm.go b/modules/collector-source/pkg/scrape/dcgm.go
+index 8e9a873..2f564c4 100644
+--- a/modules/collector-source/pkg/scrape/dcgm.go
++++ b/modules/collector-source/pkg/scrape/dcgm.go
+@@ -22,7 +22,7 @@ func newDCGMScrapper(clusterCache clustercache.ClusterCache) Scraper {
+ }
+ 
+ func newDCGMTargetScraper(provider target.TargetProvider, enrich UpdateEnricher) *TargetScraper {
+-	return newTargetScrapper(
++	s := newTargetScrapper(
+ 		event.DCGMScraperName,
+ 		provider,
+ 		[]string{
+@@ -31,6 +31,9 @@ func newDCGMTargetScraper(provider target.TargetProvider, enrich UpdateEnricher)
+ 		},
+ 		true,
+ 		enrich)
++	s.maxReplyBytes = maxTargetReplyBytes
++	s.onInvalidSample = dropSample
++	return s
+ }
+ 
+ // podUIDEnricher backfills pod_uid on a DCGM update using its own namespace/pod name labels,
+diff --git a/modules/collector-source/pkg/scrape/network.go b/modules/collector-source/pkg/scrape/network.go
+index 6f76289..e976c99 100644
+--- a/modules/collector-source/pkg/scrape/network.go
++++ b/modules/collector-source/pkg/scrape/network.go
+@@ -26,7 +26,7 @@ func newNetworkScraper(
+ }
+ 
+ func newNetworkTargetScraper(provider target.TargetProvider) *TargetScraper {
+-	return newTargetScrapper(
++	s := newTargetScrapper(
+ 		event.NetworkCostsScraperName,
+ 		provider,
+ 		[]string{
+@@ -35,6 +35,9 @@ func newNetworkTargetScraper(provider target.TargetProvider) *TargetScraper {
+ 		},
+ 		true,
+ 		nil)
++	s.maxReplyBytes = maxTargetReplyBytes
++	s.onInvalidSample = discardReply
++	return s
+ }
+ 
+ type NetworkTargetProvider struct {
+diff --git a/modules/collector-source/pkg/scrape/targetscraper.go b/modules/collector-source/pkg/scrape/targetscraper.go
+index 3beca48..189be5e 100644
+--- a/modules/collector-source/pkg/scrape/targetscraper.go
++++ b/modules/collector-source/pkg/scrape/targetscraper.go
+@@ -16,7 +16,20 @@ import (
+ // Scrape().
+ type UpdateEnricher func(update []metric.Update)
+ 
++const maxTargetReplyBytes int64 = 4 << 20
++
++type invalidSampleAction int
++
++const (
++	keepSample invalidSampleAction = iota
++	dropSample
++	discardReply
++)
++
+ type TargetScraper struct {
++	maxReplyBytes   int64
++	onInvalidSample invalidSampleAction
++
+ 	name           string // identifier for the scraper
+ 	targetProvider target.TargetProvider
+ 	metricNames    map[string]struct{} // filter for which metrics will be processed

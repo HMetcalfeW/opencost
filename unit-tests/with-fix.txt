@@ -1,0 +1,100 @@
+pull request commit: 07734039f2201e47ab5ff3f6d0c80a3c4ea1bb6a
+go version go1.27.4 darwin/arm64
+in modules/collector-source:
+
+$ go test -trimpath -count=1 -v -run '^TestScrape(Reply|EndlessReply|BrokenReply|TruncatedHTTPReply|Network|DCGM|Ignores|Without|DroppedSample)' ./pkg/scrape/
+=== RUN   TestScrapeReplyWithinLimit
+=== RUN   TestScrapeReplyWithinLimit/exactly_at_the_limit
+=== RUN   TestScrapeReplyWithinLimit/one_byte_under_the_limit
+=== RUN   TestScrapeReplyWithinLimit/at_the_limit,_one_byte_per_read
+=== RUN   TestScrapeReplyWithinLimit/at_the_limit,_EOF_with_the_data
+--- PASS: TestScrapeReplyWithinLimit (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/exactly_at_the_limit (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/one_byte_under_the_limit (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/at_the_limit,_one_byte_per_read (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/at_the_limit,_EOF_with_the_data (0.00s)
+=== RUN   TestScrapeReplyOverLimit
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_metric_name
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_label_name
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_label_value
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_number
+=== RUN   TestScrapeReplyOverLimit/one_byte_over_the_limit
+=== RUN   TestScrapeReplyOverLimit/cut_at_the_end_of_a_line
+=== RUN   TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte
+--- PASS: TestScrapeReplyOverLimit (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/cut_in_a_metric_name (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/cut_in_a_label_name (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/cut_in_a_label_value (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/cut_in_a_number (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/one_byte_over_the_limit (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/cut_at_the_end_of_a_line (0.00s)
+    --- PASS: TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte (0.00s)
+=== RUN   TestScrapeEndlessReply
+--- PASS: TestScrapeEndlessReply (0.00s)
+=== RUN   TestScrapeBrokenReply
+=== RUN   TestScrapeBrokenReply/once_the_limit_has_been_used_up
+=== RUN   TestScrapeBrokenReply/after_some_data
+=== RUN   TestScrapeBrokenReply/with_the_last_data
+=== RUN   TestScrapeBrokenReply/before_any_data
+=== RUN   TestScrapeBrokenReply/in_the_middle_of_a_line
+--- PASS: TestScrapeBrokenReply (0.00s)
+    --- PASS: TestScrapeBrokenReply/once_the_limit_has_been_used_up (0.00s)
+    --- PASS: TestScrapeBrokenReply/after_some_data (0.00s)
+    --- PASS: TestScrapeBrokenReply/with_the_last_data (0.00s)
+    --- PASS: TestScrapeBrokenReply/before_any_data (0.00s)
+    --- PASS: TestScrapeBrokenReply/in_the_middle_of_a_line (0.00s)
+=== RUN   TestScrapeTruncatedHTTPReply
+--- PASS: TestScrapeTruncatedHTTPReply (0.00s)
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf
+--- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1 (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9 (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1 (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9 (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf (0.00s)
+    --- PASS: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf (0.00s)
+=== RUN   TestScrapeDCGMDropsInvalidSamples
+--- PASS: TestScrapeDCGMDropsInvalidSamples (0.00s)
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics/network
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics/dcgm
+--- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics (0.00s)
+    --- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics/network (0.00s)
+    --- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics/dcgm (0.00s)
+=== RUN   TestScrapeNetworkIncreaseAcrossInvalidSample
+--- PASS: TestScrapeNetworkIncreaseAcrossInvalidSample (0.00s)
+=== RUN   TestScrapeWithoutReplyLimits
+--- PASS: TestScrapeWithoutReplyLimits (0.03s)
+=== RUN   TestScrapeReplyLimitLogging
+=== RUN   TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets
+=== RUN   TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples
+=== RUN   TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply
+=== RUN   TestScrapeReplyLimitLogging/nothing_for_a_normal_reply
+--- PASS: TestScrapeReplyLimitLogging (0.00s)
+    --- PASS: TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets (0.00s)
+    --- PASS: TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples (0.00s)
+    --- PASS: TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply (0.00s)
+    --- PASS: TestScrapeReplyLimitLogging/nothing_for_a_normal_reply (0.00s)
+=== RUN   TestScrapeDroppedSampleWarningIsLimited
+--- PASS: TestScrapeDroppedSampleWarningIsLimited (0.00s)
+PASS
+ok  	github.com/opencost/opencost/modules/collector-source/pkg/scrape	0.695s
+exit code: 0

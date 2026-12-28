@@ -1,0 +1,718 @@
+pull request commit: 07734039f2201e47ab5ff3f6d0c80a3c4ea1bb6a
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: modules/collector-source/pkg/scrape/targetscraper.go modules/collector-source/pkg/scrape/network.go modules/collector-source/pkg/scrape/dcgm.go
+applied names-only.patch
+go version go1.27.4 darwin/arm64
+in modules/collector-source:
+
+$ go test -trimpath -count=1 -v -run '^TestScrape(Reply|EndlessReply|BrokenReply|TruncatedHTTPReply|Network|DCGM|Ignores|Without|DroppedSample)' ./pkg/scrape/
+=== RUN   TestScrapeReplyWithinLimit
+=== RUN   TestScrapeReplyWithinLimit/at_the_limit,_one_byte_per_read
+=== RUN   TestScrapeReplyWithinLimit/at_the_limit,_EOF_with_the_data
+=== RUN   TestScrapeReplyWithinLimit/exactly_at_the_limit
+=== RUN   TestScrapeReplyWithinLimit/one_byte_under_the_limit
+--- PASS: TestScrapeReplyWithinLimit (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/at_the_limit,_one_byte_per_read (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/at_the_limit,_EOF_with_the_data (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/exactly_at_the_limit (0.00s)
+    --- PASS: TestScrapeReplyWithinLimit/one_byte_under_the_limit (0.00s)
+=== RUN   TestScrapeReplyOverLimit
+=== RUN   TestScrapeReplyOverLimit/one_byte_over_the_limit
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/one_byte_over_the_limit
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/one_byte_over_the_limit
+=== RUN   TestScrapeReplyOverLimit/cut_at_the_end_of_a_line
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/cut_at_the_end_of_a_line
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/cut_at_the_end_of_a_line
+=== RUN   TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_metric_name
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_metric_name
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_metric_name
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_label_name
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_label_name
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_label_name
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_label_value
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_label_value
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_label_value
+=== RUN   TestScrapeReplyOverLimit/cut_in_a_number
+    replylimits_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:193
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,5 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=3) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_number
+    replylimits_test.go:195: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:195
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeReplyOverLimit/cut_in_a_number
+--- FAIL: TestScrapeReplyOverLimit (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/one_byte_over_the_limit (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/cut_at_the_end_of_a_line (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/one_byte_over,_byte_by_byte (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/cut_in_a_metric_name (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/cut_in_a_label_name (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/cut_in_a_label_value (0.00s)
+    --- FAIL: TestScrapeReplyOverLimit/cut_in_a_number (0.00s)
+=== RUN   TestScrapeEndlessReply
+    replylimits_test.go:211: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:211
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeEndlessReply
+    replylimits_test.go:212: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:212
+        	Error:      	Not equal: 
+        	            	expected: 1025
+        	            	actual  : 1228800
+        	Test:       	TestScrapeEndlessReply
+        	Messages:   	bytes read from the endless reply
+--- FAIL: TestScrapeEndlessReply (0.04s)
+=== RUN   TestScrapeBrokenReply
+=== RUN   TestScrapeBrokenReply/in_the_middle_of_a_line
+    replylimits_test.go:240: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:240
+        	Error:      	Target error should be in err chain:
+        	            	expected: "connection reset"
+        	            	in chain: "lexical errors: \n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n"
+        	Test:       	TestScrapeBrokenReply/in_the_middle_of_a_line
+    replylimits_test.go:241: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:241
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeBrokenReply/in_the_middle_of_a_line
+        	Messages:   	reads of the broken reply
+=== RUN   TestScrapeBrokenReply/once_the_limit_has_been_used_up
+    replylimits_test.go:240: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:240
+        	Error:      	Target error should be in err chain:
+        	            	expected: "connection reset"
+        	            	in chain: "lexical errors: \n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n"
+        	Test:       	TestScrapeBrokenReply/once_the_limit_has_been_used_up
+    replylimits_test.go:241: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:241
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeBrokenReply/once_the_limit_has_been_used_up
+        	Messages:   	reads of the broken reply
+=== RUN   TestScrapeBrokenReply/after_some_data
+    replylimits_test.go:240: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:240
+        	Error:      	Target error should be in err chain:
+        	            	expected: "connection reset"
+        	            	in chain: "lexical errors: \n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n"
+        	Test:       	TestScrapeBrokenReply/after_some_data
+    replylimits_test.go:241: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:241
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeBrokenReply/after_some_data
+        	Messages:   	reads of the broken reply
+=== RUN   TestScrapeBrokenReply/with_the_last_data
+    replylimits_test.go:240: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:240
+        	Error:      	Target error should be in err chain:
+        	            	expected: "connection reset"
+        	            	in chain: "lexical errors: \n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n"
+        	Test:       	TestScrapeBrokenReply/with_the_last_data
+    replylimits_test.go:241: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:241
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeBrokenReply/with_the_last_data
+        	Messages:   	reads of the broken reply
+=== RUN   TestScrapeBrokenReply/before_any_data
+    replylimits_test.go:240: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:240
+        	Error:      	Target error should be in err chain:
+        	            	expected: "connection reset"
+        	            	in chain: "lexical errors: \n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n * connection reset\n"
+        	Test:       	TestScrapeBrokenReply/before_any_data
+    replylimits_test.go:241: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:241
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeBrokenReply/before_any_data
+        	Messages:   	reads of the broken reply
+--- FAIL: TestScrapeBrokenReply (0.00s)
+    --- FAIL: TestScrapeBrokenReply/in_the_middle_of_a_line (0.00s)
+    --- FAIL: TestScrapeBrokenReply/once_the_limit_has_been_used_up (0.00s)
+    --- FAIL: TestScrapeBrokenReply/after_some_data (0.00s)
+    --- FAIL: TestScrapeBrokenReply/with_the_last_data (0.00s)
+    --- FAIL: TestScrapeBrokenReply/before_any_data (0.00s)
+=== RUN   TestScrapeTruncatedHTTPReply
+    replylimits_test.go:263: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:263
+        	Error:      	Target error should be in err chain:
+        	            	expected: "unexpected EOF"
+        	            	in chain: "lexical errors: \n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n * unexpected EOF\n"
+        	Test:       	TestScrapeTruncatedHTTPReply
+    replylimits_test.go:264: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:264
+        	Error:      	"301" is not less than "10"
+        	Test:       	TestScrapeTruncatedHTTPReply
+        	Messages:   	reads of the truncated reply
+--- FAIL: TestScrapeTruncatedHTTPReply (0.00s)
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf
+=== RUN   TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf
+    replylimits_test.go:281: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:281
+        	Error:      	Not equal: 
+        	            	expected: []string{"normal"}
+        	            	actual  : []string{"normal", "first", "second", "bad", "first", "second"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,8 @@
+        	            	-([]string) (len=1) {
+        	            	- (string) (len=6) "normal"
+        	            	+([]string) (len=6) {
+        	            	+ (string) (len=6) "normal",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second",
+        	            	+ (string) (len=3) "bad",
+        	            	+ (string) (len=5) "first",
+        	            	+ (string) (len=6) "second"
+        	            	 }
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf
+    replylimits_test.go:283: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:283
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf
+--- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1 (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-1e-9 (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_NaN (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_+Inf (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_Inf (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_egress_bytes_total_-Inf (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1 (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-1e-9 (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_NaN (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_+Inf (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_Inf (0.00s)
+    --- FAIL: TestScrapeNetworkDiscardsReplyWithInvalidSample/kubecost_pod_network_ingress_bytes_total_-Inf (0.00s)
+=== RUN   TestScrapeDCGMDropsInvalidSamples
+    replylimits_test.go:302: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:302
+        	Error:      	Not equal: 
+        	            	expected: []string{"0_0", "1_0.5", "2_3e9", "last"}
+        	            	actual  : []string{"0_0", "1_0.5", "2_3e9", "3_-1", "4_-1e-9", "5_NaN", "6_+Inf", "7_Inf", "8_-Inf", "last"}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-([]string) (len=4) {
+        	            	+([]string) (len=10) {
+        	            	  (string) (len=3) "0_0",
+        	            	@@ -4,2 +4,8 @@
+        	            	  (string) (len=5) "2_3e9",
+        	            	+ (string) (len=4) "3_-1",
+        	            	+ (string) (len=7) "4_-1e-9",
+        	            	+ (string) (len=5) "5_NaN",
+        	            	+ (string) (len=6) "6_+Inf",
+        	            	+ (string) (len=5) "7_Inf",
+        	            	+ (string) (len=6) "8_-Inf",
+        	            	  (string) (len=4) "last"
+        	Test:       	TestScrapeDCGMDropsInvalidSamples
+--- FAIL: TestScrapeDCGMDropsInvalidSamples (0.00s)
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics/dcgm
+=== RUN   TestScrapeIgnoresInvalidValuesOfOtherMetrics/network
+--- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics (0.00s)
+    --- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics/dcgm (0.00s)
+    --- PASS: TestScrapeIgnoresInvalidValuesOfOtherMetrics/network (0.00s)
+=== RUN   TestScrapeNetworkIncreaseAcrossInvalidSample
+    replylimits_test.go:393: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:393
+        	Error:      	Not equal: 
+        	            	expected: map[string]float64{"a":6, "b":5}
+        	            	actual  : map[string]float64{"a":0, "b":5}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,3 +1,3 @@
+        	            	 (map[string]float64) (len=2) {
+        	            	- (string) (len=1) "a": (float64) 6,
+        	            	+ (string) (len=1) "a": (float64) 0,
+        	            	  (string) (len=1) "b": (float64) 5
+        	Test:       	TestScrapeNetworkIncreaseAcrossInvalidSample
+--- FAIL: TestScrapeNetworkIncreaseAcrossInvalidSample (0.00s)
+=== RUN   TestScrapeWithoutReplyLimits
+--- PASS: TestScrapeWithoutReplyLimits (0.03s)
+=== RUN   TestScrapeReplyLimitLogging
+=== RUN   TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets
+    replylimits_test.go:508: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:508
+        	Error:      	"" does not contain "dropped 3 negative, NaN or infinite samples"
+        	Test:       	TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets
+    replylimits_test.go:509: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:509
+        	Error:      	"" does not contain "TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets-38"
+        	Test:       	TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets
+    replylimits_test.go:510: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:510
+        	Error:      	"" does not contain "\"level\":\"warn\""
+        	Test:       	TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets
+=== RUN   TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples
+    replylimits_test.go:508: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:508
+        	Error:      	"" does not contain "negative, NaN or infinite sample, discarded"
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples
+    replylimits_test.go:509: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:509
+        	Error:      	"" does not contain "TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples-39"
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples
+    replylimits_test.go:510: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:510
+        	Error:      	"" does not contain "\"level\":\"error\""
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples
+=== RUN   TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply
+    replylimits_test.go:508: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:508
+        	Error:      	"" does not contain "larger than 256 bytes"
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply
+    replylimits_test.go:509: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:509
+        	Error:      	"" does not contain "TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply-40"
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply
+    replylimits_test.go:510: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:510
+        	Error:      	"" does not contain "\"level\":\"error\""
+        	Test:       	TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply
+=== RUN   TestScrapeReplyLimitLogging/nothing_for_a_normal_reply
+--- FAIL: TestScrapeReplyLimitLogging (0.00s)
+    --- FAIL: TestScrapeReplyLimitLogging/one_warning_with_the_count_for_all_targets (0.00s)
+    --- FAIL: TestScrapeReplyLimitLogging/one_error_for_a_reply_with_invalid_samples (0.00s)
+    --- FAIL: TestScrapeReplyLimitLogging/one_error_for_an_oversized_reply (0.00s)
+    --- PASS: TestScrapeReplyLimitLogging/nothing_for_a_normal_reply (0.00s)
+=== RUN   TestScrapeDroppedSampleWarningIsLimited
+    replylimits_test.go:526: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:526
+        	Error:      	Not equal: 
+        	            	expected: 5
+        	            	actual  : 0
+        	Test:       	TestScrapeDroppedSampleWarningIsLimited
+    replylimits_test.go:527: 
+        	Error Trace:	github.com/opencost/opencost/modules/collector-source/pkg/scrape/replylimits_test.go:527
+        	Error:      	"" does not contain "suppressing future logs"
+        	Test:       	TestScrapeDroppedSampleWarningIsLimited
+--- FAIL: TestScrapeDroppedSampleWarningIsLimited (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/modules/collector-source/pkg/scrape	1.074s
+FAIL
+exit code: 1
