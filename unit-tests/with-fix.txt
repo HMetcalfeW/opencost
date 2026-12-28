@@ -1,0 +1,85 @@
+pull request commit: 7176c2bdcb13c2584c742a54932d2b20498f143e
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^(TestNodePricing.*|TestAzurePricingSnapshots|TestDownloadPricingDataLeavesSharedConfigAlone)$' ./pkg/cloud/azure/
+=== RUN   TestNodePricingDoesNotHoldLockDuringRetailLookup
+--- PASS: TestNodePricingDoesNotHoldLockDuringRetailLookup (0.00s)
+=== RUN   TestNodePricingKeepsPriceStoredDuringRetailLookup
+--- PASS: TestNodePricingKeepsPriceStoredDuringRetailLookup (0.00s)
+=== RUN   TestNodePricingStoresRetailPriceUnderWriteLock
+--- PASS: TestNodePricingStoresRetailPriceUnderWriteLock (0.00s)
+=== RUN   TestNodePricingGPUCountIsPerNode
+=== RUN   TestNodePricingGPUCountIsPerNode/price_already_cached,_GPU_node_first_true
+=== RUN   TestNodePricingGPUCountIsPerNode/price_already_cached,_GPU_node_first_false
+=== RUN   TestNodePricingGPUCountIsPerNode/price_from_retail_lookup,_GPU_node_first_true
+=== RUN   TestNodePricingGPUCountIsPerNode/price_from_retail_lookup,_GPU_node_first_false
+--- PASS: TestNodePricingGPUCountIsPerNode (0.00s)
+    --- PASS: TestNodePricingGPUCountIsPerNode/price_already_cached,_GPU_node_first_true (0.00s)
+    --- PASS: TestNodePricingGPUCountIsPerNode/price_already_cached,_GPU_node_first_false (0.00s)
+    --- PASS: TestNodePricingGPUCountIsPerNode/price_from_retail_lookup,_GPU_node_first_true (0.00s)
+    --- PASS: TestNodePricingGPUCountIsPerNode/price_from_retail_lookup,_GPU_node_first_false (0.00s)
+=== RUN   TestAzurePricingSnapshots
+=== RUN   TestAzurePricingSnapshots/AllNodePricing
+=== RUN   TestAzurePricingSnapshots/AllNodePricing/waits_for_the_write_lock
+=== RUN   TestAzurePricingSnapshots/AllNodePricing/same_type_and_JSON_as_the_cache
+=== RUN   TestAzurePricingSnapshots/AllNodePricing/no_prices_loaded
+=== RUN   TestAzurePricingSnapshots/AllNodePricing/changing_the_result_leaves_the_prices_alone
+=== RUN   TestAzurePricingSnapshots/AllNodePricing/later_refresh_leaves_the_result_alone
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary/waits_for_the_write_lock
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary/same_type_and_JSON_as_the_cache
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary/no_prices_loaded
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary/changing_the_result_leaves_the_prices_alone
+=== RUN   TestAzurePricingSnapshots/PricingSourceSummary/later_refresh_leaves_the_result_alone
+--- PASS: TestAzurePricingSnapshots (0.00s)
+    --- PASS: TestAzurePricingSnapshots/AllNodePricing (0.00s)
+        --- PASS: TestAzurePricingSnapshots/AllNodePricing/waits_for_the_write_lock (0.00s)
+        --- PASS: TestAzurePricingSnapshots/AllNodePricing/same_type_and_JSON_as_the_cache (0.00s)
+        --- PASS: TestAzurePricingSnapshots/AllNodePricing/no_prices_loaded (0.00s)
+        --- PASS: TestAzurePricingSnapshots/AllNodePricing/changing_the_result_leaves_the_prices_alone (0.00s)
+        --- PASS: TestAzurePricingSnapshots/AllNodePricing/later_refresh_leaves_the_result_alone (0.00s)
+    --- PASS: TestAzurePricingSnapshots/PricingSourceSummary (0.00s)
+        --- PASS: TestAzurePricingSnapshots/PricingSourceSummary/waits_for_the_write_lock (0.00s)
+        --- PASS: TestAzurePricingSnapshots/PricingSourceSummary/same_type_and_JSON_as_the_cache (0.00s)
+        --- PASS: TestAzurePricingSnapshots/PricingSourceSummary/no_prices_loaded (0.00s)
+        --- PASS: TestAzurePricingSnapshots/PricingSourceSummary/changing_the_result_leaves_the_prices_alone (0.00s)
+        --- PASS: TestAzurePricingSnapshots/PricingSourceSummary/later_refresh_leaves_the_result_alone (0.00s)
+=== RUN   TestNodePricingReturnedPrices
+=== RUN   TestNodePricingReturnedPrices/cached_node
+=== RUN   TestNodePricingReturnedPrices/cached_spot_node
+=== RUN   TestNodePricingReturnedPrices/cached_Windows_node
+=== RUN   TestNodePricingReturnedPrices/retail_node
+=== RUN   TestNodePricingReturnedPrices/retail_spot_node
+=== RUN   TestNodePricingReturnedPrices/retail_Windows_node
+=== RUN   TestNodePricingReturnedPrices/failed_lookup
+=== RUN   TestNodePricingReturnedPrices/failed_lookup,_spot_node
+=== RUN   TestNodePricingReturnedPrices/failed_lookup,_GPU_node
+=== RUN   TestNodePricingReturnedPrices/failed_lookup,_virtual_node
+--- PASS: TestNodePricingReturnedPrices (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/cached_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/cached_spot_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/cached_Windows_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/retail_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/retail_spot_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/retail_Windows_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/failed_lookup (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/failed_lookup,_spot_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/failed_lookup,_GPU_node (0.00s)
+    --- PASS: TestNodePricingReturnedPrices/failed_lookup,_virtual_node (0.00s)
+=== RUN   TestDownloadPricingDataLeavesSharedConfigAlone
+=== RUN   TestDownloadPricingDataLeavesSharedConfigAlone/account_and_offer_from_the_environment
+=== RUN   TestDownloadPricingDataLeavesSharedConfigAlone/account_and_offer_from_the_config
+--- PASS: TestDownloadPricingDataLeavesSharedConfigAlone (0.01s)
+    --- PASS: TestDownloadPricingDataLeavesSharedConfigAlone/account_and_offer_from_the_environment (0.00s)
+    --- PASS: TestDownloadPricingDataLeavesSharedConfigAlone/account_and_offer_from_the_config (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/cloud/azure	0.539s
+exit code: 0
+
+$ env GORACE=halt_on_error=1 go test -trimpath -count=1 -race -run '^TestAzurePricingConcurrentAccess$' ./pkg/cloud/azure/
+ok  	github.com/opencost/opencost/pkg/cloud/azure	2.871s
+exit code: 0
+
+$ go test -trimpath -count=20 -run '^TestAzurePricingConcurrentAccess$' ./pkg/cloud/azure/
+ok  	github.com/opencost/opencost/pkg/cloud/azure	0.885s
+exit code: 0
