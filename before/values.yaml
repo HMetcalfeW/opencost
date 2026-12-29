@@ -1,0 +1,14 @@
+opencost:
+  mcp:
+    enabled: true
+    port: 8081
+  exporter:
+    collectorDataSource:
+      enabled: true
+    extraEnv:
+      PPROF_ENABLED: "true"
+  prometheus:
+    internal:
+      enabled: false
+  ui:
+    enabled: false

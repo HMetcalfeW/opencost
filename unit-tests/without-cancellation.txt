@@ -1,0 +1,20 @@
+pull request commit: 36df90fe7a4704dff7576e86b757a3fc4a78eece
+removed from pkg/cmd/costmodel/costmodel.go: sdkServer.AddReceivingMiddleware(cancelWithHTTPRequest)
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run MCPServerCancellation ./pkg/cmd/costmodel/
+=== RUN   TestMCPServerCancellation
+=== RUN   TestMCPServerCancellation/cancelling_a_client_call_cancels_its_query
+    costmodel_mcp_test.go:402: timed out waiting for the query to be cancelled
+=== RUN   TestMCPServerCancellation/dropping_the_connection_cancels_the_query
+    costmodel_mcp_test.go:426: timed out waiting for the query to be cancelled
+=== RUN   TestMCPServerCancellation/cancelling_one_call_leaves_the_other_running
+    costmodel_mcp_test.go:448: timed out waiting for the query to be cancelled
+--- FAIL: TestMCPServerCancellation (15.08s)
+    --- FAIL: TestMCPServerCancellation/cancelling_a_client_call_cancels_its_query (5.03s)
+    --- FAIL: TestMCPServerCancellation/dropping_the_connection_cancels_the_query (5.01s)
+    --- FAIL: TestMCPServerCancellation/cancelling_one_call_leaves_the_other_running (5.03s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/cmd/costmodel	16.644s
+FAIL
+exit code: 1

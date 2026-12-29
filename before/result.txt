@@ -1,0 +1,50 @@
+== versions
+chart: opencost 2.5.37 from https://opencost.github.io/opencost-helm-chart
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+image ID in the cluster: ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+memory limit: 1Gi
+log: Starting cost-model version 1.122.0 (96c67b0)
+Kubernetes: v1.37.0
+node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+node architecture: arm64
+kind: v0.33.0
+helm: v4.3.2+g8346aaa
+
+== one normal client, before
+initialize: HTTP 200, server opencost-mcp-server 1.122.0, session ID returned: yes
+notifications/initialized: HTTP 202
+tools/list: HTTP 200, tools: get_allocation_costs, get_asset_costs, get_cloud_costs, get_efficiency
+tools/call get_allocation_costs: HTTP 200, tool error: false
+
+== memory as clients connect, one initialize request each
+container and RSS: working set and RSS of the opencost container, from the kubelet's stats/summary
+heap: Go HeapAlloc after a forced garbage collection, from /debug/pprof/heap?gc=1&debug=1
+goroutines: from /debug/pprof/goroutine?debug=1
+OpenCost's own work moves the heap by a few MiB from one reading to the next.
+
+when                               clients     heap MiB container MiB   RSS MiB  goroutines
+start                                    0         33.5          61.3      60.5         119
+short names                            500         33.6          69.4      68.6         619
+short names                           1000         35.9          76.8      76.0        1119
+short names                           1500         39.4          85.3      82.5        1619
+short names                           2000         41.8          92.9      90.1        2119
+60 KiB names                          2100         53.5         101.8      99.0        2219
+60 KiB names                          2200         66.4         125.2     122.3        2319
+60 KiB names                          2300         79.2         149.9     147.0        2419
+60 KiB names                          2400         93.5         171.4     168.4        2519
+after 180s without requests           2400         94.3         130.6     127.6        2519
+
+heap over the 2000 clients with short names (163-byte requests): +8.3 MiB, or 4.2 KiB per client
+heap over the 400 clients with 60 KiB names (61589-byte requests): +51.7 MiB, or 132.4 KiB per client
+still there after 180s without requests, compared with the start:
+  heap: 60.8 MiB
+  container working set: 69.3 MiB
+
+== one normal client, after (worked)
+initialize: HTTP 200, server opencost-mcp-server 1.122.0, session ID returned: yes
+notifications/initialized: HTTP 202
+tools/list: HTTP 200, tools: get_allocation_costs, get_asset_costs, get_cloud_costs, get_efficiency
+tools/call get_allocation_costs: HTTP 200, tool error: false
+
+container restarts: 0
+last termination: none

@@ -1,0 +1,44 @@
+pull request commit: 36df90fe7a4704dff7576e86b757a3fc4a78eece
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run MCPServer ./pkg/cmd/costmodel/
+=== RUN   TestMCPServerKeepsNoSessions
+=== RUN   TestMCPServerKeepsNoSessions/a_session_ID_the_server_never_issued_is_not_looked_up
+=== RUN   TestMCPServerKeepsNoSessions/no_stream_can_be_opened_against_an_earlier_initialize
+--- PASS: TestMCPServerKeepsNoSessions (0.00s)
+    --- PASS: TestMCPServerKeepsNoSessions/a_session_ID_the_server_never_issued_is_not_looked_up (0.00s)
+    --- PASS: TestMCPServerKeepsNoSessions/no_stream_can_be_opened_against_an_earlier_initialize (0.00s)
+=== RUN   TestMCPServerReleasesInitializeParams
+    costmodel_mcp_test.go:181: live heap grew by -16496 bytes over 200 requests
+--- PASS: TestMCPServerReleasesInitializeParams (0.11s)
+=== RUN   TestMCPServerStreamableClient
+--- PASS: TestMCPServerStreamableClient (0.00s)
+=== RUN   TestMCPServerRawClient
+=== RUN   TestMCPServerRawClient/echoing_the_session_header
+=== RUN   TestMCPServerRawClient/sending_no_session_header
+--- PASS: TestMCPServerRawClient (0.00s)
+    --- PASS: TestMCPServerRawClient/echoing_the_session_header (0.00s)
+    --- PASS: TestMCPServerRawClient/sending_no_session_header (0.00s)
+=== RUN   TestMCPServerRequestBodyLimit
+=== RUN   TestMCPServerRequestBodyLimit/a_body_at_the_limit_is_accepted
+=== RUN   TestMCPServerRequestBodyLimit/a_body_over_the_limit_is_refused
+=== RUN   TestMCPServerRequestBodyLimit/a_tool_call_with_the_longest_filter_is_accepted
+--- PASS: TestMCPServerRequestBodyLimit (0.57s)
+    --- PASS: TestMCPServerRequestBodyLimit/a_body_at_the_limit_is_accepted (0.00s)
+    --- PASS: TestMCPServerRequestBodyLimit/a_body_over_the_limit_is_refused (0.00s)
+    --- PASS: TestMCPServerRequestBodyLimit/a_tool_call_with_the_longest_filter_is_accepted (0.02s)
+=== RUN   TestMCPServerCancellation
+=== RUN   TestMCPServerCancellation/cancelling_a_client_call_cancels_its_query
+=== RUN   TestMCPServerCancellation/dropping_the_connection_cancels_the_query
+=== RUN   TestMCPServerCancellation/cancelling_one_call_leaves_the_other_running
+--- PASS: TestMCPServerCancellation (0.01s)
+    --- PASS: TestMCPServerCancellation/cancelling_a_client_call_cancels_its_query (0.00s)
+    --- PASS: TestMCPServerCancellation/dropping_the_connection_cancels_the_query (0.00s)
+    --- PASS: TestMCPServerCancellation/cancelling_one_call_leaves_the_other_running (0.00s)
+=== RUN   TestMCPServerGracefulShutdown
+--- PASS: TestMCPServerGracefulShutdown (0.00s)
+=== RUN   TestStartMCPServerReturnsBindError
+--- PASS: TestStartMCPServerReturnsBindError (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/cmd/costmodel	1.983s
+exit code: 0
