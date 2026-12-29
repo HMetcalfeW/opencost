@@ -12,7 +12,7 @@ This shows on a kind cluster how much memory OpenCost's MCP server still holds a
 
 The unit tests are recorded separately, [at the end](#unit-tests).
 
-The released server keeps a session for every `initialize` request and does not drop it unless the client ends it. The client does not have to log in.
+The released server keeps a session for every `initialize` request and does not drop it unless the client ends it.
 
 Each run:
 
@@ -87,7 +87,7 @@ The script creates a kind cluster called `opencost-mcp-evidence` (set `CLUSTER` 
 
 ## Unit tests
 
-The fix's new tests, run on the original code and on the fix. Needs git and Go.
+Six new tests and two existing ones, run on the original code and on the fix. Needs git and Go.
 
 | Command | Result | Output |
 |---|---|---|
