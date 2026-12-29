@@ -1,0 +1,30 @@
+2026-12-29T00:25:33.678698589Z ??? Log level set to info
+2026-12-29T00:25:33.679077172Z INF Starting cost-model version fix (87dddad5)
+2026-12-29T00:25:33.679105672Z INF Kubernetes enabled: true
+2026-12-29T00:25:33.67911038Z INF Carbon Estimates enabled: false
+2026-12-29T00:25:33.679113755Z INF Cloud Costs enabled: false
+2026-12-29T00:25:33.679116089Z INF MCP Server enabled: true
+2026-12-29T00:25:33.679118255Z INF Custom Costs enabled: false
+2026-12-29T00:25:33.679120589Z INF Inference Cost enabled: false
+2026-12-29T00:25:33.689259297Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T00:25:33.70013038Z INF Unsupported provider, falling back to default
+2026-12-29T00:25:33.801674672Z INF Starting *v1.ConfigMap controller
+2026-12-29T00:25:33.803818089Z WRN failed to resolve path: Opencost/default-cluster/collector - directory Opencost not found
+2026-12-29T00:25:33.803844714Z WRN failed to resolve path: Opencost/default-cluster/collector - directory Opencost not found
+2026-12-29T00:25:33.803851339Z INF restoring 0 wal files with 4 workers
+2026-12-29T00:25:33.804967339Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T00:25:33.80501413Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T00:25:33.805026672Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T00:25:33.806065089Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T00:25:33.806954005Z WRN Failed to read default region from labels on node kind-control-plane
+2026-12-29T00:25:33.80715063Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:25:33.807241339Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:25:33.808174089Z INF Initializing MCP server...
+2026-12-29T00:25:33.808497464Z INF MCP server listening on [::]:8081
+2026-12-29T00:25:33.808580339Z INF HTTP server starting on port 9003
+2026-12-29T00:26:33.810374005Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:26:33.811591297Z WRN No pricing found for key=default, setting values to 0

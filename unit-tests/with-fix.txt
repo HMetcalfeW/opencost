@@ -1,0 +1,95 @@
+pull request commit: 87dddad57e5eb63dccc409765194d71f1f4bff3d
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^(TestMetricsHandler_|TestNewMetricsHandler_|TestMetricsErrorLog_|TestResponseWriterAdapter_Unwrap$|TestKubePodCollector_DuplicateOwnerReferences$|TestKubePodLabelsCollector_DuplicateOwnerReferences$)' ./pkg/metrics/
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError/duplicate_series
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError/invalid_series
+--- PASS: TestMetricsHandler_ContinuesOnCollectorError (0.00s)
+    --- PASS: TestMetricsHandler_ContinuesOnCollectorError/duplicate_series (0.00s)
+    --- PASS: TestMetricsHandler_ContinuesOnCollectorError/invalid_series (0.00s)
+=== RUN   TestMetricsHandler_NoErrorWithoutCollectorError
+--- PASS: TestMetricsHandler_NoErrorWithoutCollectorError (0.00s)
+=== RUN   TestMetricsHandler_KeepsInstrumentation
+--- PASS: TestMetricsHandler_KeepsInstrumentation (0.00s)
+=== RUN   TestMetricsHandler_ErrorLogIsOneShortLine
+--- PASS: TestMetricsHandler_ErrorLogIsOneShortLine (0.00s)
+=== RUN   TestMetricsHandler_ErrorLogIsLimited
+--- PASS: TestMetricsHandler_ErrorLogIsLimited (0.00s)
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour/straight_away
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour/just_short_of_an_hour
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour/an_hour_on
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour/only_once_within_the_next_hour
+=== RUN   TestMetricsErrorLog_LogsAgainAfterAnHour/once_in_every_hour
+--- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour (0.00s)
+    --- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour/straight_away (0.00s)
+    --- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour/just_short_of_an_hour (0.00s)
+    --- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour/an_hour_on (0.00s)
+    --- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour/only_once_within_the_next_hour (0.00s)
+    --- PASS: TestMetricsErrorLog_LogsAgainAfterAnHour/once_in_every_hour (0.00s)
+=== RUN   TestMetricsHandler_WriteErrorsHaveTheirOwnLimit
+--- PASS: TestMetricsHandler_WriteErrorsHaveTheirOwnLimit (0.00s)
+=== RUN   TestMetricsHandler_InFlightLimit
+--- PASS: TestMetricsHandler_InFlightLimit (0.00s)
+=== RUN   TestNewMetricsHandler_AllowsFiveRequestsInFlight
+--- PASS: TestNewMetricsHandler_AllowsFiveRequestsInFlight (0.00s)
+=== RUN   TestNewMetricsHandler_SetsWriteDeadline
+--- PASS: TestNewMetricsHandler_SetsWriteDeadline (0.00s)
+=== RUN   TestMetricsHandler_ServesWithoutWriteDeadlineSupport
+--- PASS: TestMetricsHandler_ServesWithoutWriteDeadlineSupport (0.00s)
+=== RUN   TestMetricsHandler_WriteDeadlineThroughMiddleware
+--- PASS: TestMetricsHandler_WriteDeadlineThroughMiddleware (0.21s)
+=== RUN   TestMetricsHandler_SlotHeldWhileReplyIsWritten
+--- PASS: TestMetricsHandler_SlotHeldWhileReplyIsWritten (0.01s)
+=== RUN   TestMetricsHandler_ReadingClientGetsWholeReply
+--- PASS: TestMetricsHandler_ReadingClientGetsWholeReply (0.03s)
+=== RUN   TestResponseWriterAdapter_Unwrap
+--- PASS: TestResponseWriterAdapter_Unwrap (0.00s)
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/no_owner
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/one_owner
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_names
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_kinds
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+--- PASS: TestKubePodCollector_DuplicateOwnerReferences (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/no_owner (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/one_owner (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_names (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_kinds (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_UID (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones (0.00s)
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/no_owner
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/one_owner
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_names
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_kinds
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+--- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/no_owner (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/one_owner (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_names (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_kinds (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_UID (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones (0.00s)
+PASS
+ok  	github.com/opencost/opencost/pkg/metrics	4.862s
+exit code: 0

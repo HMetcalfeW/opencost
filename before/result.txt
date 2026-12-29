@@ -1,0 +1,43 @@
+== versions
+chart: opencost 2.5.37 from https://opencost.github.io/opencost-helm-chart
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+image ID in the cluster: ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+Kubernetes: v1.37.0
+node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+kind: v0.33.0
+helm: v4.3.2+g8346aaa
+
+== control: a pod with one owner reference
+pod/one-reference created
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=true
+GET /metrics: HTTP 200, 255 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="f50a5a0d-aae1-44bc-930b-9a2816f13f97"} 1
+
+== a pod with the same owner listed twice, differing only in blockOwnerDeletion
+pod/two-references created
+the references that the API server stored:
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=true
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=false
+GET /metrics: HTTP 500, 3 lines that are not comments
+  An error has occurred while serving metrics:
+  
+  collected metric "kube_pod_owner" { label:{name:"namespace" value:"demo"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"kube-root-ca.crt"} label:{name:"pod" value:"two-references"} label:{name:"uid" value:"1bf6ce58-456b-4ab0-9f37-457225f7d66e"} gauge:{value:1}} was collected before with the same name and label values
+kube_pod_owner series for one-reference: 0
+kube_pod_owner series for two-references: 0
+again, 60 seconds later:
+GET /metrics: HTTP 500, 3 lines that are not comments
+  An error has occurred while serving metrics:
+  
+  collected metric "kube_pod_owner" { label:{name:"namespace" value:"demo"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"kube-root-ca.crt"} label:{name:"pod" value:"two-references"} label:{name:"uid" value:"1bf6ce58-456b-4ab0-9f37-457225f7d66e"} gauge:{value:1}} was collected before with the same name and label values
+kube_pod_owner series for one-reference: 0
+kube_pod_owner series for two-references: 0
+
+== after deleting that pod
+pod "two-references" deleted
+GET /metrics: HTTP 200, 285 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="f50a5a0d-aae1-44bc-930b-9a2816f13f97"} 1
+kube_pod_owner series for two-references: 0
+
+container restarts: 0

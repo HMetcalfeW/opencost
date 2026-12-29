@@ -1,0 +1,44 @@
+== versions
+fix source commit: 87dddad57e5eb63dccc409765194d71f1f4bff3d
+uncommitted changes on top of it: no
+built with: go1.27.4
+chart: opencost 2.5.37 from https://opencost.github.io/opencost-helm-chart
+image: localhost/opencost-fix:metrics
+image ID in the cluster: docker.io/library/import-2026-12-29@sha256:b2b774044a4c9790226c3207e4163979a1d64bc7437528b1b4be5d21a148fe49
+Kubernetes: v1.37.0
+node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+kind: v0.33.0
+helm: v4.3.2+g8346aaa
+
+== control: a pod with one owner reference
+pod/one-reference created
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=true
+GET /metrics: HTTP 200, 257 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="d8b01b37-18a8-424b-a972-882679c8dcfd"} 1
+
+== a pod with the same owner listed twice, differing only in blockOwnerDeletion
+pod/two-references created
+the references that the API server stored:
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=true
+  ConfigMap/kube-root-ca.crt blockOwnerDeletion=false
+GET /metrics: HTTP 200, 260 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="d8b01b37-18a8-424b-a972-882679c8dcfd"} 1
+kube_pod_owner series for two-references: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="two-references",uid="09b965ba-b12d-4569-9077-488d37fb9457"} 1
+again, 60 seconds later:
+GET /metrics: HTTP 200, 268 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="d8b01b37-18a8-424b-a972-882679c8dcfd"} 1
+kube_pod_owner series for two-references: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="two-references",uid="09b965ba-b12d-4569-9077-488d37fb9457"} 1
+
+== after deleting that pod
+pod "two-references" deleted
+GET /metrics: HTTP 200, 264 lines that are not comments
+kube_pod_owner series for one-reference: 1
+  kube_pod_owner{namespace="demo",owner_is_controller="false",owner_kind="ConfigMap",owner_name="kube-root-ca.crt",pod="one-reference",uid="d8b01b37-18a8-424b-a972-882679c8dcfd"} 1
+kube_pod_owner series for two-references: 0
+
+container restarts: 0

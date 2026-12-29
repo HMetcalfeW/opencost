@@ -1,0 +1,218 @@
+pull request commit: 87dddad57e5eb63dccc409765194d71f1f4bff3d
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: pkg/metrics/podmetrics.go pkg/metrics/podlabelmetrics.go pkg/metrics/httpmetricmiddleware.go
+replaced pkg/metrics/handler.go with stand-in.go.txt
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^(TestMetricsHandler_|TestNewMetricsHandler_|TestMetricsErrorLog_|TestResponseWriterAdapter_Unwrap$|TestKubePodCollector_DuplicateOwnerReferences$|TestKubePodLabelsCollector_DuplicateOwnerReferences$)' -skip '^TestMetricsErrorLog_' ./pkg/metrics/
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError/duplicate_series
+    handler_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:126
+        	Error:      	Not equal: 
+        	            	expected: 200
+        	            	actual  : 500
+        	Test:       	TestMetricsHandler_ContinuesOnCollectorError/duplicate_series
+        	Messages:   	An error has occurred while serving metrics:
+        	            	
+        	            	collected metric "test_bad" { label:{name:"id" value:"a"} gauge:{value:1}} was collected before with the same name and label values
+=== RUN   TestMetricsHandler_ContinuesOnCollectorError/invalid_series
+    handler_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:126
+        	Error:      	Not equal: 
+        	            	expected: 200
+        	            	actual  : 500
+        	Test:       	TestMetricsHandler_ContinuesOnCollectorError/invalid_series
+        	Messages:   	An error has occurred while serving metrics:
+        	            	
+        	            	error collecting metric Desc{fqName: "test_invalid", help: "An invalid gauge.", constLabels: {}, variableLabels: {}}: cannot be built
+--- FAIL: TestMetricsHandler_ContinuesOnCollectorError (0.00s)
+    --- FAIL: TestMetricsHandler_ContinuesOnCollectorError/duplicate_series (0.00s)
+    --- FAIL: TestMetricsHandler_ContinuesOnCollectorError/invalid_series (0.00s)
+=== RUN   TestMetricsHandler_NoErrorWithoutCollectorError
+    handler_test.go:148: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:148
+        	Error:      	"# HELP promhttp_metric_handler_requests_in_flight Current number of scrapes being served.\n# TYPE promhttp_metric_handler_requests_in_flight gauge\npromhttp_metric_handler_requests_in_flight 1\n# HELP promhttp_metric_handler_requests_total Total number of scrapes by HTTP status code.\n# TYPE promhttp_metric_handler_requests_total counter\npromhttp_metric_handler_requests_total{code=\"200\"} 1\npromhttp_metric_handler_requests_total{code=\"500\"} 0\npromhttp_metric_handler_requests_total{code=\"503\"} 0\n# HELP test_good A test gauge.\n# TYPE test_good gauge\ntest_good{id=\"a\"} 1\ntest_good{id=\"b\"} 1\n" does not contain "promhttp_metric_handler_errors_total{cause=\"gathering\"} 0"
+        	Test:       	TestMetricsHandler_NoErrorWithoutCollectorError
+--- FAIL: TestMetricsHandler_NoErrorWithoutCollectorError (0.00s)
+=== RUN   TestMetricsHandler_KeepsInstrumentation
+--- PASS: TestMetricsHandler_KeepsInstrumentation (0.00s)
+=== RUN   TestMetricsHandler_ErrorLogIsOneShortLine
+    handler_test.go:173: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:173
+        	Error:      	Not equal: 
+        	            	expected: 200
+        	            	actual  : 500
+        	Test:       	TestMetricsHandler_ErrorLogIsOneShortLine
+--- FAIL: TestMetricsHandler_ErrorLogIsOneShortLine (0.00s)
+=== RUN   TestMetricsHandler_ErrorLogIsLimited
+    handler_test.go:193: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:193
+        	Error:      	"[]" should have 5 item(s), but has 0
+        	Test:       	TestMetricsHandler_ErrorLogIsLimited
+    handler_test.go:194: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:194
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestMetricsHandler_ErrorLogIsLimited
+    handler_test.go:196: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:196
+        	Error:      	"An error has occurred while serving metrics:\n\ncollected metric \"test_bad\" { label:{name:\"id\" value:\"a\"} gauge:{value:1}} was collected before with the same name and label values\n" does not contain "promhttp_metric_handler_errors_total{cause=\"gathering\"} 8"
+        	Test:       	TestMetricsHandler_ErrorLogIsLimited
+--- FAIL: TestMetricsHandler_ErrorLogIsLimited (0.00s)
+=== RUN   TestMetricsHandler_WriteErrorsHaveTheirOwnLimit
+    handler_test.go:255: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:255
+        	Error:      	"[]" should have 5 item(s), but has 0
+        	Test:       	TestMetricsHandler_WriteErrorsHaveTheirOwnLimit
+    handler_test.go:257: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:257
+        	Error:      	Not equal: 
+        	            	expected: 200
+        	            	actual  : 500
+        	Test:       	TestMetricsHandler_WriteErrorsHaveTheirOwnLimit
+--- FAIL: TestMetricsHandler_WriteErrorsHaveTheirOwnLimit (0.00s)
+=== RUN   TestMetricsHandler_InFlightLimit
+    handler_test.go:336: request 2 was let in
+--- FAIL: TestMetricsHandler_InFlightLimit (0.00s)
+=== RUN   TestNewMetricsHandler_AllowsFiveRequestsInFlight
+    handler_test.go:344: request 6 was let in
+--- FAIL: TestNewMetricsHandler_AllowsFiveRequestsInFlight (0.00s)
+=== RUN   TestNewMetricsHandler_SetsWriteDeadline
+    handler_test.go:366: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:366
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestNewMetricsHandler_SetsWriteDeadline
+--- FAIL: TestNewMetricsHandler_SetsWriteDeadline (0.00s)
+=== RUN   TestMetricsHandler_ServesWithoutWriteDeadlineSupport
+    handler_test.go:382: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:382
+        	Error:      	"[]" should have 1 item(s), but has 0
+        	Test:       	TestMetricsHandler_ServesWithoutWriteDeadlineSupport
+--- FAIL: TestMetricsHandler_ServesWithoutWriteDeadlineSupport (0.00s)
+=== RUN   TestMetricsHandler_WriteDeadlineThroughMiddleware
+    handler_test.go:447: the handler is still writing to a client that reads nothing
+--- FAIL: TestMetricsHandler_WriteDeadlineThroughMiddleware (10.06s)
+=== RUN   TestMetricsHandler_SlotHeldWhileReplyIsWritten
+    handler_test.go:478: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/handler_test.go:478
+        	Error:      	Not equal: 
+        	            	expected: 503
+        	            	actual  : 200
+        	Test:       	TestMetricsHandler_SlotHeldWhileReplyIsWritten
+--- FAIL: TestMetricsHandler_SlotHeldWhileReplyIsWritten (0.08s)
+=== RUN   TestMetricsHandler_ReadingClientGetsWholeReply
+--- PASS: TestMetricsHandler_ReadingClientGetsWholeReply (0.02s)
+=== RUN   TestResponseWriterAdapter_Unwrap
+    httpmetricmiddleware_test.go:203: the adapter has no Unwrap method
+--- FAIL: TestResponseWriterAdapter_Unwrap (0.00s)
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/no_owner
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/one_owner
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_names
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_kinds
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"true"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+=== RUN   TestKubePodCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	2 error(s) occurred:
+        	            	* collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"one"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	            	* collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"one"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+--- FAIL: TestKubePodCollector_DuplicateOwnerReferences (0.01s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/no_owner (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/one_owner (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_names (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/two_owners_with_different_kinds (0.00s)
+    --- PASS: TestKubePodCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name (0.00s)
+    --- FAIL: TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_UID (0.01s)
+    --- FAIL: TestKubePodCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion (0.00s)
+    --- FAIL: TestKubePodCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion (0.00s)
+    --- FAIL: TestKubePodCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false (0.00s)
+    --- FAIL: TestKubePodCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones (0.00s)
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/no_owner
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/one_owner
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_names
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_kinds
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_UID
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodLabelsCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"true"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"web"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false
+=== RUN   TestKubePodLabelsCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+    podowner_test.go:126: 
+        	Error Trace:	github.com/opencost/opencost/pkg/metrics/podowner_test.go:31
+        	            				github.com/opencost/opencost/pkg/metrics/podowner_test.go:126
+        	Error:      	Received unexpected error:
+        	            	2 error(s) occurred:
+        	            	* collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"one"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	            	* collected metric "kube_pod_owner" { label:{name:"namespace" value:"namespace"} label:{name:"owner_is_controller" value:"false"} label:{name:"owner_kind" value:"ConfigMap"} label:{name:"owner_name" value:"one"} label:{name:"pod" value:"pod"} label:{name:"uid" value:"pod-uid"} gauge:{value:1}} was collected before with the same name and label values
+        	Test:       	TestKubePodLabelsCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones
+--- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/no_owner (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/one_owner (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_names (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/two_owners_with_different_kinds (0.00s)
+    --- PASS: TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_and_non-controller_of_the_same_name (0.00s)
+    --- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_UID (0.00s)
+    --- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences/same_owner_listed_twice,_differing_only_in_blockOwnerDeletion (0.00s)
+    --- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences/references_differ_only_in_apiVersion (0.00s)
+    --- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences/controller_set_to_true_and_to_false (0.00s)
+    --- FAIL: TestKubePodLabelsCollector_DuplicateOwnerReferences/a_repeated_reference_between_distinct_ones (0.00s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/metrics	19.063s
+FAIL
+exit code: 1

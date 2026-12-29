@@ -1,0 +1,32 @@
+2026-12-29T00:23:07.972975007Z ??? Log level set to info
+2026-12-29T00:23:07.973649966Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T00:23:07.973710257Z INF Kubernetes enabled: true
+2026-12-29T00:23:07.973720924Z INF Carbon Estimates enabled: false
+2026-12-29T00:23:07.973728716Z INF Cloud Costs enabled: false
+2026-12-29T00:23:07.973734382Z INF MCP Server enabled: true
+2026-12-29T00:23:07.973739841Z INF Custom Costs enabled: false
+2026-12-29T00:23:07.973745507Z INF Inference Cost enabled: false
+2026-12-29T00:23:07.987878757Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T00:23:07.996703882Z INF Unsupported provider, falling back to default
+2026-12-29T00:23:08.097209841Z INF Starting *v1.ConfigMap controller
+2026-12-29T00:23:08.100955132Z WRN failed to resolve path: Opencost/default-cluster/collector - directory Opencost not found
+2026-12-29T00:23:08.101012632Z WRN failed to resolve path: Opencost/default-cluster/collector - directory Opencost not found
+2026-12-29T00:23:08.101027591Z INF restoring 0 wal files with 4 workers
+2026-12-29T00:23:08.102510549Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T00:23:08.102917549Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T00:23:08.102977757Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T00:23:08.103006174Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T00:23:08.104600216Z WRN Failed to read default region from labels on node kind-control-plane
+2026-12-29T00:23:08.104757591Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:23:08.105728882Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:23:08.107513049Z INF Initializing MCP server...
+2026-12-29T00:23:08.108100091Z INF MCP server listening on [::]:8081
+2026-12-29T00:23:08.108183674Z INF HTTP server starting on port 9003
+2026-12-29T00:23:30.00462517Z ERR failed to parse target: [value and time parse error] expected value, got unexpected token Literal:error
+2026-12-29T00:24:00.01121042Z ERR failed to parse target: [value and time parse error] expected value, got unexpected token Literal:error
+2026-12-29T00:24:08.113792257Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T00:24:08.116111049Z WRN No pricing found for key=default, setting values to 0

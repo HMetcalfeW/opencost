@@ -1,0 +1,30 @@
+package metrics
+
+// Stands in for handler.go so that the new tests compile against the original code: the names
+// the tests call, wired to what /metrics did before, which was promhttp.Handler().
+
+import (
+	"net/http"
+	"time"
+
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+)
+
+const (
+	maxErrorLogsPerKind        = 5
+	maxErrorLogBytes           = 1024
+	maxMetricsRequestsInFlight = 5
+	metricsWriteTimeout        = 60 * time.Second
+)
+
+func NewMetricsHandler() http.Handler { return promhttp.Handler() }
+
+func newMetricsHandler(reg prometheus.Registerer, g prometheus.Gatherer, _ int, _ time.Duration) http.Handler {
+	return promhttp.InstrumentMetricHandler(reg, promhttp.HandlerFor(g, promhttp.HandlerOpts{}))
+}
+
+// metricsErrorLog only lets the tests compile. The original code logged none of these errors.
+type metricsErrorLog struct{}
+
+func (*metricsErrorLog) printlnAt(time.Time, ...any) {}
