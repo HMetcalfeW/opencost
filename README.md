@@ -14,7 +14,7 @@ The CSV tests from the `fix/csv-pricing-read-errors` branch, run on the original
 | All 18 CSV tests | 12 fail | all pass |
 | Full output | [without-fix.txt](unit-tests/without-fix.txt) | [with-fix.txt](unit-tests/with-fix.txt) |
 
-"Without the fix" means the fix commit with `pkg/cloud/provider/csvprovider.go` and `provider.go` put back to `develop` at `3535a89e`. Two tests call a function that `develop` does not have, so for that run the script adds [stand-in.go.txt](unit-tests/stand-in.go.txt), which sets up the CSV parser as `develop` does. The 6 tests that pass on both sides check behavior that must not change.
+"Without the fix" means the fix commit with `pkg/cloud/provider/csvprovider.go` and `provider.go` put back to `develop` at `3535a89e`. Two tests call a function that `develop` does not have, so for that run the script adds [stand-in.go.txt](unit-tests/stand-in.go.txt), which sets up the CSV parser as `develop` does. The 6 tests that pass on both sides check behavior that must not change. Without the fix, the endless read loop from the interrupted-read tests keeps running and writes to the log during later tests. The output of `TestCSVStartupLogOmitsQueryString`, including whether its `no_query` case fails, can therefore differ between runs. When the loop doesn't interfere, the `presigned_URL` case shows the query string in the log line. The totals, 12 failed and 6 passed, were the same in every repeat.
 
 To run it yourself (needs git and Go):
 
