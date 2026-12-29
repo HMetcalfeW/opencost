@@ -1,0 +1,19 @@
+OpenCost: released image ghcr.io/opencost/opencost:1.122.0, digest sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+pod: ready=true restarts=0
+
+Three pods carry the network-costs labels, so OpenCost scrapes them every 10s:
+  redirect-target  answers 302 to http://other-server:8080/metrics (metrics about billing-api)
+  error-target     answers 503 with metrics about search-api in the body
+  healthy-target   answers 200 with metrics about web-frontend
+Scrapes of healthy-target when the results were read: 12
+
+Requests received by other-server, which has none of those labels: 12
+  12 from 10.244.0.36 (the OpenCost pod)
+
+Internet egress cost OpenCost reports for each pod (/allocation, window=today):
+  billing-api   $1.2809   reported only by other-server, behind the redirect
+  search-api    $1.2809   reported only in the 503 reply
+  web-frontend  $1.2809   reported by healthy-target
+
+OpenCost log lines with "failed to scrape target", counted without their time:
+   1 failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused

@@ -1,0 +1,10 @@
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    collectorDataSource: {enabled: true, scrapeInterval: 10s}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: 500m, memory: 384Mi}
+  prometheus:
+    internal: {enabled: false}
+  ui: {enabled: false}

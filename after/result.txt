@@ -1,0 +1,21 @@
+OpenCost: built from https://github.com/HMetcalfeW/opencost.git
+          branch fix/collector-scrape-redirects, commit 22d6cb71e3e21d821adfd3e3b06d8383510b2945
+pod: ready=true restarts=0
+
+Three pods carry the network-costs labels, so OpenCost scrapes them every 10s:
+  redirect-target  answers 302 to http://other-server:8080/metrics (metrics about billing-api)
+  error-target     answers 503 with metrics about search-api in the body
+  healthy-target   answers 200 with metrics about web-frontend
+Scrapes of healthy-target when the results were read: 12
+
+Requests received by other-server, which has none of those labels: 0
+
+Internet egress cost OpenCost reports for each pod (/allocation, window=today):
+  billing-api   $0.0000   reported only by other-server, behind the redirect
+  search-api    $0.0000   reported only in the 503 reply
+  web-frontend  $1.2499   reported by healthy-target
+
+OpenCost log lines with "failed to scrape target", counted without their time:
+  12 failed to scrape target: failed to fetch URL: "http://10.244.0.37:3001/metrics" returned status 302
+  12 failed to scrape target: failed to fetch URL: "http://10.244.0.38:3001/metrics" returned status 503
+   1 failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
