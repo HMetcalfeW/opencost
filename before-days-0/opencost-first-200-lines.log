@@ -1,0 +1,200 @@
+2026-12-29T18:49:21.318119548Z ??? Log level set to info
+2026-12-29T18:49:21.318857173Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T18:49:21.318944257Z INF Kubernetes enabled: true
+2026-12-29T18:49:21.318957882Z INF Carbon Estimates enabled: false
+2026-12-29T18:49:21.318961507Z INF Cloud Costs enabled: false
+2026-12-29T18:49:21.318963882Z INF MCP Server enabled: true
+2026-12-29T18:49:21.31896609Z INF Custom Costs enabled: true
+2026-12-29T18:49:21.318968465Z INF Inference Cost enabled: false
+2026-12-29T18:49:21.389537757Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T18:49:21.400507257Z INF Unsupported provider, falling back to default
+2026-12-29T18:49:21.503863424Z INF Starting *v1.ConfigMap controller
+2026-12-29T18:49:21.524899424Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T18:49:21.525046465Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T18:49:21.525097882Z INF restoring 0 wal files with 2 workers
+2026-12-29T18:49:21.538405674Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T18:49:21.54463659Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T18:49:21.545293632Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T18:49:21.545412715Z INF requiring plugins matching your architecture: arm64
+2026-12-29T18:49:21.546537174Z INF CustomCost[stub]: ingestor: build[JMcrT]: Starting build back to 2026-12-27 17:00:00 +0000 UTC in blocks of 1h0m0s
+2026-12-29T18:49:21.550319799Z INF ingestor: building window [2026-12-27T17:00:00+0000, 2026-12-27T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.553Z [DEBUG] plugin[stub]: starting plugin: path=/opt/opencost/plugin/bin/stub.ocplugin.linux.arm64 args=["/opt/opencost/plugin/bin/stub.ocplugin.linux.arm64", "/opt/opencost/plugin/config/stub_config.json"]
+2026-12-29T18:49:21.553981132Z ERR error connecting client for plugin stub: fork/exec /opt/opencost/plugin/bin/stub.ocplugin.linux.arm64: exec format error
+2026-12-29T18:49:21.554026215Z INF ingestor: building window [2026-12-27T18:00:00+0000, 2026-12-27T19:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554036924Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554044257Z INF ingestor: building window [2026-12-27T19:00:00+0000, 2026-12-27T20:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55405134Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554054715Z INF ingestor: building window [2026-12-27T20:00:00+0000, 2026-12-27T21:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554057965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554060924Z INF ingestor: building window [2026-12-27T21:00:00+0000, 2026-12-27T22:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554065007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554073465Z INF ingestor: building window [2026-12-27T22:00:00+0000, 2026-12-27T23:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554081965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55408634Z INF ingestor: building window [2026-12-27T23:00:00+0000, 2026-12-28T00:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554089257Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554093257Z INF ingestor: building window [2026-12-28T00:00:00+0000, 2026-12-28T01:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554096174Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55410284Z INF ingestor: building window [2026-12-28T01:00:00+0000, 2026-12-28T02:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554108132Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554110674Z INF ingestor: building window [2026-12-28T02:00:00+0000, 2026-12-28T03:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554142299Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554159132Z INF ingestor: building window [2026-12-28T03:00:00+0000, 2026-12-28T04:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554169465Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554180965Z INF ingestor: building window [2026-12-28T04:00:00+0000, 2026-12-28T05:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554189007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554195632Z INF ingestor: building window [2026-12-28T05:00:00+0000, 2026-12-28T06:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554205257Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554211632Z INF ingestor: building window [2026-12-28T06:00:00+0000, 2026-12-28T07:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55421534Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55421934Z INF ingestor: building window [2026-12-28T07:00:00+0000, 2026-12-28T08:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55422259Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554226424Z INF ingestor: building window [2026-12-28T08:00:00+0000, 2026-12-28T09:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554231215Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554237715Z INF ingestor: building window [2026-12-28T09:00:00+0000, 2026-12-28T10:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55424559Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554249132Z INF ingestor: building window [2026-12-28T10:00:00+0000, 2026-12-28T11:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554252549Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554256049Z INF ingestor: building window [2026-12-28T11:00:00+0000, 2026-12-28T12:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554259132Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554262674Z INF ingestor: building window [2026-12-28T12:00:00+0000, 2026-12-28T13:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554266174Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55427084Z INF ingestor: building window [2026-12-28T13:00:00+0000, 2026-12-28T14:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554275174Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554278382Z INF ingestor: building window [2026-12-28T14:00:00+0000, 2026-12-28T15:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554280924Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554289132Z INF ingestor: building window [2026-12-28T15:00:00+0000, 2026-12-28T16:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554297299Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554302549Z INF ingestor: building window [2026-12-28T16:00:00+0000, 2026-12-28T17:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55430509Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554307715Z INF ingestor: building window [2026-12-28T17:00:00+0000, 2026-12-28T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554318007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554323507Z INF ingestor: building window [2026-12-28T18:00:00+0000, 2026-12-28T19:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554328424Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554332799Z INF ingestor: building window [2026-12-28T19:00:00+0000, 2026-12-28T20:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554336132Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554338757Z INF ingestor: building window [2026-12-28T20:00:00+0000, 2026-12-28T21:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554341465Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554344132Z INF ingestor: building window [2026-12-28T21:00:00+0000, 2026-12-28T22:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55434659Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554349174Z INF ingestor: building window [2026-12-28T22:00:00+0000, 2026-12-28T23:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554355715Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554360215Z INF ingestor: building window [2026-12-28T23:00:00+0000, 2026-12-29T00:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55436284Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554369382Z INF ingestor: building window [2026-12-29T00:00:00+0000, 2026-12-29T01:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554374632Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554380632Z INF ingestor: building window [2026-12-29T01:00:00+0000, 2026-12-29T02:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554384965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55439109Z INF ingestor: building window [2026-12-29T02:00:00+0000, 2026-12-29T03:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554394382Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554402174Z INF ingestor: building window [2026-12-29T03:00:00+0000, 2026-12-29T04:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554407299Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554410215Z INF ingestor: building window [2026-12-29T04:00:00+0000, 2026-12-29T05:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554416465Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55442109Z INF ingestor: building window [2026-12-29T05:00:00+0000, 2026-12-29T06:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554426382Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554432299Z INF ingestor: building window [2026-12-29T06:00:00+0000, 2026-12-29T07:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554435257Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554438424Z INF ingestor: building window [2026-12-29T07:00:00+0000, 2026-12-29T08:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554445882Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554448924Z INF ingestor: building window [2026-12-29T08:00:00+0000, 2026-12-29T09:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554451549Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554454882Z INF ingestor: building window [2026-12-29T09:00:00+0000, 2026-12-29T10:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554461715Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554469715Z INF ingestor: building window [2026-12-29T10:00:00+0000, 2026-12-29T11:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554472965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554476465Z INF ingestor: building window [2026-12-29T11:00:00+0000, 2026-12-29T12:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55447984Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554488465Z INF ingestor: building window [2026-12-29T12:00:00+0000, 2026-12-29T13:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554494715Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554499549Z INF ingestor: building window [2026-12-29T13:00:00+0000, 2026-12-29T14:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554507174Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554512965Z INF ingestor: building window [2026-12-29T14:00:00+0000, 2026-12-29T15:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554517007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554520465Z INF ingestor: building window [2026-12-29T15:00:00+0000, 2026-12-29T16:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554526674Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55453359Z INF ingestor: building window [2026-12-29T16:00:00+0000, 2026-12-29T17:00:00+0000) for plugin stub
+2026-12-29T18:49:21.554542424Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.554553007Z INF ingestor: building window [2026-12-29T17:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55457459Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55458309Z INF CustomCost[stub]: ingestor: build[JMcrT]: completed in 8.120292ms
+2026-12-29T18:49:21.554624632Z WRN Failed to read default region from labels on node opencost-4518-control-plane
+2026-12-29T18:49:21.555198965Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555238465Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555250007Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555258007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555265757Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555272632Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555279757Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55528734Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555294299Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555301549Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55530809Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555315674Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55532309Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555329507Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555337882Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555344965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555375299Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555385632Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555393507Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555399965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555412049Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555420882Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555427424Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.555434299Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.555449632Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557441674Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557488424Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557507049Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557517465Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557536049Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55754834Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557556424Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557573465Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557589674Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557597382Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557603965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557620799Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557629549Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55763909Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557659049Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557668757Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55767659Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557683715Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557689965Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557696799Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557703215Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557710715Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55772459Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55773159Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557737757Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55774409Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557751215Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557792215Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557800757Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557808757Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557819382Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557829882Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557844132Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557852632Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55785909Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.55786659Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55787284Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557903715Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55791859Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557925507Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557935924Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557943299Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557956799Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.557987715Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.557999007Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.558006049Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.55801909Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.558027424Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.558033715Z ERR error connecting client for plugin stub: exec: Stdout already set
+2026-12-29T18:49:21.558040174Z INF ingestor: building window [2026-12-29T18:00:00+0000, 2026-12-29T18:00:00+0000) for plugin stub
+2026-12-29T18:49:21.558046174Z ERR error connecting client for plugin stub: exec: Stdout already set

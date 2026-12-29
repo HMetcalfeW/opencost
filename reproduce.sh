@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Shows which time windows OpenCost asks a custom cost plugin for when CUSTOM_COST_QUERY_WINDOW_DAYS is 14.
+# Set DAYS to try another value, for example: DAYS=0 ./reproduce.sh before
 #
 #   ./reproduce.sh before   the released v1.122.0
 #   ./reproduce.sh after    this pull request's branch, built from source
@@ -11,6 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 CLUSTER=${CLUSTER:-opencost-demo}
+DAYS=${DAYS:-14}
 BRANCH=fix/custom-cost-hourly-window
 NS=opencost-demo
 k() { kubectl --context "kind-$CLUSTER" "$@"; }
@@ -44,13 +46,14 @@ fi
 
 clean
 out=out/$mode
+[ "$DAYS" = 14 ] || out=$out-days-$DAYS
 mkdir -p "$out"
 k create namespace "$NS" >/dev/null
 k -n "$NS" apply -f plugin.yaml >/dev/null
 h install demo opencost --repo https://opencost.github.io/opencost-helm-chart --version 2.5.37 \
-  -n "$NS" -f values.yaml ${image[@]+"${image[@]}"} >/dev/null
+  -n "$NS" -f values.yaml --set-string "opencost.exporter.extraEnv.CUSTOM_COST_QUERY_WINDOW_DAYS=$DAYS" ${image[@]+"${image[@]}"} >/dev/null
 k -n "$NS" set env deploy/demo-opencost CUSTOM_COST_ENABLED=true >/dev/null
-k -n "$NS" rollout status deploy/demo-opencost --timeout=180s
+k -n "$NS" rollout status deploy/demo-opencost --timeout="${WAIT:-180}s" || echo "OpenCost did not become ready"
 sleep 10
 k -n "$NS" logs deploy/demo-opencost | sed $'s/\x1b\[[0-9;]*m//g' >"$out/opencost.log"
 
@@ -58,6 +61,8 @@ k -n "$NS" logs deploy/demo-opencost | sed $'s/\x1b\[[0-9;]*m//g' >"$out/opencos
   k -n "$NS" get deploy demo-opencost -o jsonpath='image: {.spec.template.spec.containers[0].image}{"\n"}'
   k -n "$NS" get deploy demo-opencost -o json |
     jq -r '.spec.template.spec.containers[0].env[] | select(.name | startswith("CUSTOM_COST")) | "\(.name)=\(.value)"'
+  k -n "$NS" get pods -o json | jq -r '.items[-1].status.containerStatuses[0] |
+    "pod: ready=\(.ready) restarts=\(.restartCount) last exit=\(.lastState.terminated.reason // "none")"'
   printf '\nREQUESTS  WINDOW LENGTH\n'
   grep 'building window' "$out/opencost.log" |
     jq -Rr 'def t: strptime("%Y-%m-%dT%H:%M:%S+0000") | mktime;

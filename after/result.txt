@@ -1,6 +1,7 @@
-image: localhost/opencost:pr-s6
+image: localhost/opencost:demo
 CUSTOM_COST_ENABLED=true
 CUSTOM_COST_QUERY_WINDOW_DAYS=14
+pod: ready=true restarts=0 last exit=none
 
 REQUESTS  WINDOW LENGTH
 51        1 hours
