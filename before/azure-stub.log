@@ -1,0 +1,7 @@
+retail price request 1: GET prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D298_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false
+retail price request 2: GET prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D103_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false
+retail price request 3: GET prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D214_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false
+token request 1: POST login.microsoftonline.com/00000000-0000-0000-0000-000000000000/oauth2/token?api-version=1.0
+rate card request 1: GET management.azure.com/subscriptions//providers/Microsoft.Commerce/RateCard?%24filter=OfferDurableId+eq+%27MS-AZR-0003p%27+and+Currency+eq+%27USD%27+and+Locale+eq+%27en-US%27+and+RegionInfo+eq+%27US%27&api-version=2015-06-01-preview
+locations request 1: GET management.azure.com/subscriptions//locations?api-version=2016-06-01
+resource types request 1: GET management.azure.com/subscriptions//providers/Microsoft.Compute?api-version=2018-05-01

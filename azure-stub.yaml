@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: azure-stub
+spec:
+  selector: {matchLabels: {app: azure-stub}}
+  template:
+    metadata: {labels: {app: azure-stub}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: azure-stub
+          image: python:3.13.1-alpine3.21
+          command: [python, -u, /stub/azure-stub.py]
+          readinessProbe: {tcpSocket: {port: 443}, periodSeconds: 1}
+          resources:
+            limits: {cpu: "1", memory: 192Mi}
+          volumeMounts:
+            - {name: stub, mountPath: /stub}
+            - {name: tls, mountPath: /tls}
+      volumes:
+        - name: stub
+          configMap: {name: azure-stub}
+        - name: tls
+          secret: {secretName: azure-stub-tls}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: azure-stub
+spec:
+  selector: {app: azure-stub}
+  ports: [{port: 443}]

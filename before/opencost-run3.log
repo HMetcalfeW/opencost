@@ -1,0 +1,91 @@
+===== the container that stopped =====
+2026-12-29T22:01:19.746085461Z ??? Log level set to info
+2026-12-29T22:01:19.746638753Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T22:01:19.746673878Z INF Kubernetes enabled: true
+2026-12-29T22:01:19.746679336Z INF Carbon Estimates enabled: false
+2026-12-29T22:01:19.746682628Z INF Cloud Costs enabled: false
+2026-12-29T22:01:19.746685294Z INF MCP Server enabled: true
+2026-12-29T22:01:19.746688419Z INF Custom Costs enabled: false
+2026-12-29T22:01:19.746691253Z INF Inference Cost enabled: false
+2026-12-29T22:01:19.769958544Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T22:01:19.783279086Z INF Using cloud provider from environment variable: Azure
+2026-12-29T22:01:19.783340961Z INF Found ProviderID starting with "azure", using Azure Provider
+2026-12-29T22:01:19.884490711Z INF Starting *v1.ConfigMap controller
+2026-12-29T22:01:19.887783711Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T22:01:19.887854794Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T22:01:19.887870211Z INF restoring 0 wal files with 2 workers
+2026-12-29T22:01:19.889866544Z INF Could not write Custom Pricing file to path '/var/configs/azure.json'
+2026-12-29T22:01:19.889983128Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T22:01:19.890009003Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T22:01:19.890210461Z WRN 194 out of 203 were in a not ready state when retrieving nodes
+2026-12-29T22:01:19.895772378Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D177_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:01:19.896298128Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-202 
+2026-12-29T22:01:19.896789919Z INF Initializing MCP server...
+2026-12-29T22:01:19.897091419Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-235 
+2026-12-29T22:01:19.897247878Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-278 
+2026-12-29T22:01:19.897326253Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-234 
+2026-12-29T22:01:19.897398003Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-248 
+2026-12-29T22:01:19.897469336Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-219 
+2026-12-29T22:01:19.897567336Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-242 
+2026-12-29T22:01:19.897624628Z INF MCP server listening on [::]:8081
+2026-12-29T22:01:19.897671503Z WRN error reaching direct node api problem getting node address: could not find internal IP address for node demo-size-193 
+2026-12-29T22:01:19.898425461Z INF HTTP server starting on port 9003
+2026-12-29T22:01:19.904958836Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T22:01:19.905167919Z WRN Error making request to https://10.96.0.1:443/api/v1/nodes/demo-size-278/proxy/stats/summary: invalid response 500
+2026-12-29T22:01:19.905209253Z WRN error retrieving node data: problem getting node address: stats/summary
+error retrieving node data from https://10.96.0.1:443/api/v1/nodes/demo-size-278/proxy/stats/summary: requests to https://10.96.0.1:443/api/v1/nodes/demo-size-278/proxy/stats/summary failed
+2026-12-29T22:01:19.906407378Z WRN Error making request to https://10.96.0.1:443/api/v1/nodes/demo-size-202/proxy/stats/summary: invalid response 500
+2026-12-29T22:01:19.906440628Z WRN error retrieving node data: problem getting node address: stats/summary
+error retrieving node data from https://10.96.0.1:443/api/v1/nodes/demo-size-202/proxy/stats/summary: requests to https://10.96.0.1:443/api/v1/nodes/demo-size-202/proxy/stats/summary failed
+2026-12-29T22:01:19.907609211Z WRN Error making request to https://10.96.0.1:443/api/v1/nodes/demo-size-234/proxy/stats/summary: invalid response 500
+2026-12-29T22:01:19.907643836Z WRN error retrieving node data: problem getting node address: stats/summary
+error retrieving node data from https://10.96.0.1:443/api/v1/nodes/demo-size-234/proxy/stats/summary: requests to https://10.96.0.1:443/api/v1/nodes/demo-size-234/proxy/stats/summary failed
+[... lines left out of this file ...]
+2026-12-29T22:02:39.886770554Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.888708429Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.918820846Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.919064887Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.925804679Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.925804471Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D161_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.926640304Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D221_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.927718304Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D221_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.927759471Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D221_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T22:02:39.930612846Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D221_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+fatal error: 2026-12-29T22:02:39.960934387Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D221_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+concurrent map writes
+
+goroutine 6094 [running]:
+internal/runtime/maps.fatal({0x3919607?, 0x990d0?})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/runtime/panic.go:1197 +0x20
+github.com/opencost/opencost/pkg/cloud/azure.(*Azure).addPricing(...)
+	/home/runner/work/opencost/opencost/pkg/cloud/azure/provider.go:1333
+github.com/opencost/opencost/pkg/cloud/azure.(*Azure).NodePricing(0x40bf1c09b380, {0x82a6498?, 0x40bf1eaa56b0?})
+	/home/runner/work/opencost/opencost/pkg/cloud/azure/provider.go:1427 +0xb3c
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).GetNodeCost(0x40bf1c08db00)
+	/home/runner/work/opencost/opencost/pkg/costmodel/costmodel.go:966 +0x22c
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).ComputeCostData(0x40bf1c08db00, {0xc2c52950d536dcaa?, 0x497099d0d?, 0x83fa9a0?}, {0xc2c5295fd536dcaa?, 0x128f50f50d?, 0x83fa9a0?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/costmodel.go:206 +0x284
+github.com/opencost/opencost/pkg/costmodel.(*Accesses).CostDataModel(0x40bf1db708f0, {0x829ec80, 0x40bf1f677560}, 0x40bf1f64ca00, {0x38f7745?, 0x40bf1daa4910?, 0x0?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/router.go:196 +0x2e4
+github.com/julienschmidt/httprouter.(*Router).ServeHTTP(0x40bf1b56c000, {0x829ec80, 0x40bf1f677560}, 0x40bf1f64ca00)
+	/home/runner/go/pkg/mod/github.com/julienschmidt/httprouter@v1.3.0/router.go:387 +0x6bc
+net/http.(*ServeMux).ServeHTTP(0x40bf1f64ca00?, {0x829ec80, 0x40bf1f677560}, 0x40bf1f64ca00)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2927 +0x194
+github.com/opencost/opencost/pkg/metrics.ResponseMetricMiddleware.func1({0x829e860, 0x40bf1f6551d0}, 0x40bf1f64ca00)
+	/home/runner/work/opencost/opencost/pkg/metrics/httpmetricmiddleware.go:121 +0x268
+net/http.HandlerFunc.ServeHTTP(0x40bf1f186a58?, {0x829e860?, 0x40bf1f6551d0?}, 0x3ff3e0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+github.com/opencost/opencost/core/pkg/errors.PanicHandlerMiddleware.func1({0x829e860?, 0x40bf1f6551d0?}, 0x40bf1f186af8?)
+	/home/runner/work/opencost/opencost/core/pkg/errors/panic.go:76 +0x6c
+net/http.HandlerFunc.ServeHTTP(0x0?, {0x829e860?, 0x40bf1f6551d0?}, 0x40bf1f186ae0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+net/http.serverHandler.ServeHTTP({0x40bf1f7b6200?}, {0x829e860?, 0x40bf1f6551d0?}, 0x1?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3440 +0xb0
+net/http.(*conn).serve(0x40bf1f5ffc20, {0x82a53f8, 0x40bf1c648f00})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2161 +0x5a0
+created by net/http.(*Server).Serve in goroutine 187
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3608 +0x3e8

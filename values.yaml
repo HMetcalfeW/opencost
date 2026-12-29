@@ -1,0 +1,25 @@
+# OpenCost with its Azure provider. Azure is azure-stub.py, and the credentials are made up.
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    collectorDataSource: {enabled: true}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: "2", memory: 384Mi}
+    adminToken:
+      enabled: true
+      value: fake-admin-token
+    extraEnv:
+      CLOUD_PROVIDER: Azure
+      AZURE_TENANT_ID: 00000000-0000-0000-0000-000000000000
+      AZURE_CLIENT_ID: 00000000-0000-0000-0000-000000000000
+      AZURE_CLIENT_SECRET: fake-client-secret-not-real
+      # The test CA that signed the stand-in's certificate.
+      SSL_CERT_FILE: /test-ca/ca.crt
+    extraVolumeMounts:
+      - {name: test-ca, mountPath: /test-ca}
+  prometheus:
+    internal: {enabled: false}
+  ui: {enabled: false}
+extraVolumes:
+  - {name: test-ca, configMap: {name: test-ca}}

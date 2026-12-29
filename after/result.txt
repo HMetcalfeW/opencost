@@ -1,0 +1,32 @@
+OpenCost's Azure provider with a stand-in Azure, chart 2.5.37, CPU limit 2, memory limit 384Mi
+mode: after
+image: localhost/opencost:azure-pricing-lock
+image digest: docker.io/library/import-2026-12-29@sha256:a6061a1840bec3f48c3af77fa9d43bb7edc5f6fbbd353d0b2c2a2a0c817bdbd1
+built from commit 7176c2bdcb13c2584c742a54932d2b20498f143e
+provider line in the log: Using cloud provider from environment variable: Azure
+
+1. 200 nodes of different sizes and two nodes of one GPU size, one request at a time.
+  demo-gpu-labelled has the label accelerator=nvidia; demo-gpu-plain does not. Neither reports a GPU to Kubernetes.
+  nodes whose hourly price matches the stand-in price for their size: 202 of 202
+  demo-gpu-labelled  node_gpu_count=1 node_total_hourly_cost=3.0600
+  demo-gpu-plain     node_gpu_count=0 node_total_hourly_cost=3.0600
+  cached price for Standard_NC6s_v3 (GET /allNodePricing): {"hourlyCost":"3.060000","gpu":""}
+  pod: ready=true restarts=0 last exit=none
+
+2. Eight requests at a time, with a price refresh every 3 s.
+  ran for 123 s (limit 120 s)
+  requests sent: 2232, answered with HTTP 200: 2232
+    GET /allNodePricing: 731 of 731
+    GET /costDataModel: 734 of 734
+    GET /pricingSourceSummary: 729 of 729
+    POST /refreshPricing: 38 of 38
+  other outcomes: none
+  first failed connection: none
+  pod: ready=true restarts=0 last exit=none
+
+3. The same check as step 1, after the load.
+  nodes whose hourly price matches the stand-in price for their size: 202 of 202
+  demo-gpu-labelled  node_gpu_count=1 node_total_hourly_cost=3.0600
+  demo-gpu-plain     node_gpu_count=0 node_total_hourly_cost=3.0600
+  cached price for Standard_NC6s_v3 (GET /allNodePricing): {"hourlyCost":"3.060000","gpu":""}
+  pod: ready=true restarts=0 last exit=none

@@ -1,0 +1,90 @@
+===== the container that stopped =====
+2026-12-29T21:54:04.806562468Z ??? Log level set to info
+2026-12-29T21:54:04.806872635Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T21:54:04.806902885Z INF Kubernetes enabled: true
+2026-12-29T21:54:04.806907927Z INF Carbon Estimates enabled: false
+2026-12-29T21:54:04.80691076Z INF Cloud Costs enabled: false
+2026-12-29T21:54:04.806913343Z INF MCP Server enabled: true
+2026-12-29T21:54:04.80691576Z INF Custom Costs enabled: false
+2026-12-29T21:54:04.806917968Z INF Inference Cost enabled: false
+2026-12-29T21:54:04.821067468Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:54:04.829905635Z INF Using cloud provider from environment variable: Azure
+2026-12-29T21:54:04.82999001Z INF Found ProviderID starting with "azure", using Azure Provider
+2026-12-29T21:54:04.930435427Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:54:04.933761885Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:54:04.933800468Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:54:04.933807052Z INF restoring 0 wal files with 2 workers
+2026-12-29T21:54:04.934895052Z WRN 202 out of 203 were in a not ready state when retrieving nodes
+2026-12-29T21:54:04.935944093Z INF Could not write Custom Pricing file to path '/var/configs/azure.json'
+2026-12-29T21:54:04.936054093Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T21:54:04.936083177Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:54:04.939067218Z INF Initializing MCP server...
+2026-12-29T21:54:04.939710052Z INF MCP server listening on [::]:8081
+2026-12-29T21:54:04.939799677Z INF HTTP server starting on port 9003
+2026-12-29T21:54:04.940662385Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D298_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.022875927Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D298_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+
+2026-12-29T21:54:05.022949468Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D103_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.064799593Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D103_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+
+2026-12-29T21:54:05.06486726Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D214_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.106565927Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D214_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+
+2026-12-29T21:54:05.10663776Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D192_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.147849843Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D192_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+
+2026-12-29T21:54:05.147932302Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_NC6s_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.189711885Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_NC6s_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+
+2026-12-29T21:54:05.189764927Z INF done parsing retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_NC6s_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+ logged 5 times: suppressing future logs
+2026-12-29T21:54:05.189802593Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D124_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:54:05.231413593Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D129_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+[... lines left out of this file ...]
+2026-12-29T21:55:25.11517738Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D275_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.116418755Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D275_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.118543672Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.119204172Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.120395755Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.15264813Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.155484922Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.155714089Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.15621188Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+2026-12-29T21:55:25.157200797Z INF starting download retail price payload from "https://prices.azure.com/api/retail/prices?$skip=0&currencyCode='USD'&$filter=armRegionName+eq+%27eastus%27+and+armSkuName+eq+%27Standard_D112_v3%27+and+serviceFamily+eq+%27Compute%27+and+type+eq+%27Consumption%27+and+contains%28meterName%2C%27Low+Priority%27%29+eq+false"
+fatal error: concurrent map writes
+
+goroutine 5526 [running]:
+internal/runtime/maps.fatal({0x3919607?, 0x990d0?})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/runtime/panic.go:1197 +0x20
+github.com/opencost/opencost/pkg/cloud/azure.(*Azure).addPricing(...)
+	/home/runner/work/opencost/opencost/pkg/cloud/azure/provider.go:1333
+github.com/opencost/opencost/pkg/cloud/azure.(*Azure).NodePricing(0x59118ebbf500, {0x82a6498?, 0x591191123530?})
+	/home/runner/work/opencost/opencost/pkg/cloud/azure/provider.go:1427 +0xb3c
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).GetNodeCost(0x591190871560)
+	/home/runner/work/opencost/opencost/pkg/costmodel/costmodel.go:966 +0x22c
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).ComputeCostData(0x591190871560, {0xc2c528e43045108d?, 0x4af122f52?, 0x83fa9a0?}, {0xc2c528f33045108d?, 0x12a7598752?, 0x83fa9a0?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/costmodel.go:206 +0x284
+github.com/opencost/opencost/pkg/costmodel.(*Accesses).CostDataModel(0x59118d8c48f0, {0x829ec80, 0x591190e13230}, 0x59118d9c8140, {0x38f7745?, 0x59119049eaa0?, 0x0?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/router.go:196 +0x2e4
+github.com/julienschmidt/httprouter.(*Router).ServeHTTP(0x59118ecfc960, {0x829ec80, 0x591190e13230}, 0x59118d9c8140)
+	/home/runner/go/pkg/mod/github.com/julienschmidt/httprouter@v1.3.0/router.go:387 +0x6bc
+net/http.(*ServeMux).ServeHTTP(0x59118d9c8140?, {0x829ec80, 0x591190e13230}, 0x59118d9c8140)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2927 +0x194
+github.com/opencost/opencost/pkg/metrics.ResponseMetricMiddleware.func1({0x829e860, 0x591190ac4ff0}, 0x59118d9c8140)
+	/home/runner/work/opencost/opencost/pkg/metrics/httpmetricmiddleware.go:121 +0x268
+net/http.HandlerFunc.ServeHTTP(0x59118e842a58?, {0x829e860?, 0x591190ac4ff0?}, 0x3ff3e0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+github.com/opencost/opencost/core/pkg/errors.PanicHandlerMiddleware.func1({0x829e860?, 0x591190ac4ff0?}, 0x59118e842af8?)
+	/home/runner/work/opencost/opencost/core/pkg/errors/panic.go:76 +0x6c
+net/http.HandlerFunc.ServeHTTP(0x0?, {0x829e860?, 0x591190ac4ff0?}, 0x59118e842ae0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+net/http.serverHandler.ServeHTTP({0x59118ebd9800?}, {0x829e860?, 0x591190ac4ff0?}, 0x1?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3440 +0xb0
+net/http.(*conn).serve(0x591190cdf8c0, {0x82a53f8, 0x59118f2f1530})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2161 +0x5a0
+created by net/http.(*Server).Serve in goroutine 219
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3608 +0x3e8
