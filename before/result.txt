@@ -1,0 +1,30 @@
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+Thanos: quay.io/thanos/thanos:v0.30.2
+
+1. Both stores up
+  allocation for the last 10 minutes: HTTP 200, 14 pods
+  replies with warnings so far: 0
+
+2. One store taken down (partial responses are on)
+  allocation for the last 10 minutes, request 1: HTTP 200, 14 pods
+  allocation for the last 10 minutes, request 2: HTTP 200, 14 pods
+  allocation for the last 10 minutes, request 3: HTTP 200, 14 pods
+  replies with warnings so far: 168
+
+3. Both stores up again; a window from 10 days ago, before either store has data
+  allocation: HTTP 200, 0 pods
+  replies with warnings so far: 224
+
+WARNINGS THANOS SENT
+  replies that carried a warning: 224
+  of those warnings, "No StoreAPIs matched for this query": 56
+  about the store that is down: 168
+  one of them: fetch series for {server="b"} Addr: store-b:10901 LabelSets: {server="b"} Mint: 1798490838828 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing dial tcp 10.96.
+
+LINES IN THE OPENCOST LOG
+  warning lines that quote the reply's warning: 0
+  'further ones suppressed' lines: 0
+  'no Thanos store matched' lines: 0
+  any line with the text of a warning: 0
+
+OpenCost pod: ready=true restarts=0

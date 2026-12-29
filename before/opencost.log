@@ -1,0 +1,39 @@
+2026-12-29T20:47:33.995947219Z ??? Log level set to info
+2026-12-29T20:47:33.996870802Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T20:47:33.996890635Z INF Kubernetes enabled: true
+2026-12-29T20:47:33.99689651Z INF Carbon Estimates enabled: false
+2026-12-29T20:47:33.996901344Z INF Cloud Costs enabled: false
+2026-12-29T20:47:33.996903635Z INF MCP Server enabled: true
+2026-12-29T20:47:33.99691151Z INF Custom Costs enabled: false
+2026-12-29T20:47:33.996916594Z INF Inference Cost enabled: false
+2026-12-29T20:47:34.039607552Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:47:34.07009651Z INF Unsupported provider, falling back to default
+2026-12-29T20:47:34.171267969Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:47:34.173188136Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:47:34.180826052Z INF Success: retrieved the 'up' query against prometheus at: http://counting-proxy:9090
+2026-12-29T20:47:34.224149552Z INF Retrieved a prometheus config file from: http://counting-proxy:9090
+2026-12-29T20:47:34.267823052Z INF Using scrape interval of 60.000000
+2026-12-29T20:47:34.282536677Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:47:34.282590011Z ERR error accessing cloud provider configuration: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:47:34.282634344Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:47:34.284241927Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:47:34.308467552Z INF Initializing MCP server...
+2026-12-29T20:47:34.310456219Z INF MCP server listening on [::]:8081
+2026-12-29T20:47:34.311099469Z INF HTTP server starting on port 9003
+2026-12-29T20:49:02.13388501Z WRN CostModel.ComputeAllocation: Node CPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:02.134242385Z WRN CostModel.ComputeAllocation: Node RAM cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:02.134260676Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:02.487056343Z INF Flushing cost data caches: :0%
+2026-12-29T20:49:18.552416086Z WRN CostModel.ComputeAllocation: Node CPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:18.552629295Z WRN CostModel.ComputeAllocation: Node RAM cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:18.552642086Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.06334817Z WRN CostModel.ComputeAllocation: Node CPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.063391337Z WRN CostModel.ComputeAllocation: Node RAM cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.063398712Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.582734045Z WRN CostModel.ComputeAllocation: Node CPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.58289067Z WRN CostModel.ComputeAllocation: Node RAM cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:49:19.582924295Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"

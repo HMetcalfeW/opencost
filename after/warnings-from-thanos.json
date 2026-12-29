@@ -1,0 +1,7 @@
+{
+  "replies": 224,
+  "seen": {
+    "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\"": 168,
+    "No StoreAPIs matched for this query": 56
+  }
+}

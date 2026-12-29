@@ -1,0 +1,25 @@
+# proxy.py between OpenCost and Thanos Query. It changes nothing; it counts the warnings that pass through.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: counting-proxy}
+spec:
+  selector: {matchLabels: {app: counting-proxy}}
+  template:
+    metadata: {labels: {app: counting-proxy}}
+    spec:
+      containers:
+        - name: proxy
+          image: python:3.13-alpine
+          command: [python3, -u, /proxy/proxy.py]
+          ports: [{containerPort: 9090}]
+          readinessProbe: {httpGet: {path: /_warnings, port: 9090}, periodSeconds: 2}
+          resources: {limits: {memory: 96Mi}}
+          volumeMounts: [{name: script, mountPath: /proxy}]
+      volumes: [{name: script, configMap: {name: counting-proxy}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: counting-proxy}
+spec:
+  selector: {app: counting-proxy}
+  ports: [{port: 9090}]

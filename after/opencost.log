@@ -1,0 +1,55 @@
+2026-12-29T20:50:39.700341638Z ??? Log level set to info
+2026-12-29T20:50:39.700676596Z INF Starting cost-model version dev (HEAD)
+2026-12-29T20:50:39.700694721Z INF Kubernetes enabled: true
+2026-12-29T20:50:39.700700013Z INF Carbon Estimates enabled: false
+2026-12-29T20:50:39.700702805Z INF Cloud Costs enabled: false
+2026-12-29T20:50:39.700706263Z INF MCP Server enabled: true
+2026-12-29T20:50:39.700709388Z INF Custom Costs enabled: false
+2026-12-29T20:50:39.700711846Z INF Inference Cost enabled: false
+2026-12-29T20:50:39.719715305Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:50:39.72625318Z INF Unsupported provider, falling back to default
+2026-12-29T20:50:39.828045763Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:50:39.829898097Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:50:39.837101347Z INF Success: retrieved the 'up' query against prometheus at: http://counting-proxy:9090
+2026-12-29T20:50:39.878773513Z INF Retrieved a prometheus config file from: http://counting-proxy:9090
+2026-12-29T20:50:39.92082418Z INF Using scrape interval of 60.000000
+2026-12-29T20:50:39.924424763Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:50:39.924489138Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:50:39.924525638Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:50:39.926392222Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:50:39.927287055Z INF Initializing MCP server...
+2026-12-29T20:50:39.927583472Z INF MCP server listening on [::]:8081
+2026-12-29T20:50:39.927653222Z INF HTTP server starting on port 9003
+2026-12-29T20:50:39.974834138Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:50:39.974988555Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:51:40.03331193Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:51:40.033846597Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:52:09.50501918Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:52:09.50523268Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:52:09.505258263Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:52:09.611344388Z INF Flushing cost data caches: :0%
+2026-12-29T20:52:25.676979965Z WRN fetching query 'avg(kube_pod_container_status_running{} != 0) by (pod, namespace, uid, cluster_id)[10m:1m]': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\""
+2026-12-29T20:52:25.686532881Z WRN fetching query 'avg(avg_over_time(kube_pod_container_resource_limits{resource="memory", unit="byte", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, cluster_id)': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\""
+2026-12-29T20:52:25.686889006Z WRN fetching query 'max(max_over_time(container_memory_working_set_bytes{container!="", container_name!="POD", container!="POD", }[10m])) by (container_name, container, pod_name, pod, namespace, node, instance, uid, cluster_id)': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\""
+2026-12-29T20:52:25.68696859Z WRN fetching query 'avg(avg_over_time(kube_pod_container_resource_requests{resource="memory", unit="byte", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\""
+2026-12-29T20:52:25.687032381Z WRN fetching query 'avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\""
+2026-12-29T20:52:25.687065673Z INF fetching query 'avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)': "fetch series for {server=\"b\"} Addr: store-b:10901 LabelSets: {server=\"b\"} Mint: 1798491026131 Maxt: 9223372036854775807: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing dial tcp 10.96.32.67:10901: connect: connection refused\"" logged 5 times: suppressing future logs
+2026-12-29T20:52:26.135683548Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:52:26.135780757Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:52:26.135792382Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:52:26.64537184Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:52:26.645448299Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:52:26.645474507Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:52:27.159300591Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:52:27.159396674Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:52:27.159408674Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:52:40.423878972Z WRN fetching query 'avg(kube_pod_container_status_running{} != 0) by (pod, namespace, uid, cluster_id)[10m:1m]': no Thanos store matched, so the result may be incomplete
+2026-12-29T20:52:40.44130368Z WRN fetching query 'avg(avg_over_time(kube_pod_container_resource_limits{resource="memory", unit="byte", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, cluster_id)': no Thanos store matched, so the result may be incomplete
+2026-12-29T20:52:40.444056555Z WRN fetching query 'avg(avg_over_time(kube_pod_container_resource_requests{resource="cpu", unit="core", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)': no Thanos store matched, so the result may be incomplete
+2026-12-29T20:52:40.446055222Z WRN fetching query 'avg(avg_over_time(kube_pod_container_resource_requests{resource="memory", unit="byte", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)': no Thanos store matched, so the result may be incomplete
+2026-12-29T20:52:40.448514597Z WRN fetching query 'avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)': no Thanos store matched, so the result may be incomplete
+2026-12-29T20:52:40.44906493Z INF fetching query 'avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)': no Thanos store matched, so the result may be incomplete logged 5 times: suppressing future logs
