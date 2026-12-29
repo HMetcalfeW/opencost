@@ -1,0 +1,9 @@
+opencost:
+  exporter:
+    collectorDataSource:
+      enabled: true
+  prometheus:
+    internal:
+      enabled: false
+  ui:
+    enabled: false

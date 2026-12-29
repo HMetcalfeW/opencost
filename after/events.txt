@@ -1,0 +1,7 @@
+LAST SEEN   TYPE      REASON      OBJECT                          MESSAGE
+7m3s        Normal    Scheduled   pod/opencost-79f7c748d5-4d767   Successfully assigned opencost/opencost-79f7c748d5-4d767 to kind-control-plane
+108s        Warning   Unhealthy   pod/opencost-79f7c748d5-4d767   Startup probe failed: Get "http://10.244.0.6:9003/healthz": dial tcp 10.244.0.6:9003: connect: connection refused
+38s         Normal    Killing     pod/opencost-79f7c748d5-4d767   Container opencost failed startup probe, will be restarted
+8s          Normal    Pulled      pod/opencost-79f7c748d5-4d767   Container image "localhost/opencost-fix:rbac" already present on machine and can be accessed by the pod
+8s          Normal    Created     pod/opencost-79f7c748d5-4d767   Container created
+8s          Normal    Started     pod/opencost-79f7c748d5-4d767   Container started

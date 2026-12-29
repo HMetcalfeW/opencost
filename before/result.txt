@@ -1,0 +1,74 @@
+== versions
+chart: opencost 2.5.37 from https://opencost.github.io/opencost-helm-chart
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+image ID in the cluster: ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+log: Starting cost-model version 1.122.0 (96c67b0)
+Kubernetes: v1.37.0
+node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+node architecture: arm64
+kind: v0.33.0
+helm: v4.3.2+g8346aaa
+
+== control: full ClusterRole
+can the service account list resourcequotas: yes
+
+NAME                       READY   STATUS    RESTARTS   AGE
+opencost-d7f8598bc-g524m   1/1     Running   0          41s
+
+GET /healthz: answered
+GET /allocation?window=10m: answered, code 200
+log lines mentioning 'forbidden' or marked FTL: 0
+
+== the change
+ClusterRole opencost, rules removed (-) or added (+):
+- core resourcequotas get,list,watch
+can the service account list resourcequotas: no
+
+== after restarting the pod, watched for 270s
+t+  0s  opencost-d7f8598bc-8vjll   0/1   ContainerCreating   0     0s  | API no answer (Error from server (BadRequest): address not allowed)
+t+ 16s  opencost-d7f8598bc-8vjll   0/1   Running   0     16s  | API no answer (connection refused)
+t+ 31s  opencost-d7f8598bc-8vjll   0/1   Running   0     31s  | API no answer (connection refused)
+t+ 47s  opencost-d7f8598bc-8vjll   0/1   Running   0     47s  | API no answer (connection refused)
+t+ 62s  opencost-d7f8598bc-8vjll   0/1   Running   0     62s  | API no answer (connection refused)
+t+ 78s  opencost-d7f8598bc-8vjll   0/1   Running   0     78s  | API no answer (connection refused)
+t+ 94s  opencost-d7f8598bc-8vjll   0/1   Running   0     95s  | API no answer (connection refused)
+t+110s  opencost-d7f8598bc-8vjll   0/1   Running   0     111s  | API no answer (connection refused)
+t+125s  opencost-d7f8598bc-8vjll   0/1   Running   0     2m6s  | API no answer (connection refused)
+t+140s  opencost-d7f8598bc-8vjll   0/1   Running   0     2m20s  | API no answer (connection refused)
+t+156s  opencost-d7f8598bc-8vjll   0/1   Running   0     2m37s  | API no answer (connection refused)
+t+173s  opencost-d7f8598bc-8vjll   0/1   Running   0     2m54s  | API no answer (connection refused)
+t+190s  opencost-d7f8598bc-8vjll   0/1   Running   1 (0s ago)   3m11s  | API no answer (connection refused)
+t+194s  opencost-d7f8598bc-8vjll   0/1   Running   1 (4s ago)   3m15s  | API no answer (connection refused)
+t+212s  opencost-d7f8598bc-8vjll   0/1   Running   1 (21s ago)   3m32s  | API no answer (connection refused)
+t+228s  opencost-d7f8598bc-8vjll   0/1   Running   1 (38s ago)   3m49s  | API no answer (connection refused)
+t+245s  opencost-d7f8598bc-8vjll   0/1   Running   1 (55s ago)   4m6s  | API no answer (connection refused)
+t+260s  opencost-d7f8598bc-8vjll   0/1   Running   1 (70s ago)   4m21s  | API no answer (connection refused)
+
+pod became Ready at any point: no
+API answered in 0 of 18 checks
+container terminations: 1
+termination 1
+  exit code: 137   reason: Error
+  started:  2026-12-28T22:13:27Z
+  finished: 2026-12-28T22:16:37Z   (ran 190s)
+  ended by the kubelet: 'Killing' event for a failed probe, and no FTL line in the log
+
+== logs of each container instance that ended
+-- termination-1.log
+client-go error lines: 13, the first being:
+E1228 22:13:27.135031       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+OpenCost's own WRN, ERR and FTL lines:
+(none)
+last line:
+E1228 22:16:18.939693       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+
+== events (kubectl describe pod)
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  4m33s                   default-scheduler  Successfully assigned opencost/opencost-d7f8598bc-8vjll to kind-control-plane
+  Warning  Unhealthy  2m18s (x25 over 4m18s)  kubelet            Startup probe failed: Get "http://10.244.0.8:9003/healthz": dial tcp 10.244.0.8:9003: connect: connection refused
+  Normal   Killing    113s                    kubelet            Container opencost failed startup probe, will be restarted
+  Normal   Pulled     82s (x2 over 4m33s)     kubelet            Container image "ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1" already present on machine and can be accessed by the pod
+  Normal   Created    82s (x2 over 4m33s)     kubelet            Container created
+  Normal   Started    82s (x2 over 4m32s)     kubelet            Container started

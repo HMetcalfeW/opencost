@@ -1,0 +1,131 @@
+== versions
+fix source commit: ca71879d41dcc4b17cd96d07c35632f4d00c1273
+uncommitted changes on top of it: no
+built with: go1.27.4
+chart: opencost 2.5.37 from https://opencost.github.io/opencost-helm-chart
+image: localhost/opencost-fix:rbac
+image ID in the cluster: docker.io/library/import-2026-12-29@sha256:fa6b8831667ede9e17ff9f5e5b4742c5916aecccd972734c9e50d64cd807a2d2
+log: Starting cost-model version fix (ca71879d)
+Kubernetes: v1.37.0
+node image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+node architecture: arm64
+kind: v0.33.0
+helm: v4.3.2+g8346aaa
+
+== control: full ClusterRole
+can the service account list resourcequotas: yes
+
+NAME                        READY   STATUS    RESTARTS   AGE
+opencost-79f7c748d5-ct7nm   1/1     Running   0          44s
+
+GET /healthz: answered
+GET /allocation?window=10m: answered, code 200
+log lines mentioning 'forbidden' or marked FTL: 0
+
+== the change
+ClusterRole opencost, rules removed (-) or added (+):
+- core resourcequotas get,list,watch
+can the service account list resourcequotas: no
+
+== after restarting the pod, watched for 420s
+t+  0s  opencost-79f7c748d5-4d767   0/1   Running   0     1s  | API no answer (connection refused)
+t+ 16s  opencost-79f7c748d5-4d767   0/1   Running   0     17s  | API no answer (connection refused)
+t+ 31s  opencost-79f7c748d5-4d767   0/1   Running   0     31s  | API no answer (connection refused)
+t+ 47s  opencost-79f7c748d5-4d767   0/1   Running   0     47s  | API no answer (connection refused)
+t+ 65s  opencost-79f7c748d5-4d767   0/1   Running   0     66s  | API no answer (connection refused)
+t+ 80s  opencost-79f7c748d5-4d767   0/1   Running   0     81s  | API no answer (connection refused)
+t+ 95s  opencost-79f7c748d5-4d767   0/1   Running   0     95s  | API no answer (connection refused)
+t+113s  opencost-79f7c748d5-4d767   0/1   Running   0     114s  | API no answer (connection refused)
+t+124s  opencost-79f7c748d5-4d767   0/1   Running   1 (3s ago)   2m5s  | API no answer (connection refused)
+t+141s  opencost-79f7c748d5-4d767   0/1   Running   1 (19s ago)   2m21s  | API no answer (connection refused)
+t+158s  opencost-79f7c748d5-4d767   0/1   Running   1 (37s ago)   2m39s  | API no answer (connection refused)
+t+175s  opencost-79f7c748d5-4d767   0/1   Running   1 (54s ago)   2m56s  | API no answer (connection refused)
+t+192s  opencost-79f7c748d5-4d767   0/1   Running   1 (70s ago)   3m12s  | API no answer (connection refused)
+t+202s  opencost-79f7c748d5-4d767   0/1   Running   2 (2s ago)   3m22s  | API no answer (connection refused)
+t+218s  opencost-79f7c748d5-4d767   0/1   Running   2 (19s ago)   3m39s  | API no answer (connection refused)
+t+234s  opencost-79f7c748d5-4d767   0/1   Running   2 (35s ago)   3m55s  | API no answer (connection refused)
+t+251s  opencost-79f7c748d5-4d767   0/1   Running   2 (51s ago)   4m11s  | API no answer (connection refused)
+t+267s  opencost-79f7c748d5-4d767   0/1   Running   2 (67s ago)   4m27s  | API no answer (connection refused)
+t+282s  opencost-79f7c748d5-4d767   0/1   Running   2 (82s ago)   4m42s  | API no answer (connection refused)
+t+299s  opencost-79f7c748d5-4d767   0/1   Running   2 (99s ago)   4m59s  | API no answer (connection refused)
+t+315s  opencost-79f7c748d5-4d767   0/1   Running   2 (115s ago)   5m15s  | API no answer (connection refused)
+t+330s  opencost-79f7c748d5-4d767   0/1   CrashLoopBackOff   2 (10s ago)   5m31s  | API no answer (connection refused)
+t+343s  opencost-79f7c748d5-4d767   0/1   Running   3 (22s ago)   5m43s  | API no answer (connection refused)
+t+359s  opencost-79f7c748d5-4d767   0/1   Running   3 (38s ago)   5m59s  | API no answer (connection refused)
+t+375s  opencost-79f7c748d5-4d767   0/1   Running   3 (54s ago)   6m15s  | API no answer (connection refused)
+t+391s  opencost-79f7c748d5-4d767   0/1   Running   3 (71s ago)   6m32s  | API no answer (connection refused)
+t+407s  opencost-79f7c748d5-4d767   0/1   Running   3 (87s ago)   6m48s  | API no answer (connection refused)
+t+417s  opencost-79f7c748d5-4d767   0/1   Running   4 (2s ago)   6m57s  | API no answer (connection refused)
+
+pod became Ready at any point: no
+API answered in 0 of 28 checks
+container terminations: 4
+termination 1
+  exit code: 1   reason: Error
+  started:  2026-12-29T00:06:55Z
+  finished: 2026-12-29T00:08:56Z   (ran 121s)
+  ended by OpenCost itself: its last log line is FTL, and there is no probe 'Killing' event
+termination 2
+  exit code: 137   reason: Error
+  started:  2026-12-29T00:08:56Z
+  finished: 2026-12-29T00:10:14Z   (ran 78s)
+  ended by the kubelet: 'Killing' event for a failed probe, and no FTL line in the log
+termination 3
+  exit code: 1   reason: Error
+  started:  2026-12-29T00:10:14Z
+  finished: 2026-12-29T00:12:15Z   (ran 121s)
+  ended by OpenCost itself: its last log line is FTL, and there is no probe 'Killing' event
+termination 4
+  exit code: 137   reason: Error
+  started:  2026-12-29T00:12:35Z
+  finished: 2026-12-29T00:13:49Z   (ran 74s)
+  ended by the kubelet: 'Killing' event for a failed probe, and no FTL line in the log
+
+== logs of each container instance that ended
+-- termination-1.log
+client-go error lines: 8, the first being:
+E1229 00:06:56.264395       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+OpenCost's own WRN, ERR and FTL lines:
+2026-12-29T00:07:26.244333544Z WRN Still waiting after 30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:07:56.232198793Z WRN Still waiting after 1m0s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:08:26.258548043Z WRN Still waiting after 1m30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:08:56.245767127Z FTL Failed to load the Kubernetes cluster cache: gave up after 2m0s, access denied to resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope); OpenCost's service account needs list and watch on each forbidden resource
+last line:
+2026-12-29T00:08:56.245767127Z FTL Failed to load the Kubernetes cluster cache: gave up after 2m0s, access denied to resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope); OpenCost's service account needs list and watch on each forbidden resource
+-- termination-2.log
+client-go error lines: 6, the first being:
+E1229 00:08:56.935312       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+OpenCost's own WRN, ERR and FTL lines:
+2026-12-29T00:09:26.927035085Z WRN Still waiting after 30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:09:56.930495044Z WRN Still waiting after 1m0s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+last line:
+2026-12-29T00:09:56.930495044Z WRN Still waiting after 1m0s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+-- termination-3.log
+client-go error lines: 7, the first being:
+E1229 00:10:15.147675       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+OpenCost's own WRN, ERR and FTL lines:
+2026-12-29T00:10:45.142780511Z WRN Still waiting after 30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:11:15.134836344Z WRN Still waiting after 1m0s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:11:45.144594136Z WRN Still waiting after 1m30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:12:15.129789677Z FTL Failed to load the Kubernetes cluster cache: gave up after 2m0s, access denied to resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope); OpenCost's service account needs list and watch on each forbidden resource
+last line:
+2026-12-29T00:12:15.129789677Z FTL Failed to load the Kubernetes cluster cache: gave up after 2m0s, access denied to resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope); OpenCost's service account needs list and watch on each forbidden resource
+-- termination-4.log
+client-go error lines: 7, the first being:
+E1229 00:12:35.955095       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+OpenCost's own WRN, ERR and FTL lines:
+2026-12-29T00:13:05.949584048Z WRN Still waiting after 30s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+2026-12-29T00:13:35.950776631Z WRN Still waiting after 1m0s for the Kubernetes cluster cache to load resourcequotas (last error: resourcequotas is forbidden: User "system:serviceaccount:opencost:opencost" cannot list resource "resourcequotas" in API group "" at the cluster scope)
+last line:
+E1229 00:13:42.394799       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+
+== events (kubectl describe pod)
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  7m3s                   default-scheduler  Successfully assigned opencost/opencost-79f7c748d5-4d767 to kind-control-plane
+  Warning  Unhealthy  108s (x52 over 6m48s)  kubelet            Startup probe failed: Get "http://10.244.0.6:9003/healthz": dial tcp 10.244.0.6:9003: connect: connection refused
+  Normal   Killing    38s (x2 over 4m13s)    kubelet            Container opencost failed startup probe, will be restarted
+  Normal   Pulled     8s (x5 over 7m2s)      kubelet            Container image "localhost/opencost-fix:rbac" already present on machine and can be accessed by the pod
+  Normal   Created    8s (x5 over 7m2s)      kubelet            Container created
+  Normal   Started    8s (x5 over 7m2s)      kubelet            Container started

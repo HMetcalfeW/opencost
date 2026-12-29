@@ -1,0 +1,11 @@
+2026-12-29T00:13:49.966335513Z ??? Log level set to info
+2026-12-29T00:13:49.967193388Z INF Starting cost-model version fix (ca71879d)
+2026-12-29T00:13:49.967230763Z INF Kubernetes enabled: true
+2026-12-29T00:13:49.967236013Z INF Carbon Estimates enabled: false
+2026-12-29T00:13:49.967238763Z INF Cloud Costs enabled: false
+2026-12-29T00:13:49.96724093Z INF MCP Server enabled: true
+2026-12-29T00:13:49.967243346Z INF Custom Costs enabled: false
+2026-12-29T00:13:49.967245513Z INF Inference Cost enabled: false
+E1229 00:13:49.983450       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+E1229 00:13:51.281717       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"
+E1229 00:13:53.287943       1 reflector.go:227] "Failed to watch" err="failed to list *v1.ResourceQuota: resourcequotas is forbidden: User \"system:serviceaccount:opencost:opencost\" cannot list resource \"resourcequotas\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="pkg/mod/k8s.io/client-go@v0.36.0/tools/cache/reflector.go:343" type="*v1.ResourceQuota"

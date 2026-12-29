@@ -1,0 +1,7 @@
+LAST SEEN   TYPE      REASON      OBJECT                         MESSAGE
+4m34s       Normal    Scheduled   pod/opencost-d7f8598bc-8vjll   Successfully assigned opencost/opencost-d7f8598bc-8vjll to kind-control-plane
+2m19s       Warning   Unhealthy   pod/opencost-d7f8598bc-8vjll   Startup probe failed: Get "http://10.244.0.8:9003/healthz": dial tcp 10.244.0.8:9003: connect: connection refused
+114s        Normal    Killing     pod/opencost-d7f8598bc-8vjll   Container opencost failed startup probe, will be restarted
+83s         Normal    Pulled      pod/opencost-d7f8598bc-8vjll   Container image "ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1" already present on machine and can be accessed by the pod
+83s         Normal    Created     pod/opencost-d7f8598bc-8vjll   Container created
+83s         Normal    Started     pod/opencost-d7f8598bc-8vjll   Container started

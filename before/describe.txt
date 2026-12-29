@@ -1,0 +1,92 @@
+Name:             opencost-d7f8598bc-8vjll
+Namespace:        opencost
+Priority:         0
+Service Account:  opencost
+Node:             kind-control-plane/<node-ip>
+Start Time:       Mon, 28 Dec 2026 17:13:26 -0500
+Labels:           app.kubernetes.io/instance=opencost
+                  app.kubernetes.io/name=opencost
+                  pod-template-hash=d7f8598bc
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.8
+IPs:
+  IP:           10.244.0.8
+Controlled By:  ReplicaSet/opencost-d7f8598bc
+Containers:
+  opencost:
+    Container ID:   containerd://624ad89e74432b2a2334e494eff611b94cd7900319bc9c0e2e00526cac96bfad
+    Image:          ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+    Image ID:       ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+    Ports:          9003/TCP, 8081/TCP
+    Host Ports:     0/TCP, 0/TCP
+    State:          Running
+      Started:      Mon, 28 Dec 2026 17:16:37 -0500
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    137
+      Started:      Mon, 28 Dec 2026 17:13:27 -0500
+      Finished:     Mon, 28 Dec 2026 17:16:37 -0500
+    Ready:          False
+    Restart Count:  1
+    Limits:
+      memory:  1Gi
+    Requests:
+      cpu:      10m
+      memory:   55Mi
+    Liveness:   http-get http://:9003/healthz delay=10s timeout=1s period=20s #success=1 #failure=3
+    Readiness:  http-get http://:9003/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Startup:    http-get http://:9003/healthz delay=10s timeout=1s period=5s #success=1 #failure=30
+    Environment:
+      LOG_LEVEL:                            info
+      CUSTOM_COST_ENABLED:                  false
+      INSTALL_NAMESPACE:                    opencost
+      PROMETHEUS_QUERY_RESOLUTION_SECONDS:  300
+      COLLECTOR_DATA_SOURCE_ENABLED:        true
+      COLLECTOR_SCRAPE_INTERVAL:            30s
+      NETWORK_PORT:                         3001
+      COLLECTOR_RESOLUTION_10M_RETENTION:   36
+      COLLECTOR_RESOLUTION_1H_RETENTION:    49
+      COLLECTOR_RESOLUTION_1D_RETENTION:    15
+      API_PORT:                             9003
+      PROMETHEUS_SERVER_ENDPOINT:           http://prometheus-server.prometheus-system.svc.cluster.local:80
+      INSECURE_SKIP_VERIFY:                 false
+      CLUSTER_ID:                           default-cluster
+      RESOLUTION_1D_RETENTION:              15
+      RESOLUTION_1H_RETENTION:              49
+      CLOUD_COST_ENABLED:                   false
+      CLOUD_COST_MONTH_TO_DATE_INTERVAL:    6
+      CLOUD_COST_REFRESH_RATE_HOURS:        6
+      CLOUD_COST_QUERY_WINDOW_DAYS:         7
+      CLOUD_COST_RUN_WINDOW_DAYS:           3
+      MCP_SERVER_ENABLED:                   true
+      MCP_HTTP_PORT:                        8081
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xntg8 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-xntg8:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  4m33s                   default-scheduler  Successfully assigned opencost/opencost-d7f8598bc-8vjll to kind-control-plane
+  Warning  Unhealthy  2m18s (x25 over 4m18s)  kubelet            Startup probe failed: Get "http://10.244.0.8:9003/healthz": dial tcp 10.244.0.8:9003: connect: connection refused
+  Normal   Killing    113s                    kubelet            Container opencost failed startup probe, will be restarted
+  Normal   Pulled     82s (x2 over 4m33s)     kubelet            Container image "ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1" already present on machine and can be accessed by the pod
+  Normal   Created    82s (x2 over 4m33s)     kubelet            Container created
+  Normal   Started    82s (x2 over 4m32s)     kubelet            Container started
