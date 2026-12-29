@@ -1,0 +1,109 @@
+pull request commit: 0411229baab32cea892b1b1005b67aa43cf8182b
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: pkg/mcp/server.go
+applied stand-in.patch
+go version go1.27.4 darwin/arm64
+
+$ go test -trimpath -count=1 -v -run '^TestQueryTimeout' ./pkg/mcp/
+=== RUN   TestQueryTimeout_StopsSlowQueries
+=== RUN   TestQueryTimeout_StopsSlowQueries/allocation
+    server_deadline_test.go:107: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:107
+        	Error:      	Target error should be in err chain:
+        	            	expected: "context deadline exceeded"
+        	            	in chain: "failed to query allocations: context was not done after 10s"
+        	            		"context was not done after 10s"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/allocation
+    server_deadline_test.go:108: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:108
+        	Error:      	"failed to query allocations: context was not done after 10s" does not contain "MCP_QUERY_TIMEOUT_SECONDS"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/allocation
+    server_deadline_test.go:110: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:110
+        	Error:      	"10.00235775s" is not less than "10s"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/allocation
+=== RUN   TestQueryTimeout_StopsSlowQueries/efficiency
+    server_deadline_test.go:107: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:107
+        	Error:      	Target error should be in err chain:
+        	            	expected: "context deadline exceeded"
+        	            	in chain: "failed to query allocations: context was not done after 10s"
+        	            		"context was not done after 10s"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/efficiency
+    server_deadline_test.go:108: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:108
+        	Error:      	"failed to query allocations: context was not done after 10s" does not contain "MCP_QUERY_TIMEOUT_SECONDS"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/efficiency
+    server_deadline_test.go:110: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:110
+        	Error:      	"10.002068583s" is not less than "10s"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/efficiency
+=== RUN   TestQueryTimeout_StopsSlowQueries/cloudcost
+    server_deadline_test.go:108: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:108
+        	Error:      	"failed to query cloud costs: context deadline exceeded" does not contain "MCP_QUERY_TIMEOUT_SECONDS"
+        	Test:       	TestQueryTimeout_StopsSlowQueries/cloudcost
+--- FAIL: TestQueryTimeout_StopsSlowQueries (21.01s)
+    --- FAIL: TestQueryTimeout_StopsSlowQueries/allocation (10.00s)
+    --- FAIL: TestQueryTimeout_StopsSlowQueries/efficiency (10.00s)
+    --- FAIL: TestQueryTimeout_StopsSlowQueries/cloudcost (1.00s)
+=== RUN   TestQueryTimeout_FastQueriesUnchanged
+=== RUN   TestQueryTimeout_FastQueriesUnchanged/allocation
+=== RUN   TestQueryTimeout_FastQueriesUnchanged/efficiency
+=== RUN   TestQueryTimeout_FastQueriesUnchanged/asset
+--- PASS: TestQueryTimeout_FastQueriesUnchanged (0.00s)
+    --- PASS: TestQueryTimeout_FastQueriesUnchanged/allocation (0.00s)
+    --- PASS: TestQueryTimeout_FastQueriesUnchanged/efficiency (0.00s)
+    --- PASS: TestQueryTimeout_FastQueriesUnchanged/asset (0.00s)
+=== RUN   TestQueryTimeout_LateResultIsReturned
+=== RUN   TestQueryTimeout_LateResultIsReturned/allocation
+    server_deadline_test.go:168: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:168
+        	Error:      	Received unexpected error:
+        	            	failed to query allocations: context was not done after 10s
+        	Test:       	TestQueryTimeout_LateResultIsReturned/allocation
+=== RUN   TestQueryTimeout_LateResultIsReturned/efficiency
+    server_deadline_test.go:168: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:168
+        	Error:      	Received unexpected error:
+        	            	failed to query allocations: context was not done after 10s
+        	Test:       	TestQueryTimeout_LateResultIsReturned/efficiency
+=== RUN   TestQueryTimeout_LateResultIsReturned/asset
+--- FAIL: TestQueryTimeout_LateResultIsReturned (21.51s)
+    --- FAIL: TestQueryTimeout_LateResultIsReturned/allocation (10.00s)
+    --- FAIL: TestQueryTimeout_LateResultIsReturned/efficiency (10.00s)
+    --- PASS: TestQueryTimeout_LateResultIsReturned/asset (1.50s)
+=== RUN   TestQueryTimeout_UnrelatedErrorIsNotReported
+    server_deadline_test.go:200: 
+        	Error Trace:	github.com/opencost/opencost/pkg/mcp/server_deadline_test.go:200
+        	Error:      	Target error should be in err chain:
+        	            	expected: "prometheus is unreachable"
+        	            	in chain: "failed to query allocations: context was not done after 10s"
+        	            		"context was not done after 10s"
+        	Test:       	TestQueryTimeout_UnrelatedErrorIsNotReported
+--- FAIL: TestQueryTimeout_UnrelatedErrorIsNotReported (10.00s)
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/allocation/canceled,_query_stopped
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/allocation/canceled,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/allocation/deadline_passed,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/efficiency/canceled,_query_stopped
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/efficiency/canceled,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/efficiency/deadline_passed,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/asset/canceled,_query_stopped
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/asset/canceled,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/asset/deadline_passed,_query_finished
+=== RUN   TestQueryTimeout_CallerCancellationIsNotReported/caller_deadline_shorter_than_the_limit
+--- PASS: TestQueryTimeout_CallerCancellationIsNotReported (0.41s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/allocation/canceled,_query_stopped (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/allocation/canceled,_query_finished (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/allocation/deadline_passed,_query_finished (0.10s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/efficiency/canceled,_query_stopped (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/efficiency/canceled,_query_finished (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/efficiency/deadline_passed,_query_finished (0.10s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/asset/canceled,_query_stopped (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/asset/canceled,_query_finished (0.00s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/asset/deadline_passed,_query_finished (0.10s)
+    --- PASS: TestQueryTimeout_CallerCancellationIsNotReported/caller_deadline_shorter_than_the_limit (0.10s)
+FAIL
+FAIL	github.com/opencost/opencost/pkg/mcp	61.269s
+FAIL
+exit code: 1

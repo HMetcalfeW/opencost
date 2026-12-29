@@ -1,0 +1,21 @@
+--- a/pkg/mcp/server.go
++++ b/pkg/mcp/server.go
+@@ -362,11 +362,17 @@
+ 	// Time window
+ 	Start time.Time `json:"start"`
+ 	End   time.Time `json:"end"`
++}
++
++// costModelQuerier is the part of *costmodel.CostModel that the MCP server calls.
++type costModelQuerier interface {
++	QueryAllocationContext(ctx context.Context, window opencost.Window, step time.Duration, aggregate []string, includeIdle, idleByNode, includeProportionalAssetResourceCosts, includeAggregatedMetadata, sharedLoadBalancer bool, accumulateBy opencost.AccumulateOption, shareIdle bool, filterString string) (*opencost.AllocationSetRange, error)
++	ComputeAssets(start, end time.Time) (*opencost.AssetSet, error)
+ }
+ 
+ // MCPServer holds the dependencies for the MCP API server.
+ type MCPServer struct {
+-	costModel    *costmodel.CostModel
++	costModel    costModelQuerier
+ 	provider     models.Provider
+ 	cloudQuerier cloudcost.Querier
+ }
