@@ -2,16 +2,18 @@
 # Runs this pull request's new tests on the code without the fix and with it.
 # Needs git and Go. The source is fetched into a temporary folder, removed at the end.
 #
-#   ./reproduce.sh without-fix    the new tests on the original csvprovider.go
+#   ./reproduce.sh without-fix    the new tests on the original code
 #   ./reproduce.sh with-fix       the same tests on the pull request
 set -euo pipefail
 
 FIX_REPO=${FIX_REPO:-https://github.com/HMetcalfeW/opencost.git}
-FIX_COMMIT=${FIX_COMMIT:-1786f509a6a1500cb7476ccb4984ccd63df02b74}
+FIX_COMMIT=${FIX_COMMIT:-e1991fd8643df08f1a3975e5ed64cd1541272fb6}
 BASE_REPO=https://github.com/opencost/opencost.git
 BASE_COMMIT=3535a89e5aa7d76f267c4b8bf0187f72f134b383
-FIXED_FILES=(pkg/cloud/provider/csvprovider.go)
+FIXED_FILES=(pkg/cloud/provider/csvprovider.go pkg/cloud/provider/provider.go)
 PACKAGE=./pkg/cloud/provider/
+# The one function that the new tests call directly, with the parser set up as the original code does inline.
+STAND_IN=$(cd "$(dirname "$0")" && pwd)/stand-in.go.txt
 
 mode=${1:-}
 case "$mode" in
@@ -30,11 +32,14 @@ if [ "$mode" = without-fix ]; then
   git fetch -q --depth 1 "$BASE_REPO" "$BASE_COMMIT"
   git checkout -q FETCH_HEAD -- "${FIXED_FILES[@]}"
   echo "restored from $BASE_COMMIT: ${FIXED_FILES[*]}"
+  cp "$STAND_IN" pkg/cloud/provider/standin.go
+  echo "added stand-in.go.txt as pkg/cloud/provider/standin.go"
 fi
 go version
 
 # Prints the command, runs it and reports its exit code without stopping the script.
-# OpenCost's own log lines are left out.
+# OpenCost's own log lines are left out, and the temporary folder is shown as <tmp>.
+tmp=${TMPDIR:-/tmp}
 run() {
   local arg code=0
   printf '\n$'
@@ -43,7 +48,7 @@ run() {
   done
   echo
   "$@" >"$work/output" 2>&1 || code=$?
-  grep -v '^{"level":' "$work/output" || true
+  grep -v '^{"level":' "$work/output" | sed "s#${tmp%/}#<tmp>#g" || true
   echo "exit code: $code"
 }
 # -trimpath keeps this machine's folder names out of the output.

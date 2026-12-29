@@ -1,28 +1,250 @@
-pull request commit: 1786f509a6a1500cb7476ccb4984ccd63df02b74
-restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: pkg/cloud/provider/csvprovider.go
+pull request commit: e1991fd8643df08f1a3975e5ed64cd1541272fb6
+restored from 3535a89e5aa7d76f267c4b8bf0187f72f134b383: pkg/cloud/provider/csvprovider.go pkg/cloud/provider/provider.go
+added stand-in.go.txt as pkg/cloud/provider/standin.go
 go version go1.27.4 darwin/arm64
 
 $ go test -trimpath -count=1 -v -run '^TestCSV' ./pkg/cloud/provider/
+=== RUN   TestCSVDecoderEndsWithTheReadError
+=== RUN   TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_EOF
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_EOF
+=== RUN   TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_EOF
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_EOF
+=== RUN   TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_more_data
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_more_data
+=== RUN   TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_more_data
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_more_data
+=== RUN   TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_EOF
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_EOF
+=== RUN   TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_EOF
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_EOF
+=== RUN   TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_more_data
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_more_data
+=== RUN   TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_more_data
+    csvreader_test.go:101: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:101
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_more_data
+=== RUN   TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_more_data
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Expected error with "input/output error" in chain but got nil.
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_more_data
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 2
+        	            	actual  : 3
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_more_data
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_more_data
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Expected error with "input/output error" in chain but got nil.
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_more_data
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 2
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_more_data
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_EOF
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_EOF
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 2
+        	            	actual  : 3
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_EOF
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_EOF
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_EOF
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 2
+        	Test:       	TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_EOF
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_more_data
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Expected error with "input/output error" in chain but got nil.
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_more_data
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 2
+        	            	actual  : 3
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_more_data
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_more_data
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Expected error with "input/output error" in chain but got nil.
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_more_data
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 2
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_more_data
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_EOF
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_EOF
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 2
+        	            	actual  : 3
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_EOF
+        	Messages:   	the source was read after it failed
+=== RUN   TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_EOF
+    csvreader_test.go:104: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:104
+        	Error:      	Target error should be in err chain:
+        	            	expected: "input/output error"
+        	            	in chain: "EOF"
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_EOF
+    csvreader_test.go:105: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvreader_test.go:105
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 2
+        	Test:       	TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_EOF
+        	Messages:   	the source was read after it failed
+--- FAIL: TestCSVDecoderEndsWithTheReadError (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/bare_quote,_error_alone,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/bare_quote,_error_with_data,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_alone,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/misplaced_quote,_error_with_data,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/open_quote,_error_alone,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/open_quote,_error_with_data,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_more_data (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/no_quote,_error_alone,_then_EOF (0.00s)
+    --- FAIL: TestCSVDecoderEndsWithTheReadError/no_quote,_error_with_data,_then_EOF (0.00s)
+=== RUN   TestCSVDecoderReadsToTheEnd
+=== RUN   TestCSVDecoderReadsToTheEnd/rows_over_several_reads
+=== RUN   TestCSVDecoderReadsToTheEnd/EOF_with_the_last_data
+=== RUN   TestCSVDecoderReadsToTheEnd/bad_last_row
+--- PASS: TestCSVDecoderReadsToTheEnd (0.00s)
+    --- PASS: TestCSVDecoderReadsToTheEnd/rows_over_several_reads (0.00s)
+    --- PASS: TestCSVDecoderReadsToTheEnd/EOF_with_the_last_data (0.00s)
+    --- PASS: TestCSVDecoderReadsToTheEnd/bad_last_row (0.00s)
 === RUN   TestCSVProviderRefreshCustomPricing
 --- PASS: TestCSVProviderRefreshCustomPricing (0.00s)
 === RUN   TestCSVInterruptedReadKeepsPreviousPrices
-    csvprovider_test.go:196: DownloadPricingData did not return within 10s
+    csvprovider_test.go:199: DownloadPricingData did not return within 10s
 --- FAIL: TestCSVInterruptedReadKeepsPreviousPrices (10.01s)
 === RUN   TestCSVInterruptedFirstReadLoadsNothing
-    csvprovider_test.go:212: DownloadPricingData did not return within 10s
---- FAIL: TestCSVInterruptedFirstReadLoadsNothing (10.09s)
+    csvprovider_test.go:215: DownloadPricingData did not return within 10s
+--- FAIL: TestCSVInterruptedFirstReadLoadsNothing (10.01s)
 === RUN   TestCSVUnreadableSourceKeepsPreviousPrices
-=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
-    csvprovider_test.go:255: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:255
-        	Error:      	"" does not contain "the previous prices are still in use"
-        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
+=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/file_removed
     csvprovider_test.go:257: 
         	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:257
-        	Error:      	"Invalid s3 URI: s3://bucket-without-key?custom=do-not-log" should not contain "do-not-log"
-        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/file_removed
+=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
     csvprovider_test.go:258: 
         	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:258
+        	Error:      	"" does not contain "the previous prices are still in use"
+        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
+    csvprovider_test.go:261: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:261
+        	Error:      	Not equal: 
+        	            	expected: provider_test.loadedPrices{NodeCost:"0.850000", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{"nvidia.com/gpu_type"}}
+        	            	actual  : provider_test.loadedPrices{NodeCost:"", PriceSource:"", PVCost:"", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{}}
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,5 +1,5 @@
+        	            	 (provider_test.loadedPrices) {
+        	            	- NodeCost: (string) (len=8) "0.850000",
+        	            	- PriceSource: (models.PricingType) (len=8) "csvExact",
+        	            	- PVCost: (string) (len=4) "0.05",
+        	            	+ NodeCost: (string) "",
+        	            	+ PriceSource: (models.PricingType) "",
+        	            	+ PVCost: (string) "",
+        	            	  UsesRegion: (bool) false,
+        	            	@@ -7,4 +7,3 @@
+        	            	  PVMapField: (string) (len=13) "metadata.name",
+        	            	- GPUMapFields: ([]string) (len=1) {
+        	            	-  (string) (len=19) "nvidia.com/gpu_type"
+        	            	+ GPUMapFields: ([]string) {
+        	            	  }
+        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
+=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
+    csvprovider_test.go:258: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:258
+        	Error:      	"" does not contain "the previous prices are still in use"
+        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
+    csvprovider_test.go:260: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:260
+        	Error:      	"Invalid s3 URI: s3://bucket-without-key?custom=do-not-log" should not contain "do-not-log"
+        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
+    csvprovider_test.go:261: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:261
         	Error:      	Not equal: 
         	            	expected: provider_test.loadedPrices{NodeCost:"0.850000", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{"nvidia.com/gpu_type"}}
         	            	actual  : provider_test.loadedPrices{NodeCost:"", PriceSource:"", PVCost:"", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{}}
@@ -47,99 +269,84 @@ $ go test -trimpath -count=1 -v -run '^TestCSV' ./pkg/cloud/provider/
         	            	  }
         	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string
 === RUN   TestCSVUnreadableSourceKeepsPreviousPrices/s3_request_fails
-    csvprovider_test.go:254: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:254
+    csvprovider_test.go:257: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:257
         	Error:      	An error is expected but got nil.
         	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/s3_request_fails
-=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/file_removed
-    csvprovider_test.go:254: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:254
-        	Error:      	An error is expected but got nil.
-        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/file_removed
-=== RUN   TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
-    csvprovider_test.go:255: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:255
-        	Error:      	"" does not contain "the previous prices are still in use"
-        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
-    csvprovider_test.go:258: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:258
-        	Error:      	Not equal: 
-        	            	expected: provider_test.loadedPrices{NodeCost:"0.850000", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{"nvidia.com/gpu_type"}}
-        	            	actual  : provider_test.loadedPrices{NodeCost:"", PriceSource:"", PVCost:"", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{}}
-        	            	
-        	            	Diff:
-        	            	--- Expected
-        	            	+++ Actual
-        	            	@@ -1,5 +1,5 @@
-        	            	 (provider_test.loadedPrices) {
-        	            	- NodeCost: (string) (len=8) "0.850000",
-        	            	- PriceSource: (models.PricingType) (len=8) "csvExact",
-        	            	- PVCost: (string) (len=4) "0.05",
-        	            	+ NodeCost: (string) "",
-        	            	+ PriceSource: (models.PricingType) "",
-        	            	+ PVCost: (string) "",
-        	            	  UsesRegion: (bool) false,
-        	            	@@ -7,4 +7,3 @@
-        	            	  PVMapField: (string) (len=13) "metadata.name",
-        	            	- GPUMapFields: ([]string) (len=1) {
-        	            	-  (string) (len=19) "nvidia.com/gpu_type"
-        	            	+ GPUMapFields: ([]string) {
-        	            	  }
-        	Test:       	TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI
---- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices (0.19s)
-    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string (0.13s)
-    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/s3_request_fails (0.05s)
-    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/file_removed (0.00s)
+--- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices (0.04s)
+    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/file_removed (0.01s)
     --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/invalid_s3_URI (0.00s)
+    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/URI_with_a_query_string (0.00s)
+    --- FAIL: TestCSVUnreadableSourceKeepsPreviousPrices/s3_request_fails (0.03s)
 === RUN   TestCSVFailedS3RequestOmitsQueryString
-    csvprovider_test.go:280: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:280
+=== RUN   TestCSVFailedS3RequestOmitsQueryString/no_query
+    csvprovider_test.go:309: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:309
         	Error:      	An error is expected but got nil.
-        	Test:       	TestCSVFailedS3RequestOmitsQueryString
---- FAIL: TestCSVFailedS3RequestOmitsQueryString (0.29s)
+        	Test:       	TestCSVFailedS3RequestOmitsQueryString/no_query
+=== RUN   TestCSVFailedS3RequestOmitsQueryString/presigned_URL
+    csvprovider_test.go:309: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:309
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestCSVFailedS3RequestOmitsQueryString/presigned_URL
+=== RUN   TestCSVFailedS3RequestOmitsQueryString/query_with_a_space
+    csvprovider_test.go:309: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:309
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestCSVFailedS3RequestOmitsQueryString/query_with_a_space
+=== RUN   TestCSVFailedS3RequestOmitsQueryString/endpoint_path_with_a_space
+    csvprovider_test.go:309: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:309
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestCSVFailedS3RequestOmitsQueryString/endpoint_path_with_a_space
+--- FAIL: TestCSVFailedS3RequestOmitsQueryString (1.40s)
+    --- FAIL: TestCSVFailedS3RequestOmitsQueryString/no_query (0.26s)
+    --- FAIL: TestCSVFailedS3RequestOmitsQueryString/presigned_URL (0.41s)
+    --- FAIL: TestCSVFailedS3RequestOmitsQueryString/query_with_a_space (0.42s)
+    --- FAIL: TestCSVFailedS3RequestOmitsQueryString/endpoint_path_with_a_space (0.32s)
 === RUN   TestCSVMissingFileWithQueryString
-    csvprovider_test.go:295: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:295
+    csvprovider_test.go:327: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:327
         	Error:      	Expected error with "file does not exist" in chain but got nil.
         	Test:       	TestCSVMissingFileWithQueryString
 --- FAIL: TestCSVMissingFileWithQueryString (0.01s)
 === RUN   TestCSVMissingFileAtStartup
-    csvprovider_test.go:310: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:310
+    csvprovider_test.go:342: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:342
         	Error:      	Expected error with "file does not exist" in chain but got nil.
         	Test:       	TestCSVMissingFileAtStartup
---- FAIL: TestCSVMissingFileAtStartup (0.05s)
+--- FAIL: TestCSVMissingFileAtStartup (0.00s)
 === RUN   TestCSVFailedReadAfterGPUOnlyPrices
 === RUN   TestCSVFailedReadAfterGPUOnlyPrices/gpu_rows
-    csvprovider_test.go:345: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:345
+    csvprovider_test.go:377: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:377
         	Error:      	An error is expected but got nil.
         	Test:       	TestCSVFailedReadAfterGPUOnlyPrices/gpu_rows
-    csvprovider_test.go:346: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:346
+    csvprovider_test.go:378: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:378
         	Error:      	"" does not contain "the previous prices are still in use"
         	Test:       	TestCSVFailedReadAfterGPUOnlyPrices/gpu_rows
 === RUN   TestCSVFailedReadAfterGPUOnlyPrices/gpu_label_rows
-    csvprovider_test.go:345: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:345
+    csvprovider_test.go:377: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:377
         	Error:      	An error is expected but got nil.
         	Test:       	TestCSVFailedReadAfterGPUOnlyPrices/gpu_label_rows
-    csvprovider_test.go:346: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:346
+    csvprovider_test.go:378: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:378
         	Error:      	"" does not contain "the previous prices are still in use"
         	Test:       	TestCSVFailedReadAfterGPUOnlyPrices/gpu_label_rows
---- FAIL: TestCSVFailedReadAfterGPUOnlyPrices (0.14s)
-    --- FAIL: TestCSVFailedReadAfterGPUOnlyPrices/gpu_rows (0.11s)
-    --- FAIL: TestCSVFailedReadAfterGPUOnlyPrices/gpu_label_rows (0.02s)
+--- FAIL: TestCSVFailedReadAfterGPUOnlyPrices (0.00s)
+    --- FAIL: TestCSVFailedReadAfterGPUOnlyPrices/gpu_rows (0.00s)
+    --- FAIL: TestCSVFailedReadAfterGPUOnlyPrices/gpu_label_rows (0.00s)
 === RUN   TestCSVMalformedRowsAreSkipped
 === RUN   TestCSVMalformedRowsAreSkipped/bare_quote
 === RUN   TestCSVMalformedRowsAreSkipped/unescaped_quote
 === RUN   TestCSVMalformedRowsAreSkipped/too_few_fields
 === RUN   TestCSVMalformedRowsAreSkipped/too_many_fields
 === RUN   TestCSVMalformedRowsAreSkipped/single_text_line
---- PASS: TestCSVMalformedRowsAreSkipped (0.02s)
-    --- PASS: TestCSVMalformedRowsAreSkipped/bare_quote (0.01s)
-    --- PASS: TestCSVMalformedRowsAreSkipped/unescaped_quote (0.00s)
+--- PASS: TestCSVMalformedRowsAreSkipped (0.08s)
+    --- PASS: TestCSVMalformedRowsAreSkipped/bare_quote (0.00s)
+    --- PASS: TestCSVMalformedRowsAreSkipped/unescaped_quote (0.07s)
     --- PASS: TestCSVMalformedRowsAreSkipped/too_few_fields (0.00s)
     --- PASS: TestCSVMalformedRowsAreSkipped/too_many_fields (0.00s)
     --- PASS: TestCSVMalformedRowsAreSkipped/single_text_line (0.00s)
@@ -147,14 +354,14 @@ $ go test -trimpath -count=1 -v -run '^TestCSV' ./pkg/cloud/provider/
 === RUN   TestCSVFileWithoutPricesIsNotAnError/empty
 === RUN   TestCSVFileWithoutPricesIsNotAnError/comments_only
 === RUN   TestCSVFileWithoutPricesIsNotAnError/header_and_comments
---- PASS: TestCSVFileWithoutPricesIsNotAnError (0.02s)
-    --- PASS: TestCSVFileWithoutPricesIsNotAnError/empty (0.01s)
+--- PASS: TestCSVFileWithoutPricesIsNotAnError (0.01s)
+    --- PASS: TestCSVFileWithoutPricesIsNotAnError/empty (0.00s)
     --- PASS: TestCSVFileWithoutPricesIsNotAnError/comments_only (0.00s)
-    --- PASS: TestCSVFileWithoutPricesIsNotAnError/header_and_comments (0.01s)
+    --- PASS: TestCSVFileWithoutPricesIsNotAnError/header_and_comments (0.00s)
 === RUN   TestCSVFileWithoutPricesKeepsPreviousPrices
 === RUN   TestCSVFileWithoutPricesKeepsPreviousPrices/empty
-    csvprovider_test.go:416: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:416
+    csvprovider_test.go:448: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:448
         	Error:      	Not equal: 
         	            	expected: provider_test.loadedPrices{NodeCost:"0.850000", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{"nvidia.com/gpu_type"}}
         	            	actual  : provider_test.loadedPrices{NodeCost:"0.10", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{}}
@@ -175,8 +382,8 @@ $ go test -trimpath -count=1 -v -run '^TestCSV' ./pkg/cloud/provider/
         	            	  }
         	Test:       	TestCSVFileWithoutPricesKeepsPreviousPrices/empty
 === RUN   TestCSVFileWithoutPricesKeepsPreviousPrices/comments_only
-    csvprovider_test.go:416: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:416
+    csvprovider_test.go:448: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:448
         	Error:      	Not equal: 
         	            	expected: provider_test.loadedPrices{NodeCost:"0.850000", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{"nvidia.com/gpu_type"}}
         	            	actual  : provider_test.loadedPrices{NodeCost:"0.10", PriceSource:"csvExact", PVCost:"0.05", UsesRegion:false, NodeMapField:"metadata.name", PVMapField:"metadata.name", GPUMapFields:[]string{}}
@@ -196,20 +403,52 @@ $ go test -trimpath -count=1 -v -run '^TestCSV' ./pkg/cloud/provider/
         	            	+ GPUMapFields: ([]string) {
         	            	  }
         	Test:       	TestCSVFileWithoutPricesKeepsPreviousPrices/comments_only
---- FAIL: TestCSVFileWithoutPricesKeepsPreviousPrices (0.01s)
-    --- FAIL: TestCSVFileWithoutPricesKeepsPreviousPrices/empty (0.01s)
+--- FAIL: TestCSVFileWithoutPricesKeepsPreviousPrices (0.00s)
+    --- FAIL: TestCSVFileWithoutPricesKeepsPreviousPrices/empty (0.00s)
     --- FAIL: TestCSVFileWithoutPricesKeepsPreviousPrices/comments_only (0.00s)
 === RUN   TestCSVRefreshDropsRemovedGPURows
---- PASS: TestCSVRefreshDropsRemovedGPURows (0.02s)
+--- PASS: TestCSVRefreshDropsRemovedGPURows (0.00s)
+=== RUN   TestCSVStartupLogOmitsQueryString
+=== RUN   TestCSVStartupLogOmitsQueryString/no_query
+    csvprovider_test.go:506: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:506
+        	Error:      	"{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\npricing.csv\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n" does not contain "\"Using CSV Provider with CSV at s3://test_bucket/pricing.csv\""
+        	Test:       	TestCSVStartupLogOmitsQueryString/no_query
+=== RUN   TestCSVStartupLogOmitsQueryString/presigned_URL
+    csvprovider_test.go:506: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:506
+        	Error:      	"{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"debug\",\"message\":\"using custom CSV provider\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Using CSV Provider with CSV at s3://test_bucket/pricing.csv?X-Amz-Signature=FAKE-SIGNATURE\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n" does not contain "\"Using CSV Provider with CSV at s3://test_bucket/pricing.csv?REDACTED\""
+        	Test:       	TestCSVStartupLogOmitsQueryString/presigned_URL
+    csvprovider_test.go:507: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:507
+        	Error:      	"{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"debug\",\"message\":\"using custom CSV provider\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Using CSV Provider with CSV at s3://test_bucket/pricing.csv?X-Amz-Signature=FAKE-SIGNATURE\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n{\"level\":\"info\",\"message\":\"Error during spot info decode: unexpected EOF\"}\n" should not contain "FAKE-SIGNATURE"
+        	Test:       	TestCSVStartupLogOmitsQueryString/presigned_URL
+--- FAIL: TestCSVStartupLogOmitsQueryString (0.00s)
+    --- FAIL: TestCSVStartupLogOmitsQueryString/no_query (0.00s)
+    --- FAIL: TestCSVStartupLogOmitsQueryString/presigned_URL (0.00s)
+=== RUN   TestCSVNoPricesWarningOmitsQueryString
+=== RUN   TestCSVNoPricesWarningOmitsQueryString/no_query
+=== RUN   TestCSVNoPricesWarningOmitsQueryString/query
+    csvprovider_test.go:541: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:541
+        	Error:      	"{\"level\":\"warn\",\"message\":\"No data received from csv at <tmp>/TestCSVNoPricesWarningOmitsQueryStringquery1225669345/001/pricing.csv?X-Amz-Signature=FAKE-SIGNATURE\"}\nPASS\n" does not contain "\"No data received from csv at <tmp>/TestCSVNoPricesWarningOmitsQueryStringquery1225669345/001/pricing.csv?REDACTED\""
+        	Test:       	TestCSVNoPricesWarningOmitsQueryString/query
+    csvprovider_test.go:542: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:542
+        	Error:      	"{\"level\":\"warn\",\"message\":\"No data received from csv at <tmp>/TestCSVNoPricesWarningOmitsQueryStringquery1225669345/001/pricing.csv?X-Amz-Signature=FAKE-SIGNATURE\"}\nPASS\n" should not contain "FAKE-SIGNATURE"
+        	Test:       	TestCSVNoPricesWarningOmitsQueryString/query
+--- FAIL: TestCSVNoPricesWarningOmitsQueryString (0.60s)
+    --- PASS: TestCSVNoPricesWarningOmitsQueryString/no_query (0.30s)
+    --- FAIL: TestCSVNoPricesWarningOmitsQueryString/query (0.30s)
 === RUN   TestCSVDownloadClosesTheFile
-    csvprovider_test.go:479: 
-        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:479
+    csvprovider_test.go:592: 
+        	Error Trace:	github.com/opencost/opencost/pkg/cloud/provider/csvprovider_test.go:592
         	Error:      	Should be zero, but was 1
         	Test:       	TestCSVDownloadClosesTheFile
 --- FAIL: TestCSVDownloadClosesTheFile (0.02s)
 === RUN   TestCSVRefreshDoesNotRepeatGPUMapFields
 --- PASS: TestCSVRefreshDoesNotRepeatGPUMapFields (0.00s)
 FAIL
-FAIL	github.com/opencost/opencost/pkg/cloud/provider	23.632s
+FAIL	github.com/opencost/opencost/pkg/cloud/provider	29.138s
 FAIL
 exit code: 1

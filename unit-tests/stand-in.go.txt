@@ -1,0 +1,18 @@
+package provider
+
+import (
+	"encoding/csv"
+	"io"
+
+	"github.com/jszwec/csvutil"
+)
+
+// newPriceDecoder stands in for the function of the same name so that the new tests compile
+// against the original code. It sets up the parser as the original code does inline, and the
+// original code does not call it.
+func newPriceDecoder(r io.Reader, header []string) (*csvutil.Decoder, error) {
+	csvReader := csv.NewReader(r)
+	csvReader.Comma = ','
+	csvReader.FieldsPerRecord = len(header)
+	return csvutil.NewDecoder(csvReader, header...)
+}
