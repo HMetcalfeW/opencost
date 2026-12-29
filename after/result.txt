@@ -1,0 +1,32 @@
+OpenCost: built from https://github.com/HMetcalfeW/opencost.git
+          branch fix/collector-reply-limits, commit 07734039f2201e47ab5ff3f6d0c80a3c4ea1bb6a
+memory limit: 384Mi, scrape interval: 10s
+
+1. A normal reply, and a reply with a negative value
+  Both pods had the same internet traffic. healthy-target sends 311058 bytes for web-frontend. negative-target
+  reports search-api with one more counter, which never changes and reads -1 in every third reply.
+  Internet egress cost OpenCost reports (/allocation, window=today):
+    web-frontend  $1.2768
+    search-api    $1.1592
+  Log lines about it:
+   4 ERR network-costs-metrics: failed to scrape target: target reply has a negative, NaN or infinite sample, discarded
+
+2. A reply that breaks off part way, for 60s
+  OpenCost pod: ready=true restarts=0 last exit=none
+  memory: 66 MiB at the start, 86 MiB at most
+  scrapes of healthy-target in that time: 6
+  requests the broken target received: 6
+  web-frontend internet egress cost reported at the end: $0.9655
+  log lines about it:
+   6 ERR network-costs-metrics: failed to scrape target: failed to read target reply, discarded: unexpected EOF
+   3 ERR network-costs-metrics: failed to scrape target: target reply has a negative, NaN or infinite sample, discarded
+
+3. A reply that never ends, for 60s
+  OpenCost pod: ready=true restarts=0 last exit=none
+  memory: 66 MiB at the start, 107 MiB at most
+  scrapes of healthy-target in that time: 6
+  requests the broken target received: 6
+  web-frontend internet egress cost reported at the end: $1.0187
+  log lines about it:
+   3 ERR network-costs-metrics: failed to scrape target: target reply has a negative, NaN or infinite sample, discarded
+   6 ERR network-costs-metrics: failed to scrape target: target reply is larger than 4194304 bytes, discarded

@@ -1,0 +1,29 @@
+OpenCost: released image ghcr.io/opencost/opencost:1.122.0, digest sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+memory limit: 384Mi, scrape interval: 10s
+
+1. A normal reply, and a reply with a negative value
+  Both pods had the same internet traffic. healthy-target sends 311058 bytes for web-frontend. negative-target
+  reports search-api with one more counter, which never changes and reads -1 in every third reply.
+  Internet egress cost OpenCost reports (/allocation, window=today):
+    web-frontend  $1.2536
+    search-api    $2.5846
+  Log lines about it:
+    none
+
+2. A reply that breaks off part way, for 60s
+  OpenCost pod: ready=false restarts=2 last exit=OOMKilled
+  memory: 91 MiB at the start, 384 MiB at most, the container was gone after 14s
+  scrapes of healthy-target in that time: 3
+  requests the broken target received: 3
+  web-frontend internet egress cost reported at the end: not available, /allocation did not answer
+  log lines about it:
+    none
+
+3. A reply that never ends, for 60s
+  OpenCost pod: ready=false restarts=2 last exit=OOMKilled
+  memory: 102 MiB at the start, 384 MiB at most, the container was gone after 29s
+  scrapes of healthy-target in that time: 3
+  requests the broken target received: 3
+  web-frontend internet egress cost reported at the end: not available, /allocation did not answer
+  log lines about it:
+    none

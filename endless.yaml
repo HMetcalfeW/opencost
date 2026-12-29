@@ -1,0 +1,22 @@
+# A stand-in whose reply never ends.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: endless-target
+  # The labels OpenCost looks for when it picks network-costs targets.
+  labels: {app.kubernetes.io/name: network-costs, app.kubernetes.io/instance: kubecost}
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: server
+      image: python:3.13.1-alpine3.21
+      command: [python, /stand-in/server.py]
+      env:
+        - {name: NAMESPACE, valueFrom: {fieldRef: {fieldPath: metadata.namespace}}}
+        - {name: MODE, value: "endless"}
+      readinessProbe: {tcpSocket: {port: 3001}, periodSeconds: 2}
+      resources:
+        requests: {cpu: 5m, memory: 20Mi}
+        limits: {cpu: 200m, memory: 64Mi}
+      volumeMounts: [{name: stand-in, mountPath: /stand-in}]
+  volumes: [{name: stand-in, configMap: {name: stand-in}}]
