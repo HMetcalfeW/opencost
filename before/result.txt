@@ -1,0 +1,39 @@
+OpenCost with CSV pricing read from a stand-in S3, chart 2.5.37, CPU limit 500m
+mode: before
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+image digest: ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+
+1. Startup. The CSV gives this node (live-price-control-plane) a price of 0.50 an hour.
+price list (GET /pricingSourceSummary): example-node-2=0.30  example-node-3=0.40  live-price-control-plane=0.50
+node price now (GET /costDataModel):    0.50
+node_total_hourly_cost (GET /metrics):  0.5000
+OpenCost CPU: 6m
+pod: ready=true restarts=0 last exit=none
+
+2. S3 refuses the next read (404).
+POST /refreshPricing: HTTP 200
+price list:     empty
+node price now: none; default rates, CPU 0.031611 and RAM 0.004237
+
+3. The same file is readable again.
+POST /refreshPricing: HTTP 200
+price list:     example-node-2=0.30  example-node-3=0.40  live-price-control-plane=0.50
+node price now: 0.50
+
+4. A new file (0.70 for this node) is uploaded, and the connection drops part way through reading it.
+POST /refreshPricing: no reply within 10 s
+70 s later:
+  OpenCost CPU: 499m
+  read error lines returned by kubectl logs --since=1s: 53250
+  price list:     example-node-2=0.30  example-node-3=0.40  live-price-control-plane=0.50
+  node price now: no reply within 10 s
+  node_total_hourly_cost: 0.5000
+  pod: ready=true restarts=0 last exit=none
+
+5. The new file can be read whole.
+POST /refreshPricing: no reply within 10 s
+price list:     example-node-2=0.30  example-node-3=0.40  live-price-control-plane=0.50
+node price now: no reply within 10 s
+node_total_hourly_cost, waiting up to 75 s for 0.70: 0.5000
+OpenCost CPU: 499m
+pod: ready=true restarts=0 last exit=none

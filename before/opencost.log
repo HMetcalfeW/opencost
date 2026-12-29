@@ -1,0 +1,53 @@
+===== from startup to the start of step 4 =====
+2026-12-29T19:45:54.779867716Z ??? Log level set to info
+2026-12-29T19:45:54.7810213Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T19:45:54.781077591Z INF Kubernetes enabled: true
+2026-12-29T19:45:54.781116716Z INF Carbon Estimates enabled: false
+2026-12-29T19:45:54.781129925Z INF Cloud Costs enabled: false
+2026-12-29T19:45:54.781136925Z INF MCP Server enabled: true
+2026-12-29T19:45:54.781147258Z INF Custom Costs enabled: false
+2026-12-29T19:45:54.7811548Z INF Inference Cost enabled: false
+2026-12-29T19:45:54.829260341Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T19:45:54.838522133Z INF Using CSV Provider with CSV at s3://pricing_bucket/pricing.csv
+2026-12-29T19:45:54.940580216Z INF Starting *v1.ConfigMap controller
+2026-12-29T19:45:54.958204758Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T19:45:54.958546258Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T19:45:54.958605341Z INF restoring 0 wal files with 2 workers
+2026-12-29T19:45:54.999501966Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T19:45:55.003248675Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.50 Version:}
+2026-12-29T19:45:55.003305133Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.30 Version:}
+2026-12-29T19:45:55.003324258Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.40 Version:}
+2026-12-29T19:45:55.0033808Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T19:45:55.005424091Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T19:45:55.006363925Z WRN Failed to read default region from labels on node live-price-control-plane
+2026-12-29T19:45:55.009415008Z INF Initializing MCP server...
+2026-12-29T19:45:55.01041855Z INF MCP server listening on [::]:8081
+2026-12-29T19:45:55.010552675Z INF HTTP server starting on port 9003
+2026-12-29T19:46:06.332233222Z INF Error reading csv at s3://pricing_bucket/pricing.csv: NoSuchKey: no such key
+	status code: 404, request id: , host id: 
+2026-12-29T19:46:06.824587764Z INF Could not get node pricing for node live-price-control-plane: Unable to find Node matching `live-price-control-plane`:`,,node`. Falling back to default pricing.
+2026-12-29T19:46:07.428648083Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.50 Version:}
+2026-12-29T19:46:07.428689083Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.30 Version:}
+2026-12-29T19:46:07.428697708Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.40 Version:}
+===== followed live from just before the request in step 4 (2026-12-29T19:46:07Z) until it was answered or given up, repeated lines collapsed =====
+2026-12-29T19:46:07.428648083Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.50 Version:}
+2026-12-29T19:46:07.428689083Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.30 Version:}
+2026-12-29T19:46:07.428697708Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.40 Version:}
+2026-12-29T19:46:09.529920584Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.70 Version:}
+2026-12-29T19:46:09.530061251Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:46:09.530081917Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:46:09.530090209Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:46:09.530097709Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:46:09.530101251Z INF Error during spot info decode: unexpected EOF
+[... 1317976 more lines like the 5 above, apart from the time ...]
+===== what the kubelet still held at the end, from step 5 on (2026-12-29T19:47:45Z), last 2000 lines =====
+2026-12-29T19:49:42.011666419Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:49:42.011683085Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:49:42.011691502Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:49:42.01170171Z INF Error during spot info decode: unexpected EOF
+2026-12-29T19:49:42.01171146Z INF Error during spot info decode: unexpected EOF
+[... 1995 more lines like the 5 above, apart from the time ...]

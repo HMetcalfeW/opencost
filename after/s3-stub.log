@@ -1,0 +1,9 @@
+GET /pricing_bucket/pricing.csv: 200, sent all 222 bytes
+mode is now refused
+GET /pricing_bucket/pricing.csv: 404 NoSuchKey
+mode is now good
+GET /pricing_bucket/pricing.csv: 200, sent all 222 bytes
+mode is now cut
+GET /pricing_bucket/pricing.csv: 200, sent 128 of 222 bytes, then closed the connection
+mode is now new
+GET /pricing_bucket/pricing.csv: 200, sent all 222 bytes

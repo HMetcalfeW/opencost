@@ -1,0 +1,21 @@
+# OpenCost reads its prices from a CSV in "S3". The S3 is s3-stub.py, and the credentials are made up.
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    collectorDataSource: {enabled: true}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: 500m, memory: 384Mi}
+    adminToken:
+      enabled: true
+      value: fake-admin-token
+    extraEnv:
+      USE_CSV_PROVIDER: "true"
+      CSV_PATH: s3://pricing_bucket/pricing.csv
+      CSV_ENDPOINT: http://s3-stub:8080
+      CSV_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: FAKE-ACCESS-KEY-ID
+      AWS_SECRET_ACCESS_KEY: fake-secret-access-key-not-real
+  prometheus:
+    internal: {enabled: false}
+  ui: {enabled: false}

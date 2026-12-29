@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: s3-stub
+spec:
+  selector: {matchLabels: {app: s3-stub}}
+  template:
+    metadata: {labels: {app: s3-stub}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: s3-stub
+          image: python:3.13.1-alpine3.21
+          command: [python, -u, /stub/s3-stub.py]
+          env:
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          readinessProbe: {tcpSocket: {port: 8080}, periodSeconds: 1}
+          resources:
+            limits: {cpu: 200m, memory: 64Mi}
+          volumeMounts:
+            - {name: stub, mountPath: /stub}
+      volumes:
+        - name: stub
+          configMap: {name: s3-stub}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3-stub
+spec:
+  selector: {app: s3-stub}
+  ports: [{port: 8080}]

@@ -1,0 +1,41 @@
+2026-12-29T19:41:39.018608709Z ??? Log level set to info
+2026-12-29T19:41:39.018894167Z INF Starting cost-model version dev (HEAD)
+2026-12-29T19:41:39.01891125Z INF Kubernetes enabled: true
+2026-12-29T19:41:39.018916042Z INF Carbon Estimates enabled: false
+2026-12-29T19:41:39.018919167Z INF Cloud Costs enabled: false
+2026-12-29T19:41:39.018921709Z INF MCP Server enabled: true
+2026-12-29T19:41:39.018923917Z INF Custom Costs enabled: false
+2026-12-29T19:41:39.018926417Z INF Inference Cost enabled: false
+2026-12-29T19:41:39.03942775Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T19:41:39.046332376Z INF Using CSV Provider with CSV at s3://pricing_bucket/pricing.csv
+2026-12-29T19:41:39.148476834Z INF Starting *v1.ConfigMap controller
+2026-12-29T19:41:39.152840709Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T19:41:39.153718251Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T19:41:39.155852126Z INF restoring 0 wal files with 2 workers
+2026-12-29T19:41:39.160899376Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T19:41:39.162132209Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.50 Version:}
+2026-12-29T19:41:39.162162292Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.30 Version:}
+2026-12-29T19:41:39.162171417Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.40 Version:}
+2026-12-29T19:41:39.162260751Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T19:41:39.163365251Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T19:41:39.164444834Z INF Initializing MCP server...
+2026-12-29T19:41:39.165457501Z INF MCP server listening on [::]:8081
+2026-12-29T19:41:39.164616626Z WRN Failed to read default region from labels on node live-price-control-plane
+2026-12-29T19:41:39.165544834Z INF HTTP server starting on port 9003
+2026-12-29T19:41:51.175232756Z WRN Could not load CSV pricing, the previous prices are still in use: reading csv at s3://pricing_bucket/pricing.csv: NoSuchKey: no such key
+	status code: 404, request id: , host id: 
+2026-12-29T19:41:51.175414131Z ERR Error refreshing pricing data: reading csv at s3://pricing_bucket/pricing.csv: NoSuchKey: no such key
+	status code: 404, request id: , host id: 
+2026-12-29T19:41:52.137479757Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.50 Version:}
+2026-12-29T19:41:52.137530423Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.30 Version:}
+2026-12-29T19:41:52.137538882Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.40 Version:}
+2026-12-29T19:41:54.157421133Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.70 Version:}
+2026-12-29T19:41:54.157537591Z WRN Could not load CSV pricing, the previous prices are still in use: reading csv at s3://pricing_bucket/pricing.csv: unexpected EOF
+2026-12-29T19:41:54.157569674Z ERR Error refreshing pricing data: reading csv at s3://pricing_bucket/pricing.csv: unexpected EOF
+2026-12-29T19:43:07.77267825Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:live-price-control-plane Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.70 Version:}
+2026-12-29T19:43:07.772895417Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-2 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.35 Version:}
+2026-12-29T19:43:07.772911375Z INF Found price info {EndTimestamp:2026-01-01 00:00:00 UTC InstanceID:example-node-3 Region: AssetClass:node InstanceIDField:metadata.name InstanceType: MarketPriceHourly:0.45 Version:}
