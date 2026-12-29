@@ -1,0 +1,112 @@
+== default install: no admin token, neither annotation setting
+2026-12-29T21:11:10.940359014Z ??? Log level set to info
+2026-12-29T21:11:10.940733389Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T21:11:10.940774472Z INF Kubernetes enabled: true
+2026-12-29T21:11:10.940787139Z INF Carbon Estimates enabled: false
+2026-12-29T21:11:10.940796222Z INF Cloud Costs enabled: false
+2026-12-29T21:11:10.940803805Z INF MCP Server enabled: true
+2026-12-29T21:11:10.940820222Z INF Custom Costs enabled: false
+2026-12-29T21:11:10.940827722Z INF Inference Cost enabled: false
+2026-12-29T21:11:10.959520805Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:11:10.967430264Z INF Unsupported provider, falling back to default
+2026-12-29T21:11:11.067783805Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:11:11.07260093Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:11.072647639Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:11.07265768Z INF restoring 0 wal files with 2 workers
+2026-12-29T21:11:11.073951014Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T21:11:11.074014722Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T21:11:11.074039597Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:11:11.07581718Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T21:11:11.077469055Z WRN Failed to read default region from labels on node live-api-control-plane
+2026-12-29T21:11:11.077654014Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:11:11.077785097Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:11:11.078744472Z INF Initializing MCP server...
+2026-12-29T21:11:11.079102305Z INF MCP server listening on [::]:8081
+2026-12-29T21:11:11.079167972Z INF HTTP server starting on port 9003
+2026-12-29T21:11:26.276449715Z WRN No pricing found for key=default, setting values to 0
+== admin token set, pod and namespace annotation settings true
+2026-12-29T21:11:29.90390155Z ??? Log level set to info
+2026-12-29T21:11:29.904324633Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T21:11:29.904367717Z INF Kubernetes enabled: true
+2026-12-29T21:11:29.904374717Z INF Carbon Estimates enabled: false
+2026-12-29T21:11:29.904377675Z INF Cloud Costs enabled: false
+2026-12-29T21:11:29.904381508Z INF MCP Server enabled: true
+2026-12-29T21:11:29.904383883Z INF Custom Costs enabled: false
+2026-12-29T21:11:29.904386508Z INF Inference Cost enabled: false
+2026-12-29T21:11:29.932376467Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:11:29.935837467Z INF Unsupported provider, falling back to default
+2026-12-29T21:11:30.037496133Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:11:30.042552217Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:30.042632467Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:30.04264355Z INF restoring 0 wal files with 2 workers
+2026-12-29T21:11:30.0474973Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T21:11:30.047770008Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T21:11:30.047847133Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:11:30.047908925Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T21:11:30.048261175Z WRN Failed to read default region from labels on node live-api-control-plane
+2026-12-29T21:11:30.048700133Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:11:30.050500675Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:11:30.059060717Z INF Initializing MCP server...
+2026-12-29T21:11:30.059718008Z INF MCP server listening on [::]:8081
+2026-12-29T21:11:30.059939758Z INF HTTP server starting on port 9003
+2026-12-29T21:11:41.221429222Z WRN No pricing found for key=default, setting values to 0
+== admin token set, only the pod annotation setting true
+2026-12-29T21:11:44.237067793Z ??? Log level set to info
+2026-12-29T21:11:44.237895918Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T21:11:44.237928168Z INF Kubernetes enabled: true
+2026-12-29T21:11:44.237934209Z INF Carbon Estimates enabled: false
+2026-12-29T21:11:44.237937043Z INF Cloud Costs enabled: false
+2026-12-29T21:11:44.237939459Z INF MCP Server enabled: true
+2026-12-29T21:11:44.237941876Z INF Custom Costs enabled: false
+2026-12-29T21:11:44.237944168Z INF Inference Cost enabled: false
+2026-12-29T21:11:44.307146543Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:11:44.314965543Z INF Unsupported provider, falling back to default
+2026-12-29T21:11:44.415742251Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:11:44.418905751Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:44.419010626Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:11:44.419036168Z INF restoring 0 wal files with 2 workers
+2026-12-29T21:11:44.421004793Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T21:11:44.421717001Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T21:11:44.421845209Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:11:44.422454168Z WRN Failed to read default region from labels on node live-api-control-plane
+2026-12-29T21:11:44.427171459Z INF Initializing MCP server...
+2026-12-29T21:11:44.428044709Z INF MCP server listening on [::]:8081
+2026-12-29T21:11:44.429019001Z INF HTTP server starting on port 9003
+== admin token set, only the namespace annotation setting true
+2026-12-29T21:12:03.84580901Z ??? Log level set to info
+2026-12-29T21:12:03.846165802Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T21:12:03.846190219Z INF Kubernetes enabled: true
+2026-12-29T21:12:03.846194469Z INF Carbon Estimates enabled: false
+2026-12-29T21:12:03.846197177Z INF Cloud Costs enabled: false
+2026-12-29T21:12:03.846199385Z INF MCP Server enabled: true
+2026-12-29T21:12:03.846201552Z INF Custom Costs enabled: false
+2026-12-29T21:12:03.84620376Z INF Inference Cost enabled: false
+2026-12-29T21:12:03.869624802Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:12:03.880360635Z INF Unsupported provider, falling back to default
+2026-12-29T21:12:03.981016135Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:12:03.986114094Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:12:03.98616751Z WRN failed to resolve path: Opencost/opencost-demo/collector - directory Opencost not found
+2026-12-29T21:12:03.986181219Z INF restoring 0 wal files with 2 workers
+2026-12-29T21:12:03.989983135Z ERR failed to scrape target: failed to fetch URL: Get "http://localhost:9003/metrics": dial tcp [::1]:9003: connect: connection refused
+2026-12-29T21:12:03.99085376Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T21:12:03.99103751Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:12:03.99235976Z WRN Failed to read default region from labels on node live-api-control-plane
+2026-12-29T21:12:03.99958776Z INF Initializing MCP server...
+2026-12-29T21:12:04.000779594Z INF MCP server listening on [::]:8081
+2026-12-29T21:12:04.001017052Z INF HTTP server starting on port 9003

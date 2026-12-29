@@ -1,0 +1,31 @@
+# A made-up workload. The pod has no controller, so /orphanedPods lists it.
+# Every value that starts with "made-up" is there to be searched for in the replies.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop-demo
+  annotations:
+    contact: made-up-namespace-contact
+    demo.example.com/namespace-note: made-up-namespace-note-3359
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-lone-pod
+  namespace: shop-demo
+  labels:
+    demo.example.com/team: made-up-team-walrus
+  annotations:
+    contact: made-up-pod-contact
+    demo.example.com/pod-note: made-up-pod-note-7741
+spec:
+  containers:
+    - name: pause
+      image: registry.k8s.io/pause:3.10
+      resources:
+        requests: {cpu: 1m, memory: 4Mi}
+      volumeMounts:
+        - {name: demo-credentials, mountPath: /demo-credentials}
+  volumes:
+    - name: demo-credentials
+      secret: {secretName: demo-db-credentials, optional: true}

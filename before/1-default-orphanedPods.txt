@@ -1,0 +1,134 @@
+GET /orphanedPods    credential: none
+HTTP/1.1 200 OK
+pods in the list: shop-demo/demo-lone-pod
+the demo pod's entry:
+{
+  "UID": "1be70b49-107e-4fed-b523-f14176fe478a",
+  "Name": "demo-lone-pod",
+  "Namespace": "shop-demo",
+  "Labels": {
+    "demo.example.com/team": "made-up-team-walrus"
+  },
+  "Annotations": {
+    "contact": "made-up-pod-contact",
+    "demo.example.com/pod-note": "made-up-pod-note-7741"
+  },
+  "OwnerReferences": null,
+  "Status": {
+    "PodIP": "10.244.0.4",
+    "Phase": "Running",
+    "ContainerStatuses": [
+      {
+        "name": "pause",
+        "state": {
+          "running": {
+            "startedAt": "2026-12-29T21:11:01Z"
+          }
+        },
+        "lastState": {},
+        "ready": true,
+        "restartCount": 0,
+        "image": "registry.k8s.io/pause:3.10",
+        "imageID": "sha256:afb61768ce381961ca0beff95337601f29dc70ff3ed14e5e4b3e5699057e6aa8",
+        "containerID": "containerd://4ad5f5c51c6060c207e30c12cc7984353bb5b113f15e85040c7f2c3205a3d2cb",
+        "started": true,
+        "allocatedResources": {
+          "cpu": "1m",
+          "memory": "4Mi"
+        },
+        "resources": {
+          "requests": {
+            "cpu": "1m",
+            "memory": "4Mi"
+          }
+        },
+        "volumeMounts": [
+          {
+            "name": "demo-credentials",
+            "mountPath": "/demo-credentials"
+          },
+          {
+            "name": "kube-api-access-5xsxz",
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ],
+        "user": {
+          "linux": {
+            "uid": 65535,
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Spec": {
+    "NodeName": "live-api-control-plane",
+    "Containers": [
+      {
+        "Name": "pause",
+        "Resources": {
+          "requests": {
+            "cpu": "1m",
+            "memory": "4Mi"
+          }
+        }
+      }
+    ],
+    "Volumes": [
+      {
+        "name": "demo-credentials",
+        "secret": {
+          "secretName": "demo-db-credentials",
+          "defaultMode": 420,
+          "optional": true
+        }
+      },
+      {
+        "name": "kube-api-access-5xsxz",
+        "projected": {
+          "sources": [
+            {
+              "serviceAccountToken": {
+                "expirationSeconds": 3607,
+                "path": "token"
+              }
+            },
+            {
+              "configMap": {
+                "name": "kube-root-ca.crt",
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ]
+              }
+            },
+            {
+              "downwardAPI": {
+                "items": [
+                  {
+                    "path": "namespace",
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "defaultMode": 420
+        }
+      }
+    ],
+    "RestartPolicy": "Always"
+  },
+  "DeletionTimestamp": null
+}
+

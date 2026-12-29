@@ -1,0 +1,88 @@
+{
+  "code": 200,
+  "data": {
+    "shop-demo,demo-lone-pod,pause,live-api-control-plane,opencost-demo": {
+      "name": "pause",
+      "podName": "demo-lone-pod",
+      "nodeName": "live-api-control-plane",
+      "node": {
+        "hourlyCost": "",
+        "CPU": "4",
+        "CPUHourlyCost": "0.031611",
+        "RAM": "4014036Ki",
+        "RAMBytes": "4110372864",
+        "RAMGBHourlyCost": "0.004237",
+        "storage": "",
+        "storageHourlyCost": "",
+        "usesDefaultPrice": false,
+        "baseCPUPrice": "",
+        "baseRAMPrice": "",
+        "baseGPUPrice": "",
+        "usageType": "",
+        "gpu": "",
+        "gpuName": "",
+        "gpuCost": "",
+        "vgpu": "",
+        "providerID": "kind://docker/live-api/live-api-control-plane",
+        "archType": "arm64"
+      },
+      "namespace": "shop-demo",
+      "ramreq": [
+        {
+          "timestamp": 1798578735,
+          "value": 4194304
+        }
+      ],
+      "ramused": [
+        {
+          "timestamp": 0,
+          "value": 0
+        }
+      ],
+      "ramallocated": [
+        {
+          "timestamp": 1798578735,
+          "value": 4194304
+        }
+      ],
+      "cpureq": [
+        {
+          "timestamp": 1798578735,
+          "value": 0.001
+        }
+      ],
+      "cpuused": [
+        {
+          "timestamp": 0,
+          "value": 0
+        }
+      ],
+      "cpuallocated": [
+        {
+          "timestamp": 1798578735,
+          "value": 0.001
+        }
+      ],
+      "gpureq": [
+        {
+          "timestamp": 1798578735,
+          "value": 0
+        }
+      ],
+      "annotations": {
+        "contact": "made-up-pod-contact",
+        "demo.example.com/pod-note": "made-up-pod-note-7741",
+        "demo_example_com_namespace_note": "made-up-namespace-note-3359"
+      },
+      "labels": {
+        "demo.example.com/team": "made-up-team-walrus",
+        "kubernetes_io_metadata_name": "shop-demo"
+      },
+      "namespaceLabels": {
+        "kubernetes_io_metadata_name": "shop-demo"
+      },
+      "clusterId": "opencost-demo",
+      "clusterName": "opencost-demo"
+    }
+  }
+}

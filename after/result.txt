@@ -1,0 +1,79 @@
+OpenCost, after the change (opencost/opencost#4602)
+chart: opencost 2.5.37
+demo pod: shop-demo/demo-lone-pod, no controller. Its namespace has annotations too.
+image: localhost/opencost:2f9d2c5349c7
+image ID: docker.io/library/import-2026-12-29@sha256:fa43ba9cfd4d5f08caf874c16d58ef7c15333490d599c176c4928734c4e69da3
+built from commit: 2f9d2c5349c7b69212d6405b3b01a9e24e5f5d9c
+
+== default install: no admin token, neither annotation setting
+settings on the OpenCost container: none of the three
+GET /orphanedPods
+  none                   503  Admin token is required to activate this endpoint; set the ADMIN_TOKEN environment variable
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 0
+  demo pod annotations:
+    (none)
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 0
+  kube_namespace_annotations series: 0
+OpenCost pod: ready=true restarts=0
+
+== admin token set, pod and namespace annotation settings true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=true, EMIT_NAMESPACE_ANNOTATIONS_METRIC=true, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   401  Missing or invalid authorization
+  Basic, not Bearer      401  Missing or invalid authorization
+  wrong token            403  Missing or invalid authorization
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-nfgjh, pod IP 10.244.0.10
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 6
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 5
+  kube_namespace_annotations series: 2
+OpenCost pod: ready=true restarts=0
+
+== admin token set, only the pod annotation setting true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=true, EMIT_NAMESPACE_ANNOTATIONS_METRIC=false, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   401  Missing or invalid authorization
+  Basic, not Bearer      401  Missing or invalid authorization
+  wrong token            403  Missing or invalid authorization
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-nfgjh, pod IP 10.244.0.10
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 5
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 5
+  kube_namespace_annotations series: 0
+OpenCost pod: ready=true restarts=0
+
+== admin token set, only the namespace annotation setting true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=false, EMIT_NAMESPACE_ANNOTATIONS_METRIC=true, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   401  Missing or invalid authorization
+  Basic, not Bearer      401  Missing or invalid authorization
+  wrong token            403  Missing or invalid authorization
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-nfgjh, pod IP 10.244.0.10
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 2
+  demo pod annotations:
+    contact=made-up-namespace-contact
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 0
+  kube_namespace_annotations series: 2
+OpenCost pod: ready=true restarts=0

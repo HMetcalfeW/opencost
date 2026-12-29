@@ -1,0 +1,5 @@
+GET /orphanedPods    credential: none
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Admin token is required to activate this endpoint; set the ADMIN_TOKEN environment variable
+

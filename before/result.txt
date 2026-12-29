@@ -1,0 +1,82 @@
+OpenCost, before the change (opencost/opencost#4602)
+chart: opencost 2.5.37
+demo pod: shop-demo/demo-lone-pod, no controller. Its namespace has annotations too.
+image: ghcr.io/opencost/opencost:1.122.0@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+image ID: ghcr.io/opencost/opencost@sha256:8e8f5ef74550f15878689de8ed57bafa3205e1a11e2f8c8b71f8f14b17ee65a1
+
+== default install: no admin token, neither annotation setting
+settings on the OpenCost container: none of the three
+GET /orphanedPods
+  none                   200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 6
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 0
+  kube_namespace_annotations series: 0
+OpenCost pod: ready=true restarts=0
+
+== admin token set, pod and namespace annotation settings true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=true, EMIT_NAMESPACE_ANNOTATIONS_METRIC=true, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  Basic, not Bearer      200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  wrong token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 6
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 5
+  kube_namespace_annotations series: 2
+OpenCost pod: ready=true restarts=0
+
+== admin token set, only the pod annotation setting true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=true, EMIT_NAMESPACE_ANNOTATIONS_METRIC=false, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  Basic, not Bearer      200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  wrong token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 6
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 5
+  kube_namespace_annotations series: 0
+OpenCost pod: ready=true restarts=0
+
+== admin token set, only the namespace annotation setting true
+settings on the OpenCost container: EMIT_POD_ANNOTATIONS_METRIC=false, EMIT_NAMESPACE_ANNOTATIONS_METRIC=true, ADMIN_TOKEN (from a Secret)
+GET /orphanedPods
+  none                   200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  Basic, not Bearer      200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  wrong token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+  right token            200  the demo pod object: 1 label(s), 2 annotation(s), volumes demo-credentials kube-api-access-5xsxz, pod IP 10.244.0.4
+GET /costDataModel?timeWindow=1h    credential: none
+  200  entries in the reply: 11, of which with annotations: 6
+  demo pod annotations:
+    contact=made-up-pod-contact
+    demo.example.com/pod-note=made-up-pod-note-7741
+    demo_example_com_namespace_note=made-up-namespace-note-3359
+  demo pod labels:
+    demo.example.com/team=made-up-team-walrus
+GET /metrics    200
+  kube_pod_annotations series: 0
+  kube_namespace_annotations series: 2
+OpenCost pod: ready=true restarts=0
