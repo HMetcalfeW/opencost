@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"failed to process efficiency request: query exceeded the 10s limit set by MCP_QUERY_TIMEOUT_SECONDS: failed to query allocations: allocation query stopped before [2026-12-29T00:00:00+0000, 2026-12-29T01:00:00+0000): context deadline exceeded"}],"isError":true}}

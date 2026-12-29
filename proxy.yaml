@@ -1,0 +1,25 @@
+# The stand-in: proxy.py between OpenCost and Prometheus
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: slow-proxy}
+spec:
+  selector: {matchLabels: {app: slow-proxy}}
+  template:
+    metadata: {labels: {app: slow-proxy}}
+    spec:
+      containers:
+        - name: proxy
+          image: python:3.13-alpine
+          command: [python3, -u, /proxy/proxy.py]
+          ports: [{containerPort: 9090}]
+          readinessProbe: {httpGet: {path: /_delay, port: 9090}, periodSeconds: 2}
+          resources: {limits: {memory: 128Mi}}
+          volumeMounts: [{name: script, mountPath: /proxy}]
+      volumes: [{name: script, configMap: {name: slow-proxy}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: slow-proxy}
+spec:
+  selector: {app: slow-proxy}
+  ports: [{port: 9090}]

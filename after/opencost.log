@@ -1,0 +1,43 @@
+2026-12-29T21:04:58.787066925Z ??? Log level set to info
+2026-12-29T21:04:58.787360508Z INF Starting cost-model version dev (HEAD)
+2026-12-29T21:04:58.787379216Z INF Kubernetes enabled: true
+2026-12-29T21:04:58.787383758Z INF Carbon Estimates enabled: false
+2026-12-29T21:04:58.78738655Z INF Cloud Costs enabled: false
+2026-12-29T21:04:58.7873888Z INF MCP Server enabled: true
+2026-12-29T21:04:58.787392133Z INF Custom Costs enabled: false
+2026-12-29T21:04:58.787397758Z INF Inference Cost enabled: false
+2026-12-29T21:04:58.804713883Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T21:04:58.846612925Z INF Unsupported provider, falling back to default
+2026-12-29T21:04:58.948502258Z INF Starting *v1.ConfigMap controller
+2026-12-29T21:04:58.951887175Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T21:04:58.957014883Z INF Success: retrieved the 'up' query against prometheus at: http://slow-proxy:9090
+2026-12-29T21:04:59.000338258Z INF Retrieved a prometheus config file from: http://slow-proxy:9090
+2026-12-29T21:04:59.04460455Z INF Using scrape interval of 60.000000
+2026-12-29T21:04:59.047098383Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T21:04:59.047176425Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T21:04:59.047194966Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T21:04:59.048800133Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T21:04:59.058250841Z INF Initializing MCP server...
+2026-12-29T21:04:59.058727175Z INF MCP server listening on [::]:8081
+2026-12-29T21:04:59.058935425Z INF HTTP server starting on port 9003
+2026-12-29T21:04:59.1011168Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:04:59.101394883Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:05:59.159986425Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:05:59.161589966Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T21:06:28.959626425Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T21:06:28.960397258Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T21:06:28.960441591Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T21:06:29.243348091Z INF Flushing cost data caches: :0%
+2026-12-29T21:06:48.009017044Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T21:06:48.009238628Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T21:06:48.009250128Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T21:07:39.180095013Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T21:07:39.180407888Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T21:07:39.180429846Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T21:07:44.718433168Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T21:07:44.718543376Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T21:07:44.718556334Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
