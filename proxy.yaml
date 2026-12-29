@@ -1,0 +1,25 @@
+# The stand-in: proxy.py between OpenCost and Prometheus
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: fault-proxy}
+spec:
+  selector: {matchLabels: {app: fault-proxy}}
+  template:
+    metadata: {labels: {app: fault-proxy}}
+    spec:
+      containers:
+        - name: proxy
+          image: python:3.13-alpine
+          command: [python3, -u, /proxy/proxy.py]
+          ports: [{containerPort: 9090}]
+          readinessProbe: {httpGet: {path: /_fault, port: 9090}, periodSeconds: 2}
+          resources: {limits: {memory: 96Mi}}
+          volumeMounts: [{name: script, mountPath: /proxy}]
+      volumes: [{name: script, configMap: {name: fault-proxy}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: fault-proxy}
+spec:
+  selector: {app: fault-proxy}
+  ports: [{port: 9090}]

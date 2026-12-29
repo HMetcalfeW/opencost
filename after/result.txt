@@ -1,0 +1,31 @@
+image: localhost/opencost:malformed-reply
+built from commit: 8e0d1df5acda3b589f29034019bebfbda4591aaa
+
+Before any fault: HTTP 200, 13 pods, 2 with PersistentVolume use
+
+A sample value sent as a number, not a string (CPU allocation query)
+  proxy:    changed 1 Prometheus reply(ies)
+  request:  HTTP 500, an error: Error parsing Prometheus response: improperly formatted datapoint
+  OpenCost: 0 restart(s) during this case
+  same request with the fault off: HTTP 200, 13 pods, 2 with PersistentVolume use
+
+A JSON array instead of an object (memory allocation query)
+  proxy:    changed 1 Prometheus reply(ies)
+  request:  HTTP 500, an error: Error parsing Prometheus response: unexpected response
+  OpenCost: 0 restart(s) during this case
+  same request with the fault off: HTTP 200, 13 pods, 2 with PersistentVolume use
+
+A sample time sent as a string, not a number (CPU request query)
+  proxy:    changed 1 Prometheus reply(ies)
+  request:  HTTP 500, an error: Error parsing Prometheus response: improperly formatted datapoint
+  OpenCost: 0 restart(s) during this case
+  same request with the fault off: HTTP 200, 13 pods, 2 with PersistentVolume use
+
+A range series with "values":[] (PersistentVolume active time query)
+  proxy:    changed 1 Prometheus reply(ies)
+  request:  HTTP 200, 13 pods, 2 with PersistentVolume use
+  OpenCost: 0 restart(s) during this case
+  log:      warning: Found no data points in range result, skipping series
+  same request with the fault off: HTTP 200, 13 pods, 2 with PersistentVolume use
+
+Restarts of the OpenCost container in the whole run: 0

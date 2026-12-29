@@ -1,0 +1,12 @@
+fault: number-value container_cpu_allocation{
+changed (number-value, 12 series) the reply to: avg(avg_over_time(container_cpu_allocation{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)
+fault: off 
+fault: array-reply container_memory_allocation_bytes{
+changed (array-reply, 12 series) the reply to: avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)
+fault: off 
+fault: string-time kube_pod_container_resource_requests{resource="cpu"
+changed (string-time, 8 series) the reply to: avg(avg_over_time(kube_pod_container_resource_requests{resource="cpu", unit="core", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)
+fault: off 
+fault: no-samples avg(kube_persistentvolume_capacity_bytes{
+changed (no-samples, 1 series) the reply to: avg(kube_persistentvolume_capacity_bytes{}) by (cluster_id, persistentvolume, uid)[11m:1m]
+fault: off 

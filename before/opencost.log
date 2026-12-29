@@ -1,0 +1,208 @@
+
+===== container that stopped during: number-value =====
+2026-12-29T20:25:32.597932511Z ??? Log level set to info
+2026-12-29T20:25:32.599473845Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T20:25:32.599502011Z INF Kubernetes enabled: true
+2026-12-29T20:25:32.599507095Z INF Carbon Estimates enabled: false
+2026-12-29T20:25:32.599510011Z INF Cloud Costs enabled: false
+2026-12-29T20:25:32.59951247Z INF MCP Server enabled: true
+2026-12-29T20:25:32.599514928Z INF Custom Costs enabled: false
+2026-12-29T20:25:32.59951747Z INF Inference Cost enabled: false
+2026-12-29T20:25:32.671008136Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:25:32.711781053Z INF Unsupported provider, falling back to default
+2026-12-29T20:25:32.818701678Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:25:32.814985345Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:25:32.857231637Z INF Success: retrieved the 'up' query against prometheus at: http://fault-proxy:9090
+2026-12-29T20:25:32.915046762Z INF Retrieved a prometheus config file from: http://fault-proxy:9090
+2026-12-29T20:25:32.966305428Z INF Using scrape interval of 60.000000
+2026-12-29T20:25:32.979253803Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:25:32.979904803Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:25:32.980118428Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:25:32.981592678Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:25:32.99938372Z INF Initializing MCP server...
+2026-12-29T20:25:33.006642512Z INF MCP server listening on [::]:8081
+2026-12-29T20:25:33.008683428Z INF HTTP server starting on port 9003
+2026-12-29T20:25:33.05324797Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:25:33.053600595Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:26:33.158870887Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:26:33.162588095Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:27:05.928937263Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:27:05.929729513Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:27:05.929787805Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:27:06.309049055Z INF Flushing cost data caches: :0%
+panic: interface conversion: interface {} is float64, not string
+
+goroutine 559 [running]:
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.parseDataPoint({0x17ef1d09f9a0?, 0x7ea3710?}, {0x7718638?, 0x17ef1c76b0e0?})
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:200 +0x198
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.NewQueryResults({0x17ef1d09f9a0, 0x94}, {0x78af188, 0x17ef1ca157a0}, 0x17ef1c9f70e0)
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:147 +0x4a8
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.runQuery({0x17ef1d09f9a0, 0x94}, 0x17ef1c7799b0, 0x17ef1c750a80, {0x0?, 0xa32f8?, 0x17ef1c154150?}, {0x0, 0x0})
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:210 +0x22c
+created by github.com/opencost/opencost/modules/prometheus-source/pkg/prom.(*Context).QueryAtTime in goroutine 552
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:128 +0xc8
+
+===== container that stopped during: array-reply =====
+2026-12-29T20:27:07.32457993Z ??? Log level set to info
+2026-12-29T20:27:07.325361389Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T20:27:07.325414222Z INF Kubernetes enabled: true
+2026-12-29T20:27:07.325426097Z INF Carbon Estimates enabled: false
+2026-12-29T20:27:07.32543643Z INF Cloud Costs enabled: false
+2026-12-29T20:27:07.325519264Z INF MCP Server enabled: true
+2026-12-29T20:27:07.325530347Z INF Custom Costs enabled: false
+2026-12-29T20:27:07.325540722Z INF Inference Cost enabled: false
+2026-12-29T20:27:07.394329389Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:27:07.410119264Z INF Unsupported provider, falling back to default
+2026-12-29T20:27:07.511441222Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:27:07.514525514Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:27:07.531050514Z INF Success: retrieved the 'up' query against prometheus at: http://fault-proxy:9090
+2026-12-29T20:27:07.57302043Z INF Retrieved a prometheus config file from: http://fault-proxy:9090
+2026-12-29T20:27:07.623255805Z INF Using scrape interval of 60.000000
+2026-12-29T20:27:07.62639268Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:27:07.62649668Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:27:07.626544264Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:27:07.627739139Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:27:07.631766472Z INF Initializing MCP server...
+2026-12-29T20:27:07.632271889Z INF MCP server listening on [::]:8081
+2026-12-29T20:27:07.632376597Z INF HTTP server starting on port 9003
+2026-12-29T20:27:07.675982889Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:27:07.676201014Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:27:23.752204965Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:27:23.752483465Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:27:23.75249809Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:27:24.203982549Z INF Flushing cost data caches: :0%
+panic: interface conversion: interface {} is []interface {}, not map[string]interface {}
+
+goroutine 386 [running]:
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.NewQueryResults({0x4f82341fa8f0, 0xaa}, {0x7718638, 0x4f82315c4060}, 0x4f8234730e10)
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:81 +0xb14
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.runQuery({0x4f82341fa8f0, 0xaa}, 0x4f823477faa0, 0x4f8234978850, {0x0?, 0xa32f8?, 0x4f82348a07e0?}, {0x0, 0x0})
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:210 +0x22c
+created by github.com/opencost/opencost/modules/prometheus-source/pkg/prom.(*Context).QueryAtTime in goroutine 382
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:128 +0xc8
+
+===== container that stopped during: string-time =====
+2026-12-29T20:27:38.333432Z ??? Log level set to info
+2026-12-29T20:27:38.333986416Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T20:27:38.334006458Z INF Kubernetes enabled: true
+2026-12-29T20:27:38.334010416Z INF Carbon Estimates enabled: false
+2026-12-29T20:27:38.334013291Z INF Cloud Costs enabled: false
+2026-12-29T20:27:38.334016375Z INF MCP Server enabled: true
+2026-12-29T20:27:38.334018708Z INF Custom Costs enabled: false
+2026-12-29T20:27:38.334114375Z INF Inference Cost enabled: false
+2026-12-29T20:27:38.391124875Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:27:38.402064458Z INF Unsupported provider, falling back to default
+2026-12-29T20:27:38.503160792Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:27:38.509093125Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:27:38.517238917Z INF Success: retrieved the 'up' query against prometheus at: http://fault-proxy:9090
+2026-12-29T20:27:38.561320417Z INF Retrieved a prometheus config file from: http://fault-proxy:9090
+2026-12-29T20:27:38.606161875Z INF Using scrape interval of 60.000000
+2026-12-29T20:27:38.608888875Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:27:38.609014458Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:27:38.609063875Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:27:38.610650083Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:27:38.615843167Z INF Initializing MCP server...
+2026-12-29T20:27:38.616765792Z INF MCP server listening on [::]:8081
+2026-12-29T20:27:38.616939625Z INF HTTP server starting on port 9003
+2026-12-29T20:27:38.661282958Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:27:38.661520292Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:27:52.443206382Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:27:52.448076048Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:27:52.448866215Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:27:52.646693965Z INF Flushing cost data caches: :0%
+panic: interface conversion: interface {} is string, not float64
+
+goroutine 375 [running]:
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.parseDataPoint({0x1000de0c6840?, 0x7ea3710?}, {0x7718638?, 0x1000de316d08?})
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:216 +0x18c
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.NewQueryResults({0x1000de0c6840, 0xbd}, {0x78af188, 0x1000db64af90}, 0x1000db619290)
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/result.go:147 +0x4a8
+github.com/opencost/opencost/modules/prometheus-source/pkg/prom.runQuery({0x1000de0c6840, 0xbd}, 0x1000db614450, 0x1000de5ef650, {0x0?, 0xa32f8?, 0x1000de4615e0?}, {0x0, 0x0})
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:210 +0x22c
+created by github.com/opencost/opencost/modules/prometheus-source/pkg/prom.(*Context).QueryAtTime in goroutine 352
+	/home/runner/work/opencost/opencost/modules/prometheus-source/pkg/prom/query.go:128 +0xc8
+
+===== container running at the end =====
+2026-12-29T20:28:15.752223212Z ??? Log level set to info
+2026-12-29T20:28:15.754697253Z INF Starting cost-model version 1.122.0 (96c67b0)
+2026-12-29T20:28:15.754754087Z INF Kubernetes enabled: true
+2026-12-29T20:28:15.754759337Z INF Carbon Estimates enabled: false
+2026-12-29T20:28:15.754762212Z INF Cloud Costs enabled: false
+2026-12-29T20:28:15.75476467Z INF MCP Server enabled: true
+2026-12-29T20:28:15.75476792Z INF Custom Costs enabled: false
+2026-12-29T20:28:15.754770587Z INF Inference Cost enabled: false
+2026-12-29T20:28:15.799740003Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:28:15.834235128Z INF Unsupported provider, falling back to default
+2026-12-29T20:28:15.935684753Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:28:15.938875628Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:28:15.945750545Z INF Success: retrieved the 'up' query against prometheus at: http://fault-proxy:9090
+2026-12-29T20:28:15.988814378Z INF Retrieved a prometheus config file from: http://fault-proxy:9090
+2026-12-29T20:28:16.048114837Z INF Using scrape interval of 60.000000
+2026-12-29T20:28:16.05639692Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:28:16.056548878Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:28:16.056735045Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:28:16.05757592Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:28:16.095250378Z INF Initializing MCP server...
+2026-12-29T20:28:16.09856417Z INF MCP server listening on [::]:8081
+2026-12-29T20:28:16.099174045Z INF HTTP server starting on port 9003
+2026-12-29T20:28:16.138648379Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:28:16.14011342Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:28:29.200705135Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:28:29.203091343Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:28:29.203140426Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:28:29.606787843Z INF Flushing cost data caches: :0%
+2026/12/29 20:28:31 http: panic serving 127.0.0.1:44772: runtime error: index out of range [0] with length 0
+goroutine 351 [running]:
+net/http.(*conn).serve.func1()
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:1963 +0xac
+panic({0x8028858?, 0x219f65e922b8?})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/runtime/panic.go:859 +0x120
+github.com/opencost/opencost/pkg/costmodel.calculateStartAndEnd({0x8425b60?, 0x0?, 0x219f65cadd70?}, 0x28?, {0x219f65d1c6c0?, 0x219f65d1c6d8?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/allocation_helpers.go:2651 +0x210
+github.com/opencost/opencost/pkg/costmodel.buildPVMap(0xdf8475800, 0x219f65d1be90, {0x219f65eb2048, 0x1, 0x0?}, {0x219f65c4ea58, 0x1, 0x0?}, {0x219f65eb2050, 0x1, ...}, ...)
+	/home/runner/work/opencost/opencost/pkg/costmodel/allocation_helpers.go:2093 +0x118
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).computeAllocation(0x219f65591620, {0x0, 0xee2c60cb4, 0x219f65b36e00}, {0x0, 0xee2c60f0c, 0x219f65b36e00})
+	/home/runner/work/opencost/opencost/pkg/costmodel/allocation.go:513 +0x2b6c
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).ComputeAllocation(0x219f65591620, {0xee2c60f0c?, 0x219f65b36e00?, 0x219f65b36e00?}, {0x0?, 0x2?, 0x219f65b36e00?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/allocation.go:36 +0xbc
+github.com/opencost/opencost/pkg/costmodel.(*CostModel).QueryAllocationContext(0x219f65591620, {0x82a54a0, 0x219f65c759d0}, {0x219f65b7d350, 0x219f65b7d338}, 0x8bb2c97000, {0x219f65d039d0, 0x1, 0x1}, 0x0, ...)
+	/home/runner/work/opencost/opencost/pkg/costmodel/costmodel.go:1706 +0x440
+github.com/opencost/opencost/pkg/costmodel.(*Accesses).ComputeAllocationHandler(0x219f655a8a50, {0x829ec80, 0x219f65d05830}, 0x219f65d0a640, {0x390f66c?, 0x219f67748730?, 0x0?})
+	/home/runner/work/opencost/opencost/pkg/costmodel/aggregation.go:445 +0x69c
+github.com/julienschmidt/httprouter.(*Router).ServeHTTP(0x219f67843020, {0x829ec80, 0x219f65d05830}, 0x219f65d0a640)
+	/home/runner/go/pkg/mod/github.com/julienschmidt/httprouter@v1.3.0/router.go:387 +0x6bc
+net/http.(*ServeMux).ServeHTTP(0x219f65d0a640?, {0x829ec80, 0x219f65d05830}, 0x219f65d0a640)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2927 +0x194
+github.com/opencost/opencost/pkg/metrics.ResponseMetricMiddleware.func1({0x829e860, 0x219f65625680}, 0x219f65d0a640)
+	/home/runner/work/opencost/opencost/pkg/metrics/httpmetricmiddleware.go:121 +0x268
+net/http.HandlerFunc.ServeHTTP(0x219f65c80a58?, {0x829e860?, 0x219f65625680?}, 0x3ff3e0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+github.com/opencost/opencost/core/pkg/errors.PanicHandlerMiddleware.func1({0x829e860?, 0x219f65625680?}, 0x219f65c80af8?)
+	/home/runner/work/opencost/opencost/core/pkg/errors/panic.go:76 +0x6c
+net/http.HandlerFunc.ServeHTTP(0x0?, {0x829e860?, 0x219f65625680?}, 0x219f65c80ae0?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2362 +0x38
+net/http.serverHandler.ServeHTTP({0x219f65c73180?}, {0x829e860?, 0x219f65625680?}, 0x1?)
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3440 +0xb0
+net/http.(*conn).serve(0x219f65c7f290, {0x82a53f8, 0x219f656df590})
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:2161 +0x5a0
+created by net/http.(*Server).Serve in goroutine 214
+	/opt/hostedtoolcache/go/1.27.5/x64/src/net/http/server.go:3608 +0x3e8
+2026-12-29T20:28:41.971033127Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:28:41.971737168Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:28:41.971776293Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237

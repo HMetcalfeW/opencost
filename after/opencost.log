@@ -1,0 +1,66 @@
+
+===== container running at the end =====
+2026-12-29T20:22:04.777195387Z ??? Log level set to info
+2026-12-29T20:22:04.777953471Z INF Starting cost-model version dev (HEAD)
+2026-12-29T20:22:04.777994262Z INF Kubernetes enabled: true
+2026-12-29T20:22:04.777999679Z INF Carbon Estimates enabled: false
+2026-12-29T20:22:04.778002637Z INF Cloud Costs enabled: false
+2026-12-29T20:22:04.778005096Z INF MCP Server enabled: true
+2026-12-29T20:22:04.778007429Z INF Custom Costs enabled: false
+2026-12-29T20:22:04.778009679Z INF Inference Cost enabled: false
+2026-12-29T20:22:04.841093929Z WRN Failed to create local directory '/var/configs' - mkdir /var/configs: permission denied.
+		Did you mean to enable the collector? For persistent storage, it's recommended to use Prometheus, 
+		or set a storage bucket configuration at /var/configs/federated-store.yaml. 
+
+		Falling back to an in-memory file system for collector, which will lose any persistent storage upon restart.
+2026-12-29T20:22:04.858936804Z INF Unsupported provider, falling back to default
+2026-12-29T20:22:04.961211638Z INF Starting *v1.ConfigMap controller
+2026-12-29T20:22:04.963734763Z INF Prometheus Client Max Concurrency set to 5
+2026-12-29T20:22:04.971271971Z INF Success: retrieved the 'up' query against prometheus at: http://fault-proxy:9090
+2026-12-29T20:22:05.014214971Z INF Retrieved a prometheus config file from: http://fault-proxy:9090
+2026-12-29T20:22:05.059166054Z INF Using scrape interval of 60.000000
+2026-12-29T20:22:05.062228638Z INF Could not write Custom Pricing file to path '/var/configs/default.json'
+2026-12-29T20:22:05.062329179Z INF Failed to download pricing data: Failed to prepare path: mkdir /var/configs: permission denied
+2026-12-29T20:22:05.062380721Z INF EXPORT_CSV_FILE is not set, CSV export is disabled
+2026-12-29T20:22:05.063887346Z WRN Failed to read default region from labels on node live-prom-control-plane
+2026-12-29T20:22:05.072295554Z INF Initializing MCP server...
+2026-12-29T20:22:05.073737221Z INF MCP server listening on [::]:8081
+2026-12-29T20:22:05.073994429Z INF HTTP server starting on port 9003
+2026-12-29T20:22:05.119200721Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:22:05.119692554Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:23:05.191335596Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:23:05.195044304Z WRN No pricing found for key=default, setting values to 0
+2026-12-29T20:23:28.036508676Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:23:28.037880759Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:23:28.037905426Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:23:28.319340301Z INF Flushing cost data caches: :0%
+2026-12-29T20:23:29.190401176Z ERR CostModel.ComputeAllocation: query context error (x1) Errors:
+  Request Error: Error parsing Prometheus response: improperly formatted datapoint. Query: 'avg(avg_over_time(container_cpu_allocation{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)'. Response: '[1.79857584e+09 0.1]'
+for Query: avg(avg_over_time(container_cpu_allocation{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)
+
+2026-12-29T20:23:38.52005875Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:23:38.520788167Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:23:38.520846708Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:23:40.425994459Z ERR CostModel.ComputeAllocation: query context error (x1) Errors:
+  Request Error: Error parsing Prometheus response: unexpected response. Query: 'avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)'. Response: '[map[data:map[result:[map[metric:map[container:coredns namespace:kube-system node:live-prom-control-plane pod:coredns-559f6c778d-884v9 uid:4926697e-f1f1-468d-a837-3776145097e9] value:[1.79857584e+09 73400320]] map[metric:map[container:coredns namespace:kube-system node:live-prom-control-plane pod:coredns-559f6c778d-vr864 uid:261457f4
+for Query: avg(avg_over_time(container_memory_allocation_bytes{container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id, provider_id)
+
+2026-12-29T20:23:49.824034464Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:23:49.824949755Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:23:49.82499488Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:23:51.169439173Z ERR CostModel.ComputeAllocation: query context error (x1) Errors:
+  Request Error: Error parsing Prometheus response: improperly formatted datapoint. Query: 'avg(avg_over_time(kube_pod_container_resource_requests{resource="cpu", unit="core", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)'. Response: '[1798575840 0.1]'
+for Query: avg(avg_over_time(kube_pod_container_resource_requests{resource="cpu", unit="core", container!="", container!="POD", node!="", }[10m])) by (container, pod, namespace, node, uid, cluster_id)
+
+2026-12-29T20:24:01.926803469Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:24:01.927510886Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:24:01.927563136Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:24:04.433299804Z WRN Found no data points in range result, skipping series
+Query: avg(kube_persistentvolume_capacity_bytes{}) by (cluster_id, persistentvolume, uid)[11m:1m]
+Labels: {persistentvolume: pvc-21bec61b-26a4-4717-8c28-5dc307ac9153, uid: 49ffb81f-676c-4ea9-8bee-daa2e97fb9cb}
+2026-12-29T20:24:04.731565596Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:24:04.731806512Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:24:04.731823429Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237
+2026-12-29T20:24:17.213227546Z WRN CostModel.ComputeAllocation: Node GPU cost query result missing field: instance_type for node "live-prom-control-plane"
+2026-12-29T20:24:17.213588587Z WRN CostModel: node pricing has illegal CostPerCPUHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.031611
+2026-12-29T20:24:17.213602921Z WRN CostModel: node pricing has illegal CostPerRAMHr; replacing with custom pricing: opencost-demo/live-prom-control-plane 0.004237

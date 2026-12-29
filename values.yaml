@@ -1,0 +1,13 @@
+opencost:
+  exporter:
+    defaultClusterId: opencost-demo
+    # 1 minute instead of the chart's 5, so that a 10 minute window has several samples
+    prometheusDataSource: {queryResolutionSeconds: 60}
+    resources:
+      requests: {cpu: 10m, memory: 55Mi}
+      limits: {cpu: 500m, memory: 384Mi}
+  prometheus:
+    internal: {enabled: false}
+    # OpenCost reaches the real Prometheus through the stand-in proxy
+    external: {enabled: true, url: "http://fault-proxy:9090"}
+  ui: {enabled: false}
